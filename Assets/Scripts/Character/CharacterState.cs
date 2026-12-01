@@ -17,6 +17,9 @@ namespace TopXTop.Character
         /// <summary>현재·최대 체력이 바뀐 작업의 최종 값 한 쌍을 전달합니다.</summary>
         public event Action<int, int> HpChanged;
 
+        /// <summary>표시 구독자 실패를 Unity 외부에서도 진단할 수 있도록 전달합니다.</summary>
+        public Action<Exception> ObserverError { private get; set; }
+
         /// <summary>현재 공격력입니다. 범위는 0부터 int.MaxValue까지입니다.</summary>
         public int Attack { get; private set; }
 
@@ -42,7 +45,7 @@ namespace TopXTop.Character
             CurrentHp = (int)Math.Max(0L, Math.Min(MaxHp, (long)CurrentHp + amount));
             if (CurrentHp != previousHp)
             {
-                HpChanged?.Invoke(CurrentHp, MaxHp);
+                NotifyHpChanged();
             }
         }
 
@@ -66,7 +69,7 @@ namespace TopXTop.Character
 
             if (MaxHp != previousMaxHp)
             {
-                HpChanged?.Invoke(CurrentHp, MaxHp);
+                NotifyHpChanged();
             }
         }
 
@@ -80,6 +83,43 @@ namespace TopXTop.Character
         public void ChangeDefense(int amount)
         {
             Defense = ClampStat((long)Defense + amount);
+        }
+
+        /// <summary>한 표시 구독자의 실패가 다른 표시와 전투 확정을 중단하지 않게 합니다.</summary>
+        private void NotifyHpChanged()
+        {
+            if (HpChanged == null)
+            {
+                return;
+            }
+
+            int current = CurrentHp;
+            int maximum = MaxHp;
+            foreach (Action<int, int> observer in HpChanged.GetInvocationList())
+            {
+                try
+                {
+                    observer(current, maximum);
+                }
+                catch (Exception error)
+                {
+                    try
+                    {
+                        if (ObserverError != null)
+                        {
+                            ObserverError(error);
+                        }
+                        else
+                        {
+                            System.Diagnostics.Trace.TraceError(error.ToString());
+                        }
+                    }
+                    catch (Exception diagnosticError)
+                    {
+                        System.Diagnostics.Trace.TraceError(diagnosticError.ToString());
+                    }
+                }
+            }
         }
 
         /// <summary>부모와 자식의 수치를 최소값부터 int 표현 상한까지 제한합니다.</summary>

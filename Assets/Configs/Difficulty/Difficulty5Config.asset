@@ -15,7 +15,7 @@ MonoBehaviour:
   difficultyId: 5
   maxTotalSpawnCount: 5
   enemies:
-  - prefab: {fileID: 3477515397416908073, guid: 1f19d071c7bb1984ba66af42934e27bd, type: 3}
+  - enemyId: 2
     maxSpawnCount: 3
-  - prefab: {fileID: 7264933470367668715, guid: f1c596e917bf17b428e0f81c82c40fdd, type: 3}
+  - enemyId: 5
     maxSpawnCount: 2

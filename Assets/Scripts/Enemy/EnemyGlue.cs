@@ -9,10 +9,6 @@ namespace TopXTop.Enemy
     /// <summary>종류별 프리팹의 정의를 읽어 대여마다 새 적 상태를 연결합니다.</summary>
     public sealed class EnemyGlue : MonoBehaviour
     {
-        /// <summary>이 프리팹 종류의 기본 능력치 원본입니다.</summary>
-        [SerializeField]
-        private EnemyStatsConfig statsConfig;
-
         /// <summary>이 적이 지원하는 피격 연출 연결부입니다.</summary>
         [SerializeField]
         private CharacterAnimationGlue animationGlue;
@@ -21,14 +17,25 @@ namespace TopXTop.Enemy
         [SerializeField]
         private EnemyHealthBarGlue healthBar;
 
-        /// <summary>후속 적이 제자리에서 외형을 드러내는 게임 시간입니다.</summary>
-        private const float SpawnFadeSeconds = 0.25f;
+        /// <summary>컴포넌트 참조가 누락되어도 비활성화할 전용 체력바 루트입니다.</summary>
+        [SerializeField]
+        private GameObject healthBarRoot;
+
+        /// <summary>색·정렬·페이드에 공통으로 사용할 본체입니다.</summary>
+        [SerializeField]
+        private SpriteRenderer body;
+
+        /// <summary>개체 실행 상태를 저장하지 않는 페이드 계산기입니다.</summary>
+        private SpawnFadeBrick fade;
 
         /// <summary>이번 대여의 페이드가 조절하는 본체 렌더러입니다.</summary>
         private SpriteRenderer fadeRenderer;
 
         /// <summary>이번 대여의 페이드가 복원할 원래 알파입니다.</summary>
         private float originalAlpha;
+
+        /// <summary>이번 대여가 등장할 때 앞에 다른 활성 적이 있었는지 기록합니다.</summary>
+        private bool spawnedBehindEnemies;
 
         /// <summary>이번 대여의 페이드가 시작된 뒤 흐른 게임 시간입니다.</summary>
         private float fadeElapsed;
@@ -39,18 +46,50 @@ namespace TopXTop.Enemy
         /// <summary>현재 대여에 연결된 상태입니다. 반환 후에는 null입니다.</summary>
         private EnemyState state;
 
-        /// <summary>프리팹에 미리 지정한 기본 능력치 정의를 제공합니다.</summary>
-        public EnemyStatsConfig StatsConfig => statsConfig;
+        /// <summary>현재 대여의 종류이며 반환 후에는 None입니다.</summary>
+        public EnemyId EnemyId { get; private set; }
 
         /// <summary>현재 전투와 공유할 상태입니다. 초기화 전과 반환 후에는 null입니다.</summary>
         public EnemyState State => state;
 
+        /// <summary>풀 복원 시 사용할 명시적인 본체 참조입니다.</summary>
+        public SpriteRenderer Body => body;
+
+        /// <summary>표시 선택 기능과 분리하여 전투에 필요한 본체만 검사합니다.</summary>
+        public void ValidateRequiredReferences()
+        {
+            if (body == null)
+            {
+                throw new InvalidOperationException($"적 '{name}'의 Body SpriteRenderer 참조가 필요합니다.");
+            }
+        }
+
+        /// <summary>원본 프리팹을 변경하지 않고 체력바 참조 오류를 시작 전에 안내합니다.</summary>
+        public void ReportPresentationReferences()
+        {
+            if (healthBar == null)
+            {
+                Debug.LogWarning($"적 '{name}'의 체력바 참조가 없습니다. 해당 표시는 비활성화됩니다.", this);
+                return;
+            }
+
+            try
+            {
+                healthBar.ValidateReferences();
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"적 '{name}'의 체력바 연결을 확인해야 합니다. {error.Message}", this);
+            }
+        }
+
         /// <summary>풀에서 최초 인스턴스 생성 시 현재 전투의 이벤트 버스를 주입받습니다.</summary>
         /// <param name="bus">전투 Scope가 소유하는 피격 이벤트 버스입니다.</param>
         [Inject]
-        private void Construct(CombatHitBus bus)
+        private void Construct(CombatHitBus bus, SpawnFadeBrick fade)
         {
             hitBus = bus;
+            this.fade = fade;
         }
 
         /// <summary>스폰 담당이 활성화한 직후 이번 대여를 Idle부터 표시합니다.</summary>
@@ -62,16 +101,18 @@ namespace TopXTop.Enemy
             }
         }
 
-        /// <summary>후속 대여의 본체를 투명한 상태에서 드러내기 시작합니다.</summary>
-        public void BeginSpawnFade()
+        /// <summary>활성화 전에 이번 대여의 본체와 체력바를 투명하게 준비합니다.</summary>
+        /// <param name="hasEnemiesAhead">등장 지점이 기존 적의 뒤 칸이면 참입니다.</param>
+        public void BeginSpawnFade(bool hasEnemiesAhead)
         {
             FinishSpawnFade();
-            fadeRenderer = GetComponentInChildren<SpriteRenderer>(true);
+            fadeRenderer = body;
             if (fadeRenderer == null)
             {
                 return;
             }
 
+            spawnedBehindEnemies = hasEnemiesAhead;
             originalAlpha = fadeRenderer.color.a;
             SetSpawnAlpha(0f);
         }
@@ -85,16 +126,15 @@ namespace TopXTop.Enemy
                 return;
             }
 
-            fadeElapsed = Mathf.Max(
-                fadeElapsed + deltaSeconds,
-                Mathf.Lerp(fadeElapsed, SpawnFadeSeconds, approachFraction));
-            if (fadeElapsed >= SpawnFadeSeconds)
+            var result = fade.Advance(spawnedBehindEnemies, fadeElapsed, deltaSeconds, approachFraction);
+            fadeElapsed = result.Elapsed;
+            if (result.Fraction >= 1f)
             {
                 FinishSpawnFade();
                 return;
             }
 
-            SetSpawnAlpha(originalAlpha * (fadeElapsed / SpawnFadeSeconds));
+            SetSpawnAlpha(originalAlpha * result.Fraction);
         }
 
         /// <summary>현재 색의 RGB를 유지하며 페이드 알파만 반영합니다.</summary>
@@ -115,6 +155,7 @@ namespace TopXTop.Enemy
             }
 
             fadeRenderer = null;
+            spawnedBehindEnemies = false;
             fadeElapsed = 0f;
         }
 
@@ -131,35 +172,56 @@ namespace TopXTop.Enemy
             return animationGlue == null || animationGlue.IsDeathFinished();
         }
 
-        /// <summary>풀 대여 시 정의를 읽어 기본 체력의 새로운 개체 상태를 생성합니다.</summary>
-        public void InitializeState()
-        {
-            if (statsConfig == null)
-            {
-                throw new InvalidOperationException($"적 '{name}'의 StatsConfig 참조가 필요합니다.");
-            }
-
-            BindState(new EnemyState(
-                statsConfig.BaseMaxHp,
-                statsConfig.BaseAttack,
-                statsConfig.BaseDefense));
-        }
-
         /// <summary>외부 전투와 공유할 적 상태를 연결합니다.</summary>
         /// <param name="enemyState">이 개체에 연결할 상태입니다.</param>
-        public void BindState(EnemyState enemyState)
+        public void BindState(EnemyId id, EnemyState enemyState)
         {
             if (enemyState == null)
             {
                 throw new ArgumentNullException(nameof(enemyState));
             }
 
+            if (id == EnemyId.None || !Enum.IsDefined(typeof(EnemyId), id))
+            {
+                throw new ArgumentOutOfRangeException(nameof(id));
+            }
+
+            ValidateRequiredReferences();
             UnbindState();
+            EnemyId = id;
             state = enemyState;
-            healthBar?.Bind(enemyState);
+            state.ObserverError = Debug.LogException;
+            if (healthBar != null)
+            {
+                healthBar.TryBind(enemyState);
+            }
+            else
+            {
+                ReportPresentationReferences();
+                HideMissingHealthBar();
+            }
             if (animationGlue != null && hitBus != null)
             {
                 hitBus.Hit += OnHit;
+            }
+        }
+
+        /// <summary>연결되지 않은 UI를 끄되 잘못된 루트가 본체를 포함하면 비활성화하지 않습니다.</summary>
+        private void HideMissingHealthBar()
+        {
+            if (healthBarRoot != null && healthBarRoot != gameObject &&
+                healthBarRoot.transform.IsChildOf(transform) &&
+                (body == null || !body.transform.IsChildOf(healthBarRoot.transform)))
+            {
+                // 누락된 공급 경로를 재연결하지 않고, 남은 UI의 구독과 표시만 종료합니다.
+                if (healthBarRoot.TryGetComponent<EnemyHealthBarGlue>(out var orphanedView))
+                {
+                    orphanedView.DisablePresentation(new InvalidOperationException(
+                        $"적 '{name}'의 체력바 컴포넌트 참조가 연결되지 않았습니다."));
+                    orphanedView.Unbind();
+                }
+
+                healthBarRoot.SetActive(false);
             }
         }
 
@@ -167,7 +229,6 @@ namespace TopXTop.Enemy
         /// <param name="order">현재 활성 목록에서 계산한 표시 순서입니다.</param>
         public void SetDisplayOrder(int order)
         {
-            var body = GetComponentInChildren<SpriteRenderer>(true);
             if (body == null)
             {
                 throw new InvalidOperationException($"적 '{name}'의 Body SpriteRenderer가 필요합니다.");
@@ -180,14 +241,33 @@ namespace TopXTop.Enemy
         /// <summary>이번 대여의 피격 구독과 State 참조를 해제합니다.</summary>
         public void UnbindState()
         {
-            FinishSpawnFade();
-            healthBar?.Unbind();
             if (hitBus != null)
             {
                 hitBus.Hit -= OnHit;
             }
 
+            if (state != null)
+            {
+                state.ObserverError = null;
+            }
+
             state = null;
+            EnemyId = EnemyId.None;
+            try
+            {
+                FinishSpawnFade();
+            }
+            finally
+            {
+                if (healthBar != null)
+                {
+                    healthBar.Unbind();
+                }
+                else
+                {
+                    HideMissingHealthBar();
+                }
+            }
         }
 
         /// <summary>현재 대여에 해당하는 생존 적만 피격 모션을 재생합니다.</summary>

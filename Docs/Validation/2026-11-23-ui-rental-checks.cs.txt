@@ -1,0 +1,198 @@
+
+if (!UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Play Mode 검사입니다.");
+bool wasPaused = UnityEditor.EditorApplication.isPaused;
+UnityEditor.EditorApplication.isPaused = true;
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+int checks = 0;
+void Check(bool ok, string label)
+{
+    if (!ok) throw new System.Exception(label);
+    checks++;
+}
+var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var presentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var definition = config.Entries[0];
+var sharedFade = new TopXTop.Enemy.SpawnFadeBrick(presentation.EmptyLaneFadeSeconds, presentation.SpawnFadeSeconds);
+var normal = new TopXTop.Enemy.EnemyCatalogGlue.Definition(definition.Id, definition.Prefab,
+    definition.StatsConfig.BaseMaxHp, definition.StatsConfig.BaseAttack, definition.StatsConfig.BaseDefense);
+var alternate = new TopXTop.Enemy.EnemyCatalogGlue.Definition(TopXTop.Enemy.EnemyId.Wolf, definition.Prefab, 80, 17, 2);
+var catalog = new TopXTop.Enemy.EnemyCatalogGlue(new [] { normal, alternate });
+var builder = new VContainer.ContainerBuilder();
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, sharedFade);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
+var container = builder.Build();
+var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
+var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
+var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, catalog, 2000);
+var temporary = new System.Collections.Generic.List<UnityEngine.Object>();
+TopXTop.Enemy.EnemyGlue RentVisible(TopXTop.Enemy.EnemyCatalogGlue.Definition item)
+{
+    var enemy = pool.Rent(item);
+    enemy.transform.SetParent(null, false);
+    enemy.gameObject.SetActive(true);
+    return enemy;
+}
+TopXTop.Enemy.EnemyHealthBarGlue Health(TopXTop.Enemy.EnemyGlue enemy)
+{
+    return (TopXTop.Enemy.EnemyHealthBarGlue)enemy.GetType().GetField("healthBar", flags).GetValue(enemy);
+}
+try
+{
+    foreach (string operation in new [] { "Bind", "Render", "Sort", "Alpha", "Unbind" })
+    {
+        var enemy = RentVisible(normal);
+        var state = enemy.State;
+        var bar = Health(enemy);
+        string fieldName = operation == "Sort" ? "displayCanvas" :
+            (operation == "Alpha" || operation == "Unbind") ? "opacity" : "fill";
+        var field = bar.GetType().GetField(fieldName, flags);
+        object original = field.GetValue(bar);
+        field.SetValue(bar, null);
+        if (operation == "Bind")
+        {
+            Check(!bar.TryBind(state), "failed bind returns false");
+        }
+        else if (operation == "Sort")
+        {
+            enemy.SetDisplayOrder(4);
+        }
+        else if (operation == "Alpha")
+        {
+            enemy.BeginSpawnFade(false);
+            enemy.FinishSpawnFade();
+        }
+        if (operation == "Unbind")
+        {
+            Check(pool.TryReturn(enemy) && !bar.gameObject.activeSelf, "unbind failure disables UI and returns body");
+        }
+        else
+        {
+            var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 8, 0)), 1000, 1000);
+            int before = state.CurrentHp;
+            Check(skill.TryUse(1000, state) && state.CurrentHp == before - 8 && skill.NextUseAtMs == 2000,
+                operation + " failure preserves HP and cooldown");
+            bus.Publish(state, 8);
+            Check(!bar.gameObject.activeSelf && enemy.gameObject.activeSelf && enemy.Body.gameObject.activeSelf,
+                operation + " turns off only health bar");
+            Check(pool.TryReturn(enemy), operation + " returns without retiring");
+        }
+
+        field.SetValue(bar, original);
+        var reused = RentVisible(normal);
+        Check(reused == enemy && !object.ReferenceEquals(state, reused.State) && bar.gameObject.activeSelf,
+            operation + " repaired next rental binds new state");
+        var fill = (UnityEngine.RectTransform)bar.GetType().GetField("fill", flags).GetValue(bar);
+        float ratio = fill.anchorMax.x;
+        state.ChangeHp(-3);
+        Check(fill.anchorMax.x == ratio, operation + " old state cannot update new bar");
+        pool.TryReturn(reused);
+    }
+
+    var missingReference = RentVisible(normal);
+    var oldState = missingReference.State;
+    var missingBar = Health(missingReference);
+    var healthField = missingReference.GetType().GetField("healthBar", flags);
+    healthField.SetValue(missingReference, null);
+    missingReference.BindState(normal.Id, new TopXTop.Enemy.EnemyState(45, 8, 0));
+    oldState.ChangeHp(-1);
+    Check(!missingBar.gameObject.activeSelf && missingReference.gameObject.activeSelf,
+        "missing component reference disables dedicated root and old subscription");
+    pool.TryReturn(missingReference);
+    healthField.SetValue(missingReference, missingBar);
+
+    var first = RentVisible(normal);
+    var firstState = first.State;
+    pool.TryReturn(first);
+    var otherId = RentVisible(alternate);
+    Check(otherId == first && otherId.EnemyId == TopXTop.Enemy.EnemyId.Wolf &&
+        otherId.State.MaxHp == 80 && otherId.State.Attack == 17 && !object.ReferenceEquals(firstState, otherId.State),
+        "same prefab different ID receives correct independent stats");
+    var second = RentVisible(normal);
+    var fadeField = first.GetType().GetField("fade", flags);
+    Check(object.ReferenceEquals(fadeField.GetValue(otherId), sharedFade) &&
+        object.ReferenceEquals(fadeField.GetValue(second), sharedFade), "one fade calculator injected into every rental");
+    otherId.BeginSpawnFade(true);
+    otherId.AdvanceSpawnFade(.125f);
+    Check(UnityEngine.Mathf.Approximately(otherId.Body.color.a, .5f) && second.Body.color.a == 1,
+        "shared fade has independent elapsed and base alpha");
+    pool.TryReturn(otherId);
+    pool.TryReturn(second);
+
+    var difficulty = UnityEngine.ScriptableObject.CreateInstance<TopXTop.Difficulty.DifficultyConfig>();
+    temporary.Add(difficulty);
+    var data = new UnityEditor.SerializedObject(difficulty);
+    data.FindProperty("maxTotalSpawnCount").intValue = 2;
+    var entries = data.FindProperty("enemies");
+    entries.arraySize = 2;
+    entries.GetArrayElementAtIndex(0).FindPropertyRelative("enemyId").intValue = (int)normal.Id;
+    entries.GetArrayElementAtIndex(1).FindPropertyRelative("enemyId").intValue = (int)alternate.Id;
+    entries.GetArrayElementAtIndex(0).FindPropertyRelative("maxSpawnCount").intValue = 1;
+    entries.GetArrayElementAtIndex(1).FindPropertyRelative("maxSpawnCount").intValue = 1;
+    data.ApplyModifiedPropertiesWithoutUndo();
+    spawner.Configure(difficulty);
+    Check(spawner.TrySpawnNext(UnityEngine.Vector3.zero, out var one) &&
+        spawner.TrySpawnNext(UnityEngine.Vector3.zero, out var two) &&
+        one.EnemyId != two.EnemyId && spawner.GetActiveCount(normal.Id) == 1 &&
+        spawner.GetActiveCount(alternate.Id) == 1, "same prefab has independent ID caps and FIFO");
+    var oneState = one.State;
+    var barBeforeDeath = Health(one);
+    barBeforeDeath.GetType().GetField("displayCanvas", flags).SetValue(barBeforeDeath, null);
+    one.SetDisplayOrder(2);
+    one.GetType().GetField("animationGlue", flags).SetValue(one, null);
+    var lethal = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 500, 0)), 1, 1000);
+    Check(lethal.TryUse(2000, oneState) && !oneState.IsAlive && spawner.TryBeginDeath(one, 2000) &&
+        spawner.ActiveCount == 1 && spawner.GetActiveCount(normal.Id) == 0 && !barBeforeDeath.gameObject.activeSelf,
+        "disabled bar does not block lethal death or count release");
+
+    var noView = pool.Rent(normal);
+    var rootObject = (UnityEngine.GameObject)noView.GetType().GetField("healthBarRoot", flags).GetValue(noView);
+    var view = Health(noView);
+    noView.UnbindState();
+    noView.GetType().GetField("healthBar", flags).SetValue(noView, null);
+    UnityEngine.Object.DestroyImmediate(view);
+    noView.BindState(normal.Id, new TopXTop.Enemy.EnemyState(45, 8, 0));
+    noView.transform.SetParent(null, false);
+    noView.gameObject.SetActive(true);
+    Check(!rootObject.activeSelf && noView.gameObject.activeSelf, "missing health component still turns off UI root");
+    pool.TryReturn(noView);
+
+    var root = UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>();
+    var register = root.GetType().GetMethod("RegisterCombat", flags);
+    var a = new VContainer.ContainerBuilder();
+    var b = new VContainer.ContainerBuilder();
+    var playerA = new TopXTop.Player.PlayerState(60, 8, 0, 0, 0, 0, 100, 500);
+    var playerB = new TopXTop.Player.PlayerState(60, 8, 0, 0, 0, 0, 100, 500);
+    register.Invoke(root, new object[] { a, playerA });
+    register.Invoke(root, new object[] { b, playerB });
+    using (var containerA = a.Build())
+    using (var containerB = b.Build())
+    {
+        var timingA = (TopXTop.Combat.AttackTimingBrick)containerA.Resolve(typeof(TopXTop.Combat.AttackTimingBrick));
+        var timingB = (TopXTop.Combat.AttackTimingBrick)containerB.Resolve(typeof(TopXTop.Combat.AttackTimingBrick));
+        timingA.ConfirmHit(1000);
+        Check(!object.ReferenceEquals(timingA, timingB) && timingB.NextAttack == 1 && timingB.RecoveryStage == 0,
+            "Root combat assembly creates independent timing for each player");
+    }
+
+
+    var reverseOrder = new VContainer.ContainerBuilder();
+    root.GetType().GetMethod("RegisterEnemiesAndSpawn", flags).Invoke(root, new object[] { reverseOrder });
+    root.GetType().GetMethod("RegisterPresentation", flags).Invoke(root, new object[] { reverseOrder });
+    register.Invoke(root, new object[] { reverseOrder, playerA });
+    using (var reverseContainer = reverseOrder.Build())
+    {
+        Check(reverseContainer.Resolve(typeof(TopXTop.Enemy.EnemySpawnGlue)) != null &&
+            reverseContainer.Resolve(typeof(TopXTop.Enemy.SpawnFadeBrick)) != null,
+            "services resolve after all registration even when helper order changes");
+    }
+    return $"{checks} UI shutdown and rental checks PASS";
+}
+finally
+{
+    spawner.Dispose();
+    container.Dispose();
+    foreach (var item in temporary) UnityEngine.Object.Destroy(item);
+    UnityEditor.EditorApplication.isPaused = wasPaused;
+}
+

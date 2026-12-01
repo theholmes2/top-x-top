@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TopXTop.Simulation
@@ -20,17 +22,44 @@ namespace TopXTop.Simulation
         /// <summary>전체 반복 폭 안으로 제한한 이동 위상입니다.</summary>
         private float phase;
 
+        /// <summary>씬 연결을 확인한 뒤 재사용할 순수 좌표 계산기입니다.</summary>
+        private BackgroundLoopBrick calculation;
+
+        /// <summary>필수 조각과 중복 참조를 확인하고 씬 폭으로 계산기를 만듭니다.</summary>
+        public void ValidateReferences()
+        {
+            if (sections == null || sections.Length < 2 || float.IsNaN(wrapLeftX) || float.IsInfinity(wrapLeftX))
+            {
+                throw new InvalidOperationException($"배경 '{name}'의 조각·왼쪽 경계 참조를 확인해야 합니다.");
+            }
+
+            var unique = new HashSet<Transform>();
+            foreach (Transform section in sections)
+            {
+                if (section == null || !unique.Add(section))
+                {
+                    throw new InvalidOperationException($"배경 '{name}'에 누락되거나 중복된 조각이 있습니다.");
+                }
+            }
+
+            calculation = new BackgroundLoopBrick(sectionWidth, sections.Length);
+        }
+
         /// <summary>중앙 Tick이 공급한 거리만큼 배경을 이동합니다.</summary>
         /// <param name="distance">이번 프레임에 왼쪽으로 이동할 월드 거리입니다.</param>
         public void Advance(float distance)
         {
-            if (distance <= 0f || sectionWidth <= 0f || sections == null || sections.Length < 2)
+            if (calculation == null)
+            {
+                ValidateReferences();
+            }
+
+            phase = calculation.Advance(phase, distance);
+            if (distance == 0f)
             {
                 return;
             }
 
-            float loopWidth = sectionWidth * sections.Length;
-            phase = Mathf.Repeat(phase + distance, loopWidth);
             for (int i = 0; i < sections.Length; i++)
             {
                 Transform section = sections[i];
@@ -40,13 +69,7 @@ namespace TopXTop.Simulation
                 }
 
                 Vector3 position = section.position;
-                float offset = i * sectionWidth - phase;
-                if (offset <= -sectionWidth)
-                {
-                    offset += loopWidth;
-                }
-
-                position.x = wrapLeftX + offset;
+                position.x = calculation.GetX(phase, i, wrapLeftX);
                 section.position = position;
             }
         }

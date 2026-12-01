@@ -1,6 +1,22 @@
+if (!UnityEditor.EditorApplication.isPlaying)
+{
+    throw new System.InvalidOperationException("Play Mode에서 실행합니다.");
+}
 
-var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var testCatalogConfig = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCatalogGlue.Definition>();
+foreach (var entry in testCatalogConfig.Entries)
+{
+    testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+}
+var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
+var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var testFade = new TopXTop.Enemy.SpawnFadeBrick(testPresentation.EmptyLaneFadeSeconds, testPresentation.SpawnFadeSeconds);
+var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset");
+var point = new UnityEngine.GameObject("EliminationSpawnVerification");
 int checks = 0;
+
 void Check(bool value, string label)
 {
     if (!value)
@@ -9,58 +25,198 @@ void Check(bool value, string label)
     }
     checks++;
 }
-var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset");
-var builder = new VContainer.ContainerBuilder();
-VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
-VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
-VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton);
-var container = builder.Build();
-var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
-var spawner = (TopXTop.Enemy.EnemySpawnGlue)container.Resolve(typeof(TopXTop.Enemy.EnemySpawnGlue));
-var point = new UnityEngine.GameObject("EliminationSpawnVerification");
-var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 500, 0)), 1, 1000);
-var schedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-var tick = new TopXTop.Simulation.SimulationTickGlue(skill, spawner, schedule, config, point.transform, bus, null, point.transform, point.transform, null, 1f);
-try
+
+void RunScenario(
+    TopXTop.Difficulty.DifficultyConfig difficulty,
+    int attackPower,
+    TopXTop.Combat.AttackTimingBrick timing,
+    System.Action<TopXTop.Simulation.SimulationTickGlue, TopXTop.Enemy.SpawnScheduleBrick,
+        TopXTop.Enemy.EnemySpawnGlue, TopXTop.Enemy.EnemyPoolGlue, long> verify)
 {
+    var builder = new VContainer.ContainerBuilder();
+    VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testCatalog);
+    VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testFade);
+    VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
+    VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
+    VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton).WithParameter("deathTimeoutMs", 2000);
+    using var container = builder.Build();
+    var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
+    var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
+    var spawner = (TopXTop.Enemy.EnemySpawnGlue)container.Resolve(typeof(TopXTop.Enemy.EnemySpawnGlue));
+    var attacker = new TopXTop.Enemy.EnemyState(100, attackPower, 0);
+    var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(attacker), 1, 1000);
+    var schedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
+    using var tick = new TopXTop.Simulation.SimulationTickGlue(
+        skill, spawner, schedule, difficulty, point.transform, bus, null,
+        point.transform, point.transform, null, 1f, timing);
     tick.Start();
-    long start = schedule.NextSpawnAtMs - 1000;
+    Check(spawner.ActiveCount == 1 && timing.HasReservation && skill.NextUseAtMs == 0,
+        "startup spawns one, binds the target and reserves its first contact in that Tick");
+    verify(tick, schedule, spawner, pool, schedule.NextSpawnAtMs - 1000);
+}
+
+void VerifyWipe(
+    TopXTop.Simulation.SimulationTickGlue tick, TopXTop.Enemy.SpawnScheduleBrick schedule,
+    TopXTop.Enemy.EnemySpawnGlue spawner, TopXTop.Enemy.EnemyPoolGlue pool, long start)
+{
     var first = spawner.GetCombatTarget();
     Check(spawner.TrySpawnNext(point.transform.position, out var second), "second enemy added");
     var firstState = first.State;
     var secondState = second.State;
-    first.GetComponentInChildren<UnityEngine.Animator>().Rebind();
-    first.GetComponentInChildren<UnityEngine.Animator>().Update(0f);
-    second.GetComponentInChildren<UnityEngine.Animator>().Rebind();
-    second.GetComponentInChildren<UnityEngine.Animator>().Update(0f);
+    foreach (var enemy in new[] { first, second })
+    {
+        var animator = enemy.GetComponentInChildren<UnityEngine.Animator>();
+        animator.Rebind();
+        animator.Update(0f);
+    }
+
     tick.TickAt(start + 200, 0.2f);
-    Check(!firstState.IsAlive && spawner.ActiveCount == 1 && spawner.GetFirstLivingEnemy() == second, "2 to 1 without replenishment");
-    Check(schedule.NextSpawnAtMs == start + 1000, "nonfinal kill preserves regular schedule");
-    Check(first.gameObject.activeSelf && first.GetComponentInChildren<UnityEngine.Animator>().GetCurrentAnimatorStateInfo(0).IsName("Death"), "dying object still visible outside active count");
+    Check(!firstState.IsAlive && spawner.ActiveCount == 1 && spawner.GetFirstLivingEnemy() == second, "2 to 1 before regular deadline");
+    Check(schedule.NextSpawnAtMs == start + 1000, "nonfinal kill before deadline keeps reservation");
+    Check(first.gameObject.activeSelf && first.GetComponentInChildren<UnityEngine.Animator>().GetCurrentAnimatorStateInfo(0).IsName("Death"),
+        "dying object still visible outside active count");
+
     tick.TickAt(start + 599, 0.399f);
     Check(spawner.ActiveCount == 1 && second.State.IsAlive, "recovery prevents early next hit");
     tick.TickAt(start + 600, 0.001f);
     var replacement = spawner.GetFirstLivingEnemy();
-    Check(spawner.ActiveCount == 1 && !secondState.IsAlive && replacement != second, "final kill replenishes one same Tick");
+    Check(spawner.ActiveCount == 1 && !secondState.IsAlive && replacement != second, "final kill replenishes one in the same Tick");
     Check(first.gameObject.activeSelf && second.gameObject.activeSelf, "replenishment while dying objects remain");
-    Check(schedule.NextSpawnAtMs == start + 1000, "elimination replenishment preserves regular schedule");
+    Check(schedule.NextSpawnAtMs == start + 1600, "early wipe resets regular deadline from its actual success time");
     tick.TickAt(start + 600);
-    Check(spawner.ActiveCount == 1, "same time repeated Tick cannot replenish twice");
+    Check(spawner.ActiveCount == 1, "same-time Tick cannot add another enemy");
     tick.TickAt(start + 999, 0.399f);
-    Check(spawner.ActiveCount == 1 && replacement.State.IsAlive, "common 400ms recovery maintained");
+    Check(spawner.ActiveCount == 1 && replacement.State.IsAlive, "400ms common recovery maintained");
+
     var replacementState = replacement.State;
     tick.TickAt(start + 1000, 0.001f);
-    Check(!replacementState.IsAlive && spawner.ActiveCount == 1, "regular spawn precedes simultaneous kill without extra replenishment");
-    Check(schedule.NextSpawnAtMs == start + 2000, "regular opportunity alone advances schedule");
+    Check(!replacementState.IsAlive && spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 2000,
+        "next wipe again replaces exactly one before its reservation");
+    var lastState = spawner.GetFirstLivingEnemy().State;
+    tick.TickAt(start + 2000);
     var survivor = spawner.GetFirstLivingEnemy();
-    Check(survivor != null && survivor.State.IsAlive, "regularly spawned enemy survives");
-    Check(spawner.TrySpawnNext(point.transform.position, out _) && spawner.TrySpawnNext(point.transform.position, out _) && !spawner.TrySpawnNext(point.transform.position, out _) && spawner.ActiveCount == 3, "overall and type limits retained");
-    return $"{checks} elimination policy checks PASS";
+    Check(!lastState.IsAlive && survivor != null && survivor.State.IsAlive && spawner.ActiveCount == 1,
+        "due regular spawn followed by simultaneous kill leaves only the new survivor");
+    Check(schedule.NextSpawnAtMs == start + 3000, "regular success schedules from now");
+
+    Check(spawner.TryDespawn(survivor), "empty field prepared for same-Tick spawn and hit");
+    tick.TickAt(start + 3000);
+    Check(spawner.ActiveCount == 0 && schedule.NextSpawnAtMs == start + 4000,
+        "new regular spawn can die on its birth Tick without a second spawn");
+    tick.TickAt(start + 3001);
+    Check(spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 4001,
+        "deferred wipe immediately fills on next Tick and moves the deadline");
+    Check(spawner.TrySpawnNext(point.transform.position, out _) && spawner.TrySpawnNext(point.transform.position, out _) &&
+        !spawner.TrySpawnNext(point.transform.position, out _) && spawner.ActiveCount == 3, "overall and kind limits retained");
+}
+
+// 60ms 접촉은 빈 줄 페이드보다 빠릅니다. HP 통지 순간의 알파로 복원 순서를 검사합니다.
+void VerifyEarlyHit(
+    TopXTop.Simulation.SimulationTickGlue tick, TopXTop.Enemy.SpawnScheduleBrick schedule,
+    TopXTop.Enemy.EnemySpawnGlue spawner, TopXTop.Enemy.EnemyPoolGlue pool, long start)
+{
+    var first = spawner.GetCombatTarget();
+    var firstState = first.State;
+    var firstBar = first.GetComponentInChildren<UnityEngine.CanvasGroup>(true);
+    float bodyAtContact = -1f;
+    float barAtContact = -1f;
+    void RecordOpacity(int current, int maximum)
+    {
+        bodyAtContact = first.Body.color.a;
+        barAtContact = firstBar.alpha;
+    }
+
+    firstState.HpChanged += RecordOpacity;
+    try
+    {
+        tick.TickAt(start + 59, .059f);
+        Check(firstState.IsAlive && first.Body.color.a > 0f && first.Body.color.a < 1f, "empty-lane target still fading at 59ms");
+        tick.TickAt(start + 60, .001f);
+        Check(!firstState.IsAlive && bodyAtContact == 1f && barAtContact == 1f,
+            "60ms hit restores visuals before HP notification and resolves without waiting");
+        var replacement = spawner.GetFirstLivingEnemy();
+        var replacementBar = replacement.GetComponentInChildren<UnityEngine.CanvasGroup>(true);
+        Check(spawner.ActiveCount == 1 && replacement.Body.color.a == 0f && replacementBar.alpha == 0f &&
+            schedule.NextSpawnAtMs == start + 1060, "same-Tick wipe refill starts transparent and sets deadline");
+        tick.TickAt(start + 120, .06f);
+        Check(UnityEngine.Mathf.Approximately(replacement.Body.color.a, .5f) &&
+            UnityEngine.Mathf.Approximately(replacementBar.alpha, .5f), "wipe refill halfway after 60ms");
+        tick.TickAt(start + 180, .06f);
+        Check(replacement.Body.color.a == 1f && replacementBar.alpha == 1f &&
+            schedule.NextSpawnAtMs == start + 1060, "wipe refill fully visible after 120ms with same deadline");
+    }
+    finally
+    {
+        firstState.HpChanged -= RecordOpacity;
+    }
+}
+
+void VerifyFullToVacancy(
+    TopXTop.Simulation.SimulationTickGlue tick, TopXTop.Enemy.SpawnScheduleBrick schedule,
+    TopXTop.Enemy.EnemySpawnGlue spawner, TopXTop.Enemy.EnemyPoolGlue pool, long start)
+{
+    var first = spawner.GetCombatTarget().State;
+    first.ChangeHp(1 - first.CurrentHp);
+    tick.TickAt(start + 3000);
+    Check(spawner.ActiveCount == 2 && schedule.NextSpawnAtMs == start + 4000, "late Tick adds one with no accumulated spawns");
+    tick.TickAt(start + 3000);
+    Check(spawner.ActiveCount == 2, "same-time Tick has no backlog");
+    tick.TickAt(start + 4000);
+    Check(spawner.ActiveCount == 3 && schedule.NextSpawnAtMs == start + 5000, "line filled before 5s");
+    tick.TickAt(start + 5000);
+    Check(first.IsAlive && spawner.ActiveCount == 3 && schedule.NextSpawnAtMs == start + 5000, "5.0 full keeps the due reservation");
+    tick.TickAt(start + 5200);
+    Check(!first.IsAlive && spawner.ActiveCount == 3 && schedule.NextSpawnAtMs == start + 6200,
+        "5.2 full at Tick start; nonfinal lethal hit and overdue refill succeed on that Tick");
+
+    var second = spawner.GetCombatTarget().State;
+    second.ChangeHp(1 - second.CurrentHp);
+    tick.TickAt(start + 5400);
+    Check(!second.IsAlive && spawner.ActiveCount == 2 && schedule.NextSpawnAtMs == start + 6200,
+        "5.4 another kill with survivors waits for 6.2");
+    tick.TickAt(start + 6199);
+    Check(spawner.ActiveCount == 2 && schedule.NextSpawnAtMs == start + 6200, "6.199 vacancy still waiting");
+    tick.TickAt(start + 6200);
+    Check(spawner.ActiveCount == 3 && schedule.NextSpawnAtMs == start + 7200, "6.2 exactly one scheduled refill");
+
+    // 종료된 풀의 대여 오류가 만석 대기로 처리되거나 예약을 소비하는지 확인합니다.
+    while (spawner.GetFirstLivingEnemy() != null)
+    {
+        Check(spawner.TryDespawn(spawner.GetFirstLivingEnemy()), "vacancy prepared for rejected rental");
+    }
+    pool.Dispose();
+    bool rejected = false;
+    try
+    {
+        tick.TickAt(start + 7400);
+    }
+    catch (System.ObjectDisposedException error) when (error.ObjectName == nameof(TopXTop.Enemy.EnemyPoolGlue))
+    {
+        rejected = true;
+    }
+    Check(rejected && spawner.ActiveCount == 0 && schedule.NextSpawnAtMs == start + 7200 &&
+        spawner.GetActiveCount(TopXTop.Enemy.EnemyId.Slime) == 0 &&
+        spawner.GetActiveCount(TopXTop.Enemy.EnemyId.Rat) == 0,
+        "technical rental error propagates, releases capacity and keeps deadline");
+}
+
+// 실제 난이도 설정(전체 3)과 종류 합계만 먼저 차는 임시 설정(전체 4, 종류 합계 3)을 각각 검사합니다.
+var kindLimited = UnityEngine.Object.Instantiate(config);
+try
+{
+    var serialized = new UnityEditor.SerializedObject(kindLimited);
+    serialized.FindProperty("maxTotalSpawnCount").intValue = 4;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    RunScenario(config, 500, new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20), VerifyWipe);
+    RunScenario(config, 500, new TopXTop.Combat.AttackTimingBrick(60, 60, 60, 400, 20), VerifyEarlyHit);
+    foreach (var difficulty in new[] { config, kindLimited })
+    {
+        RunScenario(difficulty, 8, new TopXTop.Combat.AttackTimingBrick(5200, 300, 200, 200, 20), VerifyFullToVacancy);
+    }
+    return $"{checks} spawn policy checks PASS";
 }
 finally
 {
-    tick.Dispose();
-    container.Dispose();
+    UnityEngine.Object.Destroy(kindLimited);
     UnityEngine.Object.Destroy(point);
 }
-

@@ -1,0 +1,52 @@
+
+bool paused = UnityEditor.EditorApplication.isPaused;
+UnityEditor.EditorApplication.isPaused = true;
+int checks = 0;
+void Check(bool ok, string label)
+{
+    if (!ok) throw new System.Exception(label);
+    checks++;
+}
+var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+var presentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var calculation = new TopXTop.Simulation.DashGhostTrailBrick(presentation.GhostLifetime, presentation.SlashInterval, presentation.DashInterval, presentation.SlashAlpha, presentation.DashAlpha);
+var first = new TopXTop.Simulation.DashGhostTrailGlue(calculation, presentation.StationaryOffset);
+var second = new TopXTop.Simulation.DashGhostTrailGlue(calculation, presentation.StationaryOffset);
+var sourceObject = UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Player/PlayerVisual.prefab"));
+var source = sourceObject.GetComponentInChildren<UnityEngine.SpriteRenderer>();
+try
+{
+    var field = typeof(TopXTop.Simulation.DashGhostTrailGlue).GetField("ghosts", flags);
+    var listA = (System.Collections.IList)field.GetValue(first);
+    var listB = (System.Collections.IList)field.GetValue(second);
+    first.Advance(0, 0, source, true, true);
+    second.Advance(0, 0, source, true, true);
+    Check(listA.Count == 1 && listB.Count == 1, "shared calculator independent emit timers");
+    var entry = listA[0];
+    var renderer = (UnityEngine.SpriteRenderer)entry.GetType().GetField("Renderer").GetValue(entry);
+    Check(renderer.enabled && renderer.transform.position.x < source.transform.position.x, "stationary offset");
+    first.Advance(0, .03f, source, true);
+    Check(listA.Count == 1, "same slash sprite not duplicated");
+    first.ResetSampling();
+    Check(renderer.enabled, "sampling reset preserves existing ghosts");
+    first.Advance(1, .1f, null, false);
+    Check(renderer.enabled && renderer.color.a < .55f && renderer.transform.position.x < source.transform.position.x - 1, "source absent still ages and scrolls ghosts");
+    first.Advance(0, .2f, null, false);
+    Check(!renderer.enabled, "stationary expiry hides renderer");
+    first.Advance(0, 0, source, false);
+    Check(listA.Count == 1 && renderer.enabled, "expired renderer reused");
+    Check(listB.Count == 1 && ((UnityEngine.SpriteRenderer)listB[0].GetType().GetField("Renderer").GetValue(listB[0])).enabled, "other Glue lifetime untouched");
+    first.Dispose();
+    first.Dispose();
+    first.Advance(1, .1f, source, true);
+    Check(listA.Count == 0, "disposed scope cannot emit");
+    return $"{checks} ghost lifecycle checks PASS";
+}
+finally
+{
+    first.Dispose();
+    second.Dispose();
+    UnityEngine.Object.Destroy(sourceObject);
+    UnityEditor.EditorApplication.isPaused = paused;
+}
+

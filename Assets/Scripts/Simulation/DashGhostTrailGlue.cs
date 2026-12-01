@@ -20,8 +20,14 @@ namespace TopXTop.Simulation
             public float Alpha;
         }
 
-        /// <summary>잔상이 화면에서 사라지는 게임 시간입니다.</summary>
-        private const float Lifetime = 0.20f;
+        /// <summary>개체별 타이머를 저장하지 않는 잔상 계산기입니다.</summary>
+        private readonly DashGhostTrailBrick calculation;
+
+        /// <summary>제자리 잔상을 뒤로 배치할 월드 거리입니다.</summary>
+        private readonly float stationaryOffset;
+
+        /// <summary>Scope 종료 후 재생을 막습니다.</summary>
+        private bool disposed;
 
         /// <summary>Scope에서 다시 쓸 수 있도록 보관하는 렌더러입니다.</summary>
         private readonly List<Ghost> ghosts = new List<Ghost>();
@@ -35,9 +41,32 @@ namespace TopXTop.Simulation
         /// <summary>압축 선딜에서 같은 스프라이트를 연속 복제하지 않도록 마지막 자세를 기억합니다.</summary>
         private Sprite lastSlashSprite;
 
+        /// <summary>Root가 Config에서 만든 계산기와 표현 오프셋을 받습니다.</summary>
+        public DashGhostTrailGlue(DashGhostTrailBrick calculation, float stationaryOffset)
+        {
+            this.calculation = calculation ?? throw new ArgumentNullException(nameof(calculation));
+            if (stationaryOffset < 0f || float.IsNaN(stationaryOffset) || float.IsInfinity(stationaryOffset))
+            {
+                throw new ArgumentOutOfRangeException(nameof(stationaryOffset));
+            }
+
+            this.stationaryOffset = stationaryOffset;
+        }
+
         /// <summary>기존 잔상을 이동시킨 뒤 대시 중이라면 현재 자세를 복제합니다.</summary>
         public void Advance(float distance, float seconds, SpriteRenderer source, bool slash, bool stationary = false)
         {
+            if (disposed)
+            {
+                return;
+            }
+
+            if (distance < 0f || float.IsNaN(distance) || float.IsInfinity(distance) ||
+                seconds < 0f || float.IsNaN(seconds) || float.IsInfinity(seconds))
+            {
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            }
+
             foreach (Ghost ghost in ghosts)
             {
                 if (ghost.Remaining <= 0f)
@@ -45,10 +74,11 @@ namespace TopXTop.Simulation
                     continue;
                 }
 
-                ghost.Remaining = Mathf.Max(0f, ghost.Remaining - seconds);
+                var life = calculation.CalculateLife(ghost.Remaining, ghost.Alpha, seconds);
+                ghost.Remaining = life.Remaining;
                 ghost.Renderer.transform.position += Vector3.left * distance;
                 Color tint = ghost.Renderer.color;
-                tint.a = ghost.Alpha * (ghost.Remaining / Lifetime);
+                tint.a = life.Alpha;
                 ghost.Renderer.color = tint;
                 ghost.Renderer.enabled = ghost.Remaining > 0f;
             }
@@ -65,13 +95,13 @@ namespace TopXTop.Simulation
                 samplingSlash = slash;
             }
 
-            sampleDelay -= seconds;
-            if (sampleDelay > 0f || (slash && source.sprite == lastSlashSprite))
+            var sample = calculation.CalculateSample(sampleDelay, seconds, slash, source.sprite == lastSlashSprite);
+            sampleDelay = sample.Delay;
+            if (!sample.Emit)
             {
                 return;
             }
 
-            sampleDelay = slash ? 0.025f : 0.055f;
             lastSlashSprite = slash ? source.sprite : null;
             Ghost current = GetAvailable();
             var copy = current.Renderer;
@@ -81,11 +111,11 @@ namespace TopXTop.Simulation
             copy.flipY = source.flipY;
             copy.sortingLayerID = source.sortingLayerID;
             copy.sortingOrder = Mathf.Max(short.MinValue, source.sortingOrder - 1);
-            Vector3 offset = stationary ? Vector3.left * (source.flipX ? -0.09f : 0.09f) : Vector3.zero;
+            Vector3 offset = stationary ? Vector3.left * (source.flipX ? -stationaryOffset : stationaryOffset) : Vector3.zero;
             copy.transform.SetPositionAndRotation(source.transform.position + offset, source.transform.rotation);
             copy.transform.localScale = source.transform.lossyScale;
-            current.Remaining = Lifetime;
-            current.Alpha = slash ? 0.55f : 0.38f;
+            current.Remaining = calculation.Lifetime;
+            current.Alpha = calculation.GetInitialAlpha(slash);
             Color color = source.color;
             color.a *= current.Alpha;
             current.Alpha = color.a;
@@ -99,6 +129,17 @@ namespace TopXTop.Simulation
             sampleDelay = 0f;
             samplingSlash = false;
             lastSlashSprite = null;
+        }
+
+        /// <summary>퇴각 시 이전 전투의 잔상을 즉시 감추고 렌더러는 다음 접근에 재사용합니다.</summary>
+        public void ClearTrail()
+        {
+            ResetSampling();
+            foreach (Ghost ghost in ghosts)
+            {
+                ghost.Remaining = 0f;
+                ghost.Renderer.enabled = false;
+            }
         }
 
         /// <summary>수명이 끝난 렌더러를 찾고 필요할 때만 하나를 생성합니다.</summary>
@@ -120,6 +161,8 @@ namespace TopXTop.Simulation
         /// <summary>전투 Scope가 끝날 때 모든 잔상 오브젝트를 정리합니다.</summary>
         public void Dispose()
         {
+            disposed = true;
+            ResetSampling();
             foreach (Ghost ghost in ghosts)
             {
                 if (ghost.Renderer != null)

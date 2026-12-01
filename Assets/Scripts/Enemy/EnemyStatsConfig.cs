@@ -34,5 +34,13 @@ namespace TopXTop.Enemy
 
         /// <summary>적의 기본 방어력을 제공합니다.</summary>
         public int BaseDefense => baseDefense;
+        /// <summary>상태 생성 전에 기획 원본의 잘못된 정의를 진단합니다.</summary>
+        public void Validate()
+        {
+            if (baseMaxHp < 1 || baseAttack < 0 || baseDefense < 0)
+            {
+                throw new System.InvalidOperationException($"기획 정의 '{name}'의 수치와 식별자를 확인해야 합니다.");
+            }
+        }
     }
 }

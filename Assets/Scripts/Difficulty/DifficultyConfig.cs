@@ -61,23 +61,17 @@ namespace TopXTop.Difficulty
                 // Inspector의 목록 순서와 맞추어 문제 항목을 1부터 안내합니다.
                 EnemySpawnEntry entry = enemies[i];
 
-                if (entry == null || entry.Prefab == null)
+                if (entry == null || entry.Id == EnemyId.None || !Enum.IsDefined(typeof(EnemyId), entry.Id))
                 {
-                    error = $"출현 목록 {i + 1}번의 적 프리팹 참조가 비어 있습니다.";
-                    return false;
-                }
-
-                if (entry.Prefab.StatsConfig == null)
-                {
-                    error = $"출현 목록 {i + 1}번 프리팹의 StatsConfig 참조가 필요합니다.";
+                    error = $"출현 목록 {i + 1}번의 적 ID가 유효하지 않습니다.";
                     return false;
                 }
 
                 for (int previous = 0; previous < i; previous++)
                 {
-                    if (enemies[previous].Prefab == entry.Prefab)
+                    if (enemies[previous].Id == entry.Id)
                     {
-                        error = $"출현 목록 {i + 1}번에 동일한 프리팹이 중복 지정되었습니다.";
+                        error = $"출현 목록 {i + 1}번에 동일한 적 ID가 중복 지정되었습니다.";
                         return false;
                     }
                 }
@@ -107,9 +101,9 @@ namespace TopXTop.Difficulty
     [Serializable]
     public sealed class EnemySpawnEntry
     {
-        /// <summary>외형과 기본 능력치 정의가 연결된 적 프리팹입니다.</summary>
+        /// <summary>중앙 적 목록에서 조회할 고정 ID입니다.</summary>
         [SerializeField]
-        private EnemyGlue prefab;
+        private EnemyId enemyId;
 
         /// <summary>이 항목의 적 종류가 동시에 존재할 수 있는 최대 개체 수입니다.</summary>
         [FormerlySerializedAs("count")]
@@ -117,8 +111,8 @@ namespace TopXTop.Difficulty
         [Tooltip("이 적 종류가 동시에 존재할 수 있는 개체 수의 상한입니다.")]
         private int maxSpawnCount = 1;
 
-        /// <summary>대여할 적 종류의 프리팹을 제공합니다.</summary>
-        public EnemyGlue Prefab => prefab;
+        /// <summary>대여할 적 종류의 고정 ID를 제공합니다.</summary>
+        public EnemyId Id => enemyId;
 
         /// <summary>이 적 종류의 동시 최대 스폰 수를 제공합니다.</summary>
         public int MaxSpawnCount => maxSpawnCount;

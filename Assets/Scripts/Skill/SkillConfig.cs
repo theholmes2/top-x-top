@@ -41,5 +41,13 @@ namespace TopXTop.Skill
 
         /// <summary>1회 공격에 전달할 위력 천분율을 제공합니다.</summary>
         public int PowerPermille => powerPermille;
+        /// <summary>상태 생성 전에 기획 원본의 잘못된 정의를 진단합니다.</summary>
+        public void Validate()
+        {
+            if (string.IsNullOrWhiteSpace(skillId) || baseCooldownMs < 1 || powerPermille < 0)
+            {
+                throw new System.InvalidOperationException($"기획 정의 '{name}'의 수치와 식별자를 확인해야 합니다.");
+            }
+        }
     }
 }

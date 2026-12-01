@@ -1,0 +1,140 @@
+
+using System;
+using TopXTop.Combat;
+using TopXTop.Enemy;
+using TopXTop.Simulation;
+using TopXTop.Skill;
+
+int checks = 0;
+void Check(bool value, string label)
+{
+    if (!value) throw new Exception(label);
+    checks++;
+}
+void Reject(Action action, string label)
+{
+    bool rejected = false;
+    try { action(); }
+    catch (ArgumentException) { rejected = true; }
+    Check(rejected, label);
+}
+AttackTimingBrick Timing() => new AttackTimingBrick(200, 300, 200, 400, 20);
+
+var timing = Timing();
+Check(timing.ContactMs == 200 && timing.GetContactMs(2) == 300, "contact definition");
+timing.Reserve(timing.GetStationaryStrikeAt(1000, 0));
+Check(!timing.IsStrikeDue(1199) && timing.IsStrikeDue(1200), "first stationary 200ms");
+Check(timing.AdvanceWindup(1000, true, out var progress, out var compressed) && progress == 0 && !compressed, "normal windup");
+timing.ConfirmHit(1200);
+Check(timing.NextAttack == 2 && timing.RecoveryStage == 1 && timing.RecoveryUntilMs == 1600, "successful combo and recovery");
+Check(timing.AdvanceRecovery(1400, out progress) && progress == 0.5f, "half recovery");
+Check(timing.GetMovementSeconds(1599, 0.1f) == 0f, "recovery world freeze");
+Check(Math.Abs(timing.GetMovementSeconds(1650, 0.1f) - 0.05f) < 0.0001f, "partial-frame movement");
+timing.ChangeTarget();
+Check(timing.NextAttack == 1 && timing.RecoveryStage == 1 && timing.RecoveryUntilMs == 1600, "new target preserves confirmed recovery");
+Check(!timing.AdvanceRecovery(1600, out _) && timing.RecoveryStage == 0, "exact recovery end");
+timing.Reserve(1660);
+Check(timing.AdvanceWindup(1600, true, out _, out compressed) && compressed, "compressed windup");
+timing.Cancel();
+Check(!timing.HasReservation && !timing.HasWindup, "cancel both pending times");
+timing.Reserve(1619);
+Check(!timing.AdvanceWindup(1600, true, out _, out _), "less than 20ms skips");
+timing.Cancel();
+timing.Reserve(1600);
+Check(timing.IsStrikeDue(5000), "hitch allows one current hit");
+timing.ConfirmHit(5000);
+Check(!timing.IsStrikeDue(5000) && timing.RecoveryUntilMs == 5400, "no hitch backlog");
+for (int stage = 2; stage <= 3; stage++)
+{
+    timing.ConfirmHit(5000 + stage * 1000);
+    Check(timing.RecoveryStage == stage, "combo stage " + stage);
+}
+Check(timing.NextAttack == 1, "combo wraps");
+Check(AttackTimingBrick.AddTime(long.MaxValue - 10, 20) == long.MaxValue, "long saturation");
+Reject(() => timing.Reserve(-1), "negative reservation");
+Reject(() => Timing().GetMovementSeconds(10, float.NaN), "invalid frame");
+Reject(() => new AttackTimingBrick(0, 300, 200, 400, 20), "invalid contact");
+Reject(() => new ApproachBrick(double.NaN, 4, .24, .9, .055, .12), "nonfinite speed");
+Reject(() => new ApproachBrick(.9, .8, .24, .9, .055, .12), "invalid dash relationship");
+
+var approach = new ApproachBrick(.9, 4, .24, .9, .055, .12);
+var plan = approach.Create(1.2, 0);
+Check(plan.DashSeconds > 0 && Math.Abs(approach.DistanceAt(plan, plan.ArrivalSeconds) - 1.2) < 1e-9, "run and dash cover distance");
+Check(!approach.Create(.1, 0).DashSeconds.Equals(plan.DashSeconds) && approach.Create(.1, 0).DashSeconds == 0, "short approach skips dash");
+Check(approach.Create(1.2, 2).DashSeconds == 0, "cooldown allows run only");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 0, 990m, plan.ArrivalSeconds) == 1549, "first dash arrival deadline");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 1200, 990m, .1) == 1200, "cooldown later than arrival");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 950, 900m, .08) == 1000, "arrival within this Tick");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 0, 989.25m, .011) == 1001, "ceil absolute arrival once");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 0, 989.25m, .01075) == 1000, "exact millisecond arrival");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 0, 999m, .5000000000000001) == 1500, "representable fraction after a whole millisecond rounds up");
+
+long lateNow = long.MaxValue - 5000;
+var lateTiming = Timing();
+lateTiming.ConfirmHit(lateNow - 417);
+Check(lateTiming.GetMovementSeconds(lateNow, .05f) == .017d, "keep exact 17ms after recovery near long max");
+Check(AttackTimingBrick.GetDashStrikeAt(lateNow, lateNow + 103, lateNow - 16.75m, .020) == lateNow + 103, "exact integer cooldown above double precision");
+Check(AttackTimingBrick.GetDashStrikeAt(lateNow, 0, lateNow - 16.75m, .020) == lateNow + 4, "fractional dash arrival above double precision");
+Check(AttackTimingBrick.GetDashStrikeAt(long.MaxValue - 1, 0, long.MaxValue - 2m, 1d) == long.MaxValue, "arrival saturates after adding start");
+Check(AttackTimingBrick.GetDashStrikeAt(1000, 0, 990m, double.MaxValue) == long.MaxValue, "unrepresentable travel saturates");
+Reject(() => approach.Create(double.PositiveInfinity, 0), "invalid distance");
+
+var ghost = new DashGhostTrailBrick(.2f, .025f, .055f, .55f, .38f);
+var life = ghost.CalculateLife(.2f, .55f, .1f);
+Check(Math.Abs(life.Alpha - .275f) < .00001f && life.Remaining == .1f, "ghost half life");
+Check(ghost.CalculateLife(.1f, .55f, 1f).Remaining == 0, "ghost expiry");
+Check(!ghost.CalculateSample(0, .01f, true, true).Emit, "duplicate slash sprite suppressed");
+Check(ghost.CalculateSample(0, 1f, true, false).Emit, "hitch emits one sample");
+Check(!ghost.CalculateSample(.055f, .01f, false, false).Emit, "sample interval");
+Reject(() => new DashGhostTrailBrick(float.NaN, .025f, .055f, .55f, .38f), "invalid ghost definition");
+var fade = new SpawnFadeBrick(.12f, .25f);
+Check(fade.Advance(false, 0, .06f, 0).Fraction == .5f, "empty lane half time");
+Check(fade.Advance(false, .06f, .06f, 0).Fraction == 1, "empty lane completes at 120ms");
+Check(fade.Advance(true, 0, .125f, 0).Fraction == .5f, "queued half time");
+Check(fade.Advance(true, 0, 0, .5f).Fraction == .5f, "fade approach interpolation");
+Check(fade.Advance(true, .2f, 1, 0).Fraction == 1, "fade clamp");
+Reject(() => new SpawnFadeBrick(0, .25f), "invalid empty lane duration");
+Reject(() => new SpawnFadeBrick(.12f, float.PositiveInfinity), "invalid queued duration");
+
+var layout = new SpawnLayoutBrick(-1, 1, 3);
+Check(layout.GetSlotX(0) == -1 && layout.GetSlotX(2) == 1, "FIFO slot positions");
+Check(layout.GetNextX(2, .7f) == 1.7f, "moving tail offset");
+Check(new SpawnLayoutBrick(-1, 1, 1).GetSlotX(3) == -1, "one-slot spacing");
+Reject(() => new SpawnLayoutBrick(1, -1, 3), "invalid boundaries");
+var loop = new BackgroundLoopBrick(10, 3);
+Check(loop.Advance(29, 2) == 1 && loop.GetX(10, 0, 0) == 20, "background wraps boundary");
+Check(loop.Advance(0, float.MaxValue) >= 0 && loop.Advance(0, float.MaxValue) < 30, "large background frame");
+Reject(() => loop.Advance(0, float.PositiveInfinity), "invalid background distance");
+
+var counts = new SpawnCountBrick(new [] { 2, 1 }, 3);
+var cycle = new SpawnCycleBrick(counts, 2);
+Check(cycle.NextKind == 0, "cycle first");
+cycle.ConfirmSpawn();
+Check(cycle.NextKind == 0, "weighted second");
+cycle.ConfirmSpawn();
+Check(cycle.NextKind == 1, "weighted third");
+cycle.ConfirmSpawn();
+Check(cycle.NextKind == 0, "weighted cycle repeat");
+
+var attacker = new EnemyState(100, 8, 0);
+var target = new EnemyState(45, 1, 0);
+int errors = 0;
+int observed = 0;
+target.ObserverError = _ => errors++;
+target.HpChanged += (_, _) => throw new Exception("controlled observer failure");
+target.HpChanged += (current, maximum) => observed = current;
+var skill = new SkillUseBrick(new AttackBrick(attacker), 1000, 1000);
+Check(skill.TryUse(1000, target, out var damage) && damage == 8 && observed == 37 && errors == 1 && skill.NextUseAtMs == 2000, "observer failure still commits damage and cooldown");
+Check(!skill.TryUse(1000, target), "no repeated damage after observer failure");
+var bus = new CombatHitBus();
+int laterConsumer = 0;
+bus.ObserverError = _ => errors++;
+bus.Hit += (_, _) => throw new Exception("controlled bus failure");
+bus.Hit += (_, _) => laterConsumer++;
+bus.Publish(target, damage);
+Check(laterConsumer == 1 && errors == 2, "bus isolates failed consumer");
+var zero = new SkillUseBrick(new AttackBrick(attacker), 1, 0);
+Check(zero.TryUse(2000, target, out damage) && damage == 0 && zero.NextUseAtMs == 2001, "zero damage still success");
+Check(!zero.TryUse(2001, null) && zero.NextUseAtMs == 2001, "invalid target preserves cooldown");
+Console.WriteLine($"{checks} pure checks PASS without UnityEngine");
+

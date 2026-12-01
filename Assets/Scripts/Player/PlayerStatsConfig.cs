@@ -74,5 +74,13 @@ namespace TopXTop.Player
 
         /// <summary>기본 체력 재생 간격을 밀리초로 제공합니다.</summary>
         public int RegenerationIntervalMs => regenerationIntervalMs;
+        /// <summary>상태 생성 전에 기획 원본의 잘못된 정의를 진단합니다.</summary>
+        public void Validate()
+        {
+            if (baseMaxHp < 1 || baseAttack < 0 || baseDefense < 0 || baseStrength < 0 || baseDexterity < 0 || baseVitality < 0 || baseRegenerationAmount < 0 || regenerationIntervalMs < 1)
+            {
+                throw new System.InvalidOperationException($"기획 정의 '{name}'의 수치와 식별자를 확인해야 합니다.");
+            }
+        }
     }
 }

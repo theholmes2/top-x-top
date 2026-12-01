@@ -91,34 +91,52 @@ namespace TopXTop.Character
             }
         }
 
-        /// <summary>클립 원속도에서 검이 접촉하는 게임 시간입니다. Animator 유무와 관계없이 동일합니다.</summary>
-        public static int GetContactMs(int stage)
+        /// <summary>실제 플레이어 연출의 필수 참조와 클립 안의 접촉 시각을 검사합니다.</summary>
+        public void ValidateAttackReferences(int firstContactMs, int secondContactMs, int thirdContactMs)
         {
-            return stage == 2 ? 300 : 200;
+            if (animator == null || animator.runtimeAnimatorController == null || body == null ||
+                attackOneClip == null || attackTwoClip == null || attackThreeClip == null ||
+                firstContactMs <= 0 || secondContactMs <= 0 || thirdContactMs <= 0 ||
+                firstContactMs / 1000f >= attackOneClip.length ||
+                secondContactMs / 1000f >= attackTwoClip.length ||
+                thirdContactMs / 1000f >= attackThreeClip.length)
+            {
+                throw new System.InvalidOperationException($"플레이어 '{name}'의 Animator·Body·공격 클립과 접촉 시각을 확인해야 합니다.");
+            }
         }
 
         /// <summary>현재 예약의 선딜 진행도에 해당하는 자세를 즉시 표시합니다.</summary>
-        public void ShowWindup(int stage, float progress)
+        public void ShowWindup(int stage, float progress, int contactMs)
         {
-            SampleAttack(stage, progress, false);
+            SampleAttack(stage, progress, contactMs, false);
         }
 
         /// <summary>접촉 순간부터 공통 후딜 끝까지 진행도에 해당하는 자세를 즉시 표시합니다.</summary>
-        public void ShowRecovery(int stage, float progress)
+        public void ShowRecovery(int stage, float progress, int contactMs)
         {
-            SampleAttack(stage, progress, true);
+            SampleAttack(stage, progress, contactMs, true);
         }
 
-        private void SampleAttack(int stage, float progress, bool recovery)
+        private void SampleAttack(int stage, float progress, int contactMs, bool recovery)
         {
-            AnimationClip clip = stage == 2 ? attackTwoClip : stage == 3 ? attackThreeClip : attackOneClip;
+            AnimationClip clip = attackOneClip;
+            int state = AttackState;
+            if (stage == 2)
+            {
+                clip = attackTwoClip;
+                state = AttackTwoState;
+            }
+            else if (stage == 3)
+            {
+                clip = attackThreeClip;
+                state = AttackThreeState;
+            }
             if (clip == null || clip.length <= 0f)
             {
-                return;
+                throw new System.InvalidOperationException($"플레이어 '{name}'의 {stage}번 공격 클립 참조가 필요합니다.");
             }
 
-            int state = stage == 2 ? AttackTwoState : stage == 3 ? AttackThreeState : AttackState;
-            float contact = Mathf.Min(GetContactMs(stage) / 1000f, clip.length);
+            float contact = Mathf.Min(contactMs / 1000f, clip.length);
             // 키 경계에서 부동소수점 오차로 앞 스프라이트가 선택되지 않도록 합니다.
             float seconds = recovery
                 ? Mathf.Lerp(contact + 0.0001f, clip.length, progress)

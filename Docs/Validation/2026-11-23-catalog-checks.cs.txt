@@ -1,0 +1,132 @@
+
+if(UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Edit Mode 검사입니다.");
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+int checks=0;
+void Check(bool ok,string label)
+{
+    if(!ok) throw new System.Exception(label);
+    checks++;
+}
+void Reject(System.Action action,string fragment,string label)
+{
+    bool refused=false;
+    try { action(); }
+    catch(System.Exception error)
+    {
+        if(error is System.Reflection.TargetInvocationException) error=error.InnerException;
+        refused=error.Message.Contains(fragment);
+    }
+    Check(refused,label);
+}
+var root=UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>();
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var copy=UnityEngine.Object.Instantiate(source);
+var serialized=new UnityEditor.SerializedObject(copy);
+var list=serialized.FindProperty("entries");
+var objects=new System.Collections.Generic.List<UnityEngine.Object>();
+objects.Add(copy);
+var rootField=root.GetType().GetField("catalogConfig",flags);
+var configure=root.GetType().GetMethod("Configure",flags);
+var originalCatalog=rootField.GetValue(root);
+void CheckRootRejected(string message,string label)
+{
+    rootField.SetValue(root,copy);
+    try
+    {
+        Reject(()=>configure.Invoke(root,new object[]{new VContainer.ContainerBuilder()}),message,label);
+    }
+    finally { rootField.SetValue(root,originalCatalog); }
+}
+try
+{
+    source.Validate();
+    Check(source.Entries.Count==5,"all definitions migrated");
+    var definitions=new System.Collections.Generic.List<TopXTop.Enemy.EnemyCatalogGlue.Definition>();
+    foreach(var entry in source.Entries)
+    {
+        entry.Prefab.ValidateRequiredReferences();
+        definitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(entry.Id,entry.Prefab,
+            entry.StatsConfig.BaseMaxHp,entry.StatsConfig.BaseAttack,entry.StatsConfig.BaseDefense));
+    }
+    var catalog=new TopXTop.Enemy.EnemyCatalogGlue(definitions);
+    for(int i=1;i<=5;i++)
+    {
+        var difficulty=UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty"+i+"Config.asset");
+        catalog.ValidateDifficulty(difficulty);
+        Check(true,"difficulty registered "+i);
+    }
+    Reject(()=>catalog.GetRequired((TopXTop.Enemy.EnemyId)99),"99","no fallback for unknown ID");
+    list.GetArrayElementAtIndex(1).FindPropertyRelative("id").intValue=1;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("중복","duplicate ID blocks setup");
+    list.GetArrayElementAtIndex(1).FindPropertyRelative("id").intValue=0;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("2번","None ID identifies item");
+    list.GetArrayElementAtIndex(1).FindPropertyRelative("id").intValue=2;
+    var first=list.GetArrayElementAtIndex(0);
+    first.FindPropertyRelative("statsConfig").objectReferenceValue=null;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("스탯","missing stats stops setup");
+    var badStats=UnityEngine.Object.Instantiate(source.Entries[0].StatsConfig);
+    objects.Add(badStats);
+    var badStatsData=new UnityEditor.SerializedObject(badStats);
+    badStatsData.FindProperty("baseMaxHp").intValue=-1;
+    badStatsData.ApplyModifiedPropertiesWithoutUndo();
+    first.FindPropertyRelative("statsConfig").objectReferenceValue=badStats;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("Slime","invalid stats identifies ID");
+    first.FindPropertyRelative("statsConfig").objectReferenceValue=source.Entries[0].StatsConfig;
+    first.FindPropertyRelative("prefab").objectReferenceValue=null;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("프리팹","missing prefab stops setup");
+    var staging=new UnityEngine.GameObject("DefinitionValidationStaging");
+    staging.SetActive(false);
+    objects.Add(staging);
+    var broken=UnityEngine.Object.Instantiate(source.Entries[0].Prefab,staging.transform);
+    first.FindPropertyRelative("prefab").objectReferenceValue=broken;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+
+    var body=broken.GetType().GetField("body",flags);
+    var healthField=broken.GetType().GetField("healthBar",flags);
+    var health=(TopXTop.Enemy.EnemyHealthBarGlue)healthField.GetValue(broken);
+    healthField.SetValue(broken,null);
+    rootField.SetValue(root,copy);
+    try
+    {
+        configure.Invoke(root,new object[]{new VContainer.ContainerBuilder()});
+        Check(true,"missing health reference permits startup assembly");
+        healthField.SetValue(broken,health);
+        health.GetType().GetField("fill",flags).SetValue(health,null);
+        configure.Invoke(root,new object[]{new VContainer.ContainerBuilder()});
+        Check(true,"broken health fill permits startup assembly");
+    }
+    finally { rootField.SetValue(root,originalCatalog); }
+    body.SetValue(broken,null);
+    CheckRootRejected("Body","missing Body stops setup before pool use");
+    first.FindPropertyRelative("prefab").objectReferenceValue=source.Entries[0].Prefab;
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    list.DeleteArrayElementAtIndex(0);
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    CheckRootRejected("출현 1번","unregistered starting difficulty ID identifies item");
+    Reject(()=>new TopXTop.Enemy.EnemyCatalogGlue(new []{definitions[0],definitions[0]}),"중복","runtime duplicate ID");
+    definitions[0]=new TopXTop.Enemy.EnemyCatalogGlue.Definition(TopXTop.Enemy.EnemyId.Slime,
+        source.Entries[0].Prefab,999,1,0);
+    Check(catalog.GetRequired(TopXTop.Enemy.EnemyId.Slime).MaxHp==source.Entries[0].StatsConfig.BaseMaxHp,"runtime map copies definition values");
+    Check(typeof(TopXTop.Simulation.CombatFlowConfig).GetMethod("CreateTiming")==null &&
+        typeof(TopXTop.Simulation.CombatPresentationConfig).GetMethod("CreateFade")==null,"Config factory paths removed");
+    var flow=UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatFlowConfig>("Assets/Configs/Combat/CombatFlowConfig.asset");
+    var flowCopy=UnityEngine.Object.Instantiate(flow);
+    objects.Add(flowCopy);
+    var flowData=new UnityEditor.SerializedObject(flowCopy);
+    flowData.FindProperty("moveSpeed").floatValue=float.NaN;
+    flowData.ApplyModifiedPropertiesWithoutUndo();
+    Reject(flowCopy.Validate,"전투 설정","value validation rejects nonfinite input");
+    Check(!root.gameObject.scene.isDirty,"scene remains clean");
+    return $"{checks} catalog and startup checks PASS";
+}
+finally
+{
+    rootField.SetValue(root,originalCatalog);
+    for(int i=objects.Count-1;i>=0;i--) UnityEngine.Object.DestroyImmediate(objects[i]);
+}
+

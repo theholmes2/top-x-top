@@ -15,5 +15,5 @@ MonoBehaviour:
   difficultyId: 1
   maxTotalSpawnCount: 1
   enemies:
-  - prefab: {fileID: 110188202475069058, guid: eabcc350705c93245b4d61d6606b498c, type: 3}
+  - enemyId: 1
     maxSpawnCount: 1

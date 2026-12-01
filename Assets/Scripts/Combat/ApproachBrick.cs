@@ -5,7 +5,7 @@ namespace TopXTop.Combat
     /// <summary>앞칸까지 남은 거리와 쿨타임으로 달리기·대시·베기 구간을 계산합니다.</summary>
     public sealed class ApproachBrick
     {
-        /// <summary>한 대상에게 적용할 접근 구간과 타격 목표 시간입니다.</summary>
+        /// <summary>한 대상에게 적용할 달리기·대시·베기 구간입니다.</summary>
         public readonly struct Plan
         {
             /// <summary>일반 달리기 구간입니다.</summary>
@@ -17,19 +17,15 @@ namespace TopXTop.Combat
             /// <summary>대시 끝에 겹쳐서 재생할 베기 구간입니다.</summary>
             public double SlashSeconds { get; }
 
-            /// <summary>현재부터 앞칸에 도착하기까지 걸리는 시간입니다.</summary>
+            /// <summary>접근 계획 시작부터 앞칸에 도착하기까지 걸리는 시간입니다.</summary>
             public double ArrivalSeconds => RunSeconds + DashSeconds;
 
-            /// <summary>도착과 쿨타임을 모두 만족하는 첫 타격 목표입니다.</summary>
-            public double HitSeconds { get; }
-
-            /// <summary>계산된 구간과 타격 목표를 저장합니다.</summary>
-            public Plan(double runSeconds, double dashSeconds, double slashSeconds, double cooldownSeconds)
+            /// <summary>한 대상에게 계산된 세 이동·연출 구간을 저장합니다.</summary>
+            public Plan(double runSeconds, double dashSeconds, double slashSeconds)
             {
                 RunSeconds = runSeconds;
                 DashSeconds = dashSeconds;
                 SlashSeconds = slashSeconds;
-                HitSeconds = Math.Max(runSeconds + dashSeconds, cooldownSeconds);
             }
         }
 
@@ -52,9 +48,22 @@ namespace TopXTop.Combat
         private readonly double maxSlashSeconds;
 
         /// <summary>Inspector에서 확인한 임시 접근 수치를 받습니다.</summary>
-        public ApproachBrick(double runSpeed, double dashSpeed, double minDashDistance, double maxDashDistance,
-            double minSlashSeconds, double maxSlashSeconds)
+        public ApproachBrick(
+            double runSpeed,
+            double dashSpeed,
+            double minDashDistance,
+            double maxDashDistance,
+            double minSlashSeconds,
+            double maxSlashSeconds)
         {
+            if (!(runSpeed > 0d) || double.IsInfinity(runSpeed) ||
+                !(dashSpeed > runSpeed) || double.IsInfinity(dashSpeed) ||
+                !(minDashDistance > 0d && maxDashDistance >= minDashDistance) || double.IsInfinity(maxDashDistance) ||
+                !(minSlashSeconds > 0d && maxSlashSeconds >= minSlashSeconds) || double.IsInfinity(maxSlashSeconds))
+            {
+                throw new ArgumentOutOfRangeException(nameof(runSpeed), "접근 속도·거리·베기 시간은 유한한 순서 범위여야 합니다.");
+            }
+
             this.runSpeed = runSpeed;
             this.dashSpeed = dashSpeed;
             this.minDashDistance = minDashDistance;
@@ -66,12 +75,18 @@ namespace TopXTop.Combat
         /// <summary>일반 달리기로 준비 시각을 맞추거나 마지막 구간의 대시 거리를 역산합니다.</summary>
         public Plan Create(double distance, double cooldownSeconds)
         {
+            if (distance < 0d || double.IsNaN(distance) || double.IsInfinity(distance) ||
+                double.IsNaN(cooldownSeconds) || double.IsInfinity(cooldownSeconds))
+            {
+                throw new ArgumentOutOfRangeException(nameof(distance));
+            }
+
             distance = Math.Max(0d, distance);
             cooldownSeconds = Math.Max(0d, cooldownSeconds);
             double runOnly = distance / runSpeed;
             if (runOnly <= cooldownSeconds || distance < minDashDistance || dashSpeed <= runSpeed)
             {
-                return new Plan(runOnly, 0d, 0d, cooldownSeconds);
+                return new Plan(runOnly, 0d, 0d);
             }
 
             double requiredDash = (runOnly - cooldownSeconds) / (1d / runSpeed - 1d / dashSpeed);
@@ -80,10 +95,10 @@ namespace TopXTop.Combat
             double slashSeconds = Math.Min(maxSlashSeconds, dashSeconds * 0.65d);
             if (dashDistance < minDashDistance || slashSeconds < minSlashSeconds)
             {
-                return new Plan(runOnly, 0d, 0d, cooldownSeconds);
+                return new Plan(runOnly, 0d, 0d);
             }
 
-            return new Plan((distance - dashDistance) / runSpeed, dashSeconds, slashSeconds, cooldownSeconds);
+            return new Plan((distance - dashDistance) / runSpeed, dashSeconds, slashSeconds);
         }
 
         /// <summary>프레임이 베기 시작점을 지나도 남은 연출 시간이 충분한지 확인합니다.</summary>

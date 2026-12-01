@@ -88,6 +88,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyHealthBarGlue
   fill: {fileID: 1526664397916324748}
   opacity: {fileID: 3341949926661740553}
+  displayCanvas: {fileID: 4706976512148063818}
 --- !u!1 &2297462428176736592
 GameObject:
   m_ObjectHideFlags: 0
@@ -302,9 +303,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16b7d474bb97c4349b26811a8b539b17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyGlue
-  statsConfig: {fileID: 11400000, guid: cbb7d3b9b5b42004dbc94d3ddcad9d0b, type: 2}
   animationGlue: {fileID: 2364632241505941637}
   healthBar: {fileID: 3316565069482118855}
+  healthBarRoot: {fileID: 1421779684098104008}
+  body: {fileID: 8810225831840974542}
 --- !u!95 &6187185852312004619
 Animator:
   serializedVersion: 7
@@ -341,6 +343,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Character.CharacterAnimationGlue
   animator: {fileID: 6187185852312004619}
   attackOneClip: {fileID: 0}
+  attackTwoClip: {fileID: 0}
+  attackThreeClip: {fileID: 0}
   body: {fileID: 0}
 --- !u!1 &8166194785237448791
 GameObject:

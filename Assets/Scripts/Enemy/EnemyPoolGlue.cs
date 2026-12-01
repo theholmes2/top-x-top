@@ -37,18 +37,21 @@ namespace TopXTop.Enemy
         }
 
         /// <summary>비활성 개체를 대여하고 새 상태로 초기화합니다. 위치·활성화는 호출자가 맡습니다.</summary>
-        /// <param name="prefab">StatsConfig가 연결된 원본 프리팹입니다.</param>
-        public EnemyGlue Rent(EnemyGlue prefab)
+        /// <param name="definition">중앙에서 확정한 종류·프리팹·능력치 정의입니다.</param>
+        public EnemyGlue Rent(EnemyCatalogGlue.Definition definition)
         {
             if (disposed)
             {
                 throw new ObjectDisposedException(nameof(EnemyPoolGlue));
             }
 
-            if (prefab == null || prefab.StatsConfig == null)
+            EnemyGlue prefab = definition.Prefab;
+            if (prefab == null)
             {
-                throw new ArgumentException("StatsConfig가 연결된 적 프리팹이 필요합니다.", nameof(prefab));
+                throw new ArgumentException("유효한 적 정의와 프리팹이 필요합니다.", nameof(prefab));
             }
+
+            prefab.ValidateRequiredReferences();
 
             if (storage == null)
             {
@@ -78,14 +81,16 @@ namespace TopXTop.Enemy
 
             try
             {
-                instance.InitializeState();
+                instance.BindState(definition.Id, new EnemyState(
+                    definition.MaxHp,
+                    definition.Attack,
+                    definition.Defense));
                 rented.Add(instance);
                 return instance;
             }
             catch
             {
-                instance.UnbindState();
-                stack.Push(instance);
+                Retire(instance);
                 throw;
             }
         }
@@ -94,27 +99,57 @@ namespace TopXTop.Enemy
         /// <param name="instance">반환할 대여 개체입니다. 스폰 개체는 스폰 담당을 통해 반환합니다.</param>
         public bool TryReturn(EnemyGlue instance)
         {
-            if (disposed || instance == null || !rented.Remove(instance))
+            if (disposed || instance == null || !rented.Contains(instance))
             {
                 return false;
             }
 
             EnemyGlue prefab = origins[instance];
-            instance.gameObject.SetActive(false);
-            instance.UnbindState();
-            // 씬 종료 중 루트 개체를 다른 루트의 자식으로 옮기면 Unity 파괴 순회와 충돌할 수 있습니다.
-            // 반환 스택·원본 대응이 소유권을 추적하므로 재부모화 없이 비활성 상태로 보관합니다.
-            instance.transform.localPosition = Vector3.zero;
-            instance.transform.localRotation = Quaternion.identity;
-            instance.transform.localScale = prefab.transform.localScale;
-            var originalBody = prefab.GetComponentInChildren<SpriteRenderer>(true);
-            if (originalBody != null)
+            try
             {
-                instance.SetDisplayOrder(originalBody.sortingOrder);
+                instance.gameObject.SetActive(false);
+                instance.UnbindState();
+                // 파괴 순회 중 부모를 바꾸지 않습니다. 성공한 반환만 스택에 넣습니다.
+                instance.transform.localPosition = Vector3.zero;
+                instance.transform.localRotation = Quaternion.identity;
+                instance.transform.localScale = prefab.transform.localScale;
+                instance.SetDisplayOrder(prefab.Body.sortingOrder);
+                available[prefab].Push(instance);
+                rented.Remove(instance);
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+                Retire(instance);
             }
 
-            available[prefab].Push(instance);
+            // 초기화 실패 개체는 이 풀에서 폐기했으므로 호출자는 점유를 해제할 수 있습니다.
             return true;
+        }
+
+        /// <summary>재사용할 수 없는 개체의 구독·원본·대여 소유권을 풀 한 곳에서 정리합니다.</summary>
+        private void Retire(EnemyGlue instance)
+        {
+            try
+            {
+                if (instance != null)
+                {
+                    instance.UnbindState();
+                }
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+            }
+            finally
+            {
+                rented.Remove(instance);
+                origins.Remove(instance);
+                if (instance != null)
+                {
+                    DestroyOwned(instance.gameObject);
+                }
+            }
         }
 
         /// <summary>수명 종료 시 대여·보관 여부와 관계없이 생성한 모든 개체를 정리합니다.</summary>
@@ -126,14 +161,9 @@ namespace TopXTop.Enemy
             }
 
             disposed = true;
-            foreach (EnemyGlue instance in origins.Keys)
+            foreach (EnemyGlue instance in new List<EnemyGlue>(origins.Keys))
             {
-                if (instance != null)
-                {
-                    instance.gameObject.SetActive(false);
-                    instance.UnbindState();
-                    DestroyOwned(instance.gameObject);
-                }
+                Retire(instance);
             }
 
             if (storage != null)

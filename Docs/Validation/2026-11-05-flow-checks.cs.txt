@@ -1,4 +1,15 @@
 
+var testCatalogConfig = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCatalogGlue.Definition>();
+foreach (var entry in testCatalogConfig.Entries)
+{
+    testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+}
+var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
+var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var testFade = new TopXTop.Enemy.SpawnFadeBrick(testPresentation.EmptyLaneFadeSeconds, testPresentation.SpawnFadeSeconds);
+
 int checks = 0;
 var notes = new System.Collections.Generic.List<string>();
 System.Action<bool, string> check = (ok, label) => { if (!ok) throw new System.Exception(label); checks++; };
@@ -17,9 +28,13 @@ bool refused = false;
 try { skill.TryUse(long.MaxValue, targetB); } catch (System.ArgumentOutOfRangeException) { refused = true; }
 check(refused && targetB.CurrentHp == 29, "Overflow before damage");
 var schedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-check(schedule.TryTakeOpportunity(0) && !schedule.TryTakeOpportunity(0), "Immediate one spawn opportunity");
-check(!schedule.TryTakeOpportunity(999) && schedule.TryTakeOpportunity(1000), "1000ms opportunity");
-check(schedule.TryTakeOpportunity(10000) && schedule.NextSpawnAtMs == 11000 && !schedule.TryTakeOpportunity(10000), "Late spawn no backlog");
+check(schedule.IsDue(0) && schedule.IsDue(0) && schedule.NextSpawnAtMs == 0, "Due queries leave the initial opportunity pending");
+schedule.ConfirmSpawn(0);
+check(!schedule.IsDue(999) && schedule.IsDue(1000) && schedule.NextSpawnAtMs == 1000, "Full or failed attempts keep their original deadline");
+schedule.ConfirmSpawn(10000);
+check(schedule.NextSpawnAtMs == 11000 && !schedule.IsDue(10000), "A late successful spawn schedules from its actual time without backlog");
+schedule.ConfirmSpawn(10050);
+check(schedule.NextSpawnAtMs == 11050, "Early elimination refill schedules from its actual time");
 var counts = new TopXTop.Enemy.SpawnCountBrick(new int[] { 2, 1 }, 2);
 check(counts.TryAcquire(0) && counts.TryAcquire(0) && !counts.TryAcquire(1) && counts.TotalCount == 2, "Overall cap distinct from kind cap");
 check(counts.TryRelease(0) && counts.TryAcquire(1) && !counts.TryAcquire(1), "Independent kind cap");
@@ -30,9 +45,11 @@ var previousScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 bool previousDirty = previousScene.isDirty;
 var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Additive);
 var builder = new VContainer.ContainerBuilder();
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testCatalog);
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testFade);
 VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
 VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
-VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton).WithParameter("deathTimeoutMs", 2000);
 var container = builder.Build();
 var hitBus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
 var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
@@ -41,7 +58,7 @@ var slime = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("A
 var wolf = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Enemy/Wolf.prefab").GetComponent<TopXTop.Enemy.EnemyGlue>();
 var config = UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset"));
 var configData = new UnityEditor.SerializedObject(config);
-configData.FindProperty("enemies").GetArrayElementAtIndex(1).FindPropertyRelative("prefab").objectReferenceValue = wolf;
+configData.FindProperty("enemies").GetArrayElementAtIndex(1).FindPropertyRelative("enemyId").intValue = (int)TopXTop.Enemy.EnemyId.Wolf;
 configData.FindProperty("maxTotalSpawnCount").intValue = 10;
 configData.ApplyModifiedPropertiesWithoutUndo();
 try
@@ -52,7 +69,7 @@ try
     foreach (string expected in cycle)
     {
         check(spawner.TrySpawnNext(UnityEngine.Vector3.one, out var enemy), "Cycle spawn");
-        check(enemy.StatsConfig == (expected == "Slime" ? slime.StatsConfig : wolf.StatsConfig), "SlSlWolf cycle");
+        check(enemy.EnemyId == (expected == "Slime" ? TopXTop.Enemy.EnemyId.Slime : TopXTop.Enemy.EnemyId.Wolf), "SlSlWolf cycle");
         check(spawner.TryDespawn(enemy), "Cycle return");
     }
     check(spawner.TrySpawnNext(UnityEngine.Vector3.zero, out var first), "First");
@@ -64,9 +81,9 @@ try
     check(first.GetComponentInChildren<UnityEngine.SpriteRenderer>().sortingOrder == 2 && second.GetComponentInChildren<UnityEngine.SpriteRenderer>().sortingOrder == 1 && third.GetComponentInChildren<UnityEngine.SpriteRenderer>().sortingOrder == 0, "Oldest drawn in front");
     firstState.ChangeHp(-firstState.MaxHp);
     check(spawner.GetFirstLivingEnemy() == second, "Skip dead target");
-    check(spawner.TryDespawn(first) && !spawner.TryDespawn(first) && spawner.ActiveCount == 2 && spawner.GetActiveCount(slime) == 1, "Return once reduces counts");
+    check(spawner.TryDespawn(first) && !spawner.TryDespawn(first) && spawner.ActiveCount == 2 && spawner.GetActiveCount(TopXTop.Enemy.EnemyId.Slime) == 1, "Return once reduces counts");
     check(spawner.TrySpawnNext(UnityEngine.Vector3.one, out var reused) && object.ReferenceEquals(first, reused), "Skip full wolf, reuse free slime");
-    check(!object.ReferenceEquals(firstState, reused.State) && reused.State.CurrentHp == slime.StatsConfig.BaseMaxHp && firstState.CurrentHp == 0, "New spawn state restored");
+    check(!object.ReferenceEquals(firstState, reused.State) && reused.State.CurrentHp == testCatalog.GetRequired(TopXTop.Enemy.EnemyId.Slime).MaxHp && firstState.CurrentHp == 0, "New spawn state restored");
     check(spawner.GetFirstLivingEnemy() == second && reused.GetComponentInChildren<UnityEngine.SpriteRenderer>().sortingOrder == 0 && second.GetComponentInChildren<UnityEngine.SpriteRenderer>().sortingOrder == 2, "Re-rental appended to end");
     check(spawner.TryDespawn(second) && spawner.TryDespawn(third) && spawner.TryDespawn(reused), "Return remaining");
     configData.Update();
@@ -79,7 +96,7 @@ try
     foreach (string expected in cycle)
     {
         check(spawner.TrySpawnNext(UnityEngine.Vector3.zero, out var turnEnemy), "Saturated weighted spawn");
-        check(turnEnemy.StatsConfig == (expected == "Slime" ? slime.StatsConfig : wolf.StatsConfig), "Overall saturation preserves SlSlWolf cursor");
+        check(turnEnemy.EnemyId == (expected == "Slime" ? TopXTop.Enemy.EnemyId.Slime : TopXTop.Enemy.EnemyId.Wolf), "Overall saturation preserves SlSlWolf cursor");
         for (int retry = 0; retry < 3; retry++)
             check(!spawner.TrySpawnNext(UnityEngine.Vector3.zero, out _), "Full does not consume turn");
         check(spawner.TryDespawn(turnEnemy), "Saturated turn return");
@@ -89,7 +106,7 @@ try
     var multiPoint = new UnityEngine.GameObject("MultiTestPoint");
     var multiAttack = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(60, 8, 0)), 1000, 1000);
     var multiSchedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-    var multiTick = new TopXTop.Simulation.SimulationTickGlue(multiAttack, spawner, multiSchedule, multiConfig, multiPoint.transform, hitBus, null, multiPoint.transform, multiPoint.transform, null, 1f);
+    var multiTick = new TopXTop.Simulation.SimulationTickGlue(multiAttack, spawner, multiSchedule, multiConfig, multiPoint.transform, hitBus, null, multiPoint.transform, multiPoint.transform, null, 1f, new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20));
     multiTick.Start();
     long multiStart = multiSchedule.NextSpawnAtMs - 1000;
     check(spawner.ActiveCount == 1, "Startup only one despite cap3");
@@ -113,7 +130,7 @@ try
     var point = new UnityEngine.GameObject("TestPoint");
     var attack = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(60, 8, 0)), 1000, 1000);
     var frameSchedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-    var tick = new TopXTop.Simulation.SimulationTickGlue(attack, spawner, frameSchedule, config1, point.transform, hitBus, null, point.transform, point.transform, null, 1f);
+    var tick = new TopXTop.Simulation.SimulationTickGlue(attack, spawner, frameSchedule, config1, point.transform, hitBus, null, point.transform, point.transform, null, 1f, new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20));
     tick.Start();
     long startMs = frameSchedule.NextSpawnAtMs - 1000;
     var initial = spawner.GetFirstLivingEnemy();

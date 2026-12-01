@@ -1,0 +1,148 @@
+
+var testCatalogConfig = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCatalogGlue.Definition>();
+foreach (var entry in testCatalogConfig.Entries)
+{
+    testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+}
+var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
+var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var testFade = new TopXTop.Enemy.SpawnFadeBrick(testPresentation.EmptyLaneFadeSeconds, testPresentation.SpawnFadeSeconds);
+
+if (!UnityEditor.EditorApplication.isPlaying)
+{
+    throw new System.Exception("Play Mode에서 실행합니다.");
+}
+bool pausedBefore = UnityEditor.EditorApplication.isPaused;
+UnityEditor.EditorApplication.isPaused = true;
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+int checks = 0;
+int expectedErrors = 0;
+void Check(bool value, string label)
+{
+    if (!value) throw new System.Exception(label);
+    checks++;
+}
+var flow = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatFlowConfig>("Assets/Configs/Combat/CombatFlowConfig.asset");
+var presentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset");
+var builder = new VContainer.ContainerBuilder();
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testCatalog);
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testFade);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton).WithParameter("deathTimeoutMs", presentation.DeathTimeoutMs);
+var container = builder.Build();
+var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
+var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
+var spawner = (TopXTop.Enemy.EnemySpawnGlue)container.Resolve(typeof(TopXTop.Enemy.EnemySpawnGlue));
+var point = new UnityEngine.GameObject("Refactor verification point");
+var visualObject = UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Player/PlayerVisual.prefab"));
+var visual = visualObject.GetComponentInChildren<TopXTop.Character.CharacterAnimationGlue>();
+var backgroundSource = UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.BackgroundScrollGlue>();
+var background = UnityEngine.Object.Instantiate(backgroundSource);
+var phase = background.GetType().GetField("phase", flags);
+var ghosts = new TopXTop.Simulation.DashGhostTrailGlue(new TopXTop.Simulation.DashGhostTrailBrick(presentation.GhostLifetime, presentation.SlashInterval, presentation.DashInterval, presentation.SlashAlpha, presentation.DashAlpha), presentation.StationaryOffset);
+var timing = new TopXTop.Combat.AttackTimingBrick(flow.FirstContactMs, flow.SecondContactMs, flow.ThirdContactMs, flow.AttackRecoveryMs, flow.MinimumWindupMs);
+var attacker = new TopXTop.Enemy.EnemyState(100, 8, 0);
+var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(attacker), 460, 1000);
+var tick = new TopXTop.Simulation.SimulationTickGlue(skill, spawner, new TopXTop.Enemy.SpawnScheduleBrick(350),
+    config, point.transform, bus, visual, point.transform, point.transform, background, 0.9f, timing, null, ghosts);
+UnityEngine.Application.LogCallback onLog = (message, stack, type) =>
+{
+    if (type == UnityEngine.LogType.Exception && (message.Contains("refactor-test") || message.Contains("체력바") || message.Contains("공격 클립")))
+    {
+        expectedErrors++;
+    }
+};
+UnityEngine.Application.logMessageReceived += onLog;
+try
+{
+    long start = (long)(UnityEngine.Time.timeAsDouble * 1000);
+    tick.Start();
+    var enemy = spawner.GetCombatTarget();
+    var state = enemy.State;
+    var health = (TopXTop.Enemy.EnemyHealthBarGlue)typeof(TopXTop.Enemy.EnemyGlue).GetField("healthBar", flags).GetValue(enemy);
+    var fill = (UnityEngine.RectTransform)health.GetType().GetField("fill", flags).GetValue(health);
+    var enemyAnimator = enemy.GetComponentInChildren<UnityEngine.Animator>();
+    int hpNotifications = 0;
+    int hits = 0;
+    string hpPose = "";
+    state.HpChanged += (_, _) => throw new System.Exception("refactor-test HP observer");
+    state.HpChanged += (_, _) => { hpNotifications++; hpPose = visual.Body.sprite.name; };
+    bus.ObserverError = UnityEngine.Debug.LogException;
+    bus.Hit += (_, _) => throw new System.Exception("refactor-test hit observer");
+    bus.Hit += (_, _) => hits++;
+    tick.TickAt(start + 100, .1f);
+    Check(state.CurrentHp == 45 && skill.NextUseAtMs == 0 && fill.anchorMax.x == 1, "windup has no HP or cooldown changes");
+    tick.TickAt(start + 200, .1f);
+    Check(state.CurrentHp == 37 && hpNotifications == 1 && hits == 1 && skill.NextUseAtMs == start + 660, "observer exceptions preserve hit and cooldown");
+    Check(hpPose.EndsWith("attack1-02") && timing.RecoveryUntilMs == start + 600, "contact before HP and recovery committed");
+    Check(UnityEngine.Mathf.Approximately(fill.anchorMax.x, 37f / 45f) && enemyAnimator.GetCurrentAnimatorStateInfo(0).IsName("Hurt"), "same Tick R3 and Hurt");
+    float originalPhase = (float)phase.GetValue(background);
+    tick.TickAt(start + 350, .15f);
+    Check(spawner.ActiveCount == 2 && hits == 1, "spawn continues during recovery");
+    tick.TickAt(start + 599, .249f);
+    Check((float)phase.GetValue(background) == originalPhase, "background frozen in recovery");
+    tick.TickAt(start + 600, .001f);
+    tick.TickAt(start + 620, .02f);
+    tick.TickAt(start + 640, .02f);
+    var sprites = new System.Collections.Generic.HashSet<string>();
+    foreach (var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
+    {
+        if (sprite.name == "DashGhost" && sprite.enabled && sprite.sprite != null &&
+            sprite.sprite.name.StartsWith("adventurer-attack2"))
+        {
+            sprites.Add(sprite.sprite.name);
+        }
+    }
+    Check(sprites.Count >= 2 && (float)phase.GetValue(background) == originalPhase, "stationary compressed distinct ghosts");
+    tick.TickAt(start + 660, .02f);
+    Check(hits == 2 && hpPose.EndsWith("attack2-03"), "second contact preserved");
+    tick.TickAt(start + 5000, 4.34f);
+    Check(hits == 3 && hpPose.EndsWith("attack3-02") && skill.NextUseAtMs == start + 5460, "hitch one hit and actual-time cooldown");
+    tick.TickAt(start + 5000);
+    Check(hits == 3, "no repeated hitch backlog");
+
+    // Missing player clip is an intentional presentation failure; HP/cooldown/recovery still commit.
+    var clipField = visual.GetType().GetField("attackOneClip", flags);
+    var originalClip = clipField.GetValue(visual);
+    clipField.SetValue(visual, null);
+    tick.TickAt(start + 5460, .46f);
+    clipField.SetValue(visual, originalClip);
+    Check(hits == 4 && skill.NextUseAtMs == start + 5920 && timing.RecoveryUntilMs == start + 5860, "failed contact presentation still commits");
+    Check(spawner.TryDespawn(enemy), "return old live lease");
+    var slime = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Enemy/Slime.prefab").GetComponent<TopXTop.Enemy.EnemyGlue>();
+    Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, point.transform.position, out var reused) && reused == enemy && !object.ReferenceEquals(reused.State, state), "same object new State");
+    float ratio = fill.anchorMax.x;
+    state.ChangeHp(-5);
+    Check(fill.anchorMax.x == ratio, "old State cannot update rebound R3 view");
+
+    // A failed health bar is disabled while the body remains reusable.
+    var reusedHealth = (TopXTop.Enemy.EnemyHealthBarGlue)typeof(TopXTop.Enemy.EnemyGlue).GetField("healthBar", flags).GetValue(reused);
+    reusedHealth.GetType().GetField("displayCanvas", flags).SetValue(reusedHealth, null);
+    int beforeReturn = spawner.ActiveCount;
+    int beforeKindReturn = spawner.GetActiveCount(TopXTop.Enemy.EnemyId.Slime);
+    Check(spawner.TryDespawn(reused), "failed visual reset ends rental");
+    var rented = (System.Collections.Generic.HashSet<TopXTop.Enemy.EnemyGlue>)pool.GetType().GetField("rented", flags).GetValue(pool);
+    var origins = (System.Collections.Generic.Dictionary<TopXTop.Enemy.EnemyGlue,TopXTop.Enemy.EnemyGlue>)pool.GetType().GetField("origins", flags).GetValue(pool);
+    Check(!rented.Contains(reused) && origins.ContainsKey(reused) && !reusedHealth.gameObject.activeSelf, "health bar error disables UI and preserves pool ownership");
+    Check(spawner.GetActiveCount(TopXTop.Enemy.EnemyId.Slime) == beforeKindReturn - 1 && spawner.ActiveCount == beforeReturn - 1, "failed return releases kind and total counts");
+    Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, point.transform.position, out var fresh) && fresh == reused && !reusedHealth.gameObject.activeSelf, "body reuses safely while damaged UI stays off");
+
+    Check(expectedErrors >= 6, "intentional failures were reported");
+    return new { checks, expectedErrors, compressedPoses = string.Join(",", sprites) };
+}
+finally
+{
+    tick.Dispose();
+    ghosts.Dispose();
+    container.Dispose();
+    UnityEngine.Application.logMessageReceived -= onLog;
+    UnityEditor.EditorApplication.isPaused = pausedBefore;
+    UnityEngine.Object.Destroy(point);
+    UnityEngine.Object.Destroy(visualObject);
+    UnityEngine.Object.Destroy(background.gameObject);
+}
+

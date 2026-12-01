@@ -49,13 +49,16 @@ namespace TopXTop.Enemy
         }
 
         /// <summary>Animator 완료가 감지되지 않을 때 적용할 게임 시각 제한입니다.</summary>
-        private const int DeathTimeoutMs = 2000;
+        private readonly int deathTimeoutMs;
 
         /// <summary>프리팹별 생성·재사용·소유권 정리를 담당하는 공유 풀입니다.</summary>
         private readonly EnemyPoolGlue pool;
 
-        /// <summary>난이도 설정에서 복사한 종류별 원본 프리팹입니다.</summary>
-        private readonly List<EnemyGlue> prefabs = new List<EnemyGlue>();
+        /// <summary>난이도 설정에서 복사한 등장 순서별 적 ID입니다.</summary>
+        private List<EnemyId> enemyIds = new List<EnemyId>();
+
+        /// <summary>적 종류를 실물 프리팹과 시작 능력치로 해석하는 조회표입니다.</summary>
+        private readonly EnemyCatalogGlue catalog;
 
         /// <summary>등장 성공 순서를 보장하는 활성 개체 목록입니다. 재대여는 맨 뒤에 추가합니다.</summary>
         private readonly List<ActiveEnemy> active = new List<ActiveEnemy>();
@@ -66,17 +69,14 @@ namespace TopXTop.Enemy
         /// <summary>0번 전투 자리의 월드 X입니다.</summary>
         private float frontX;
 
-        /// <summary>난이도의 최대 스폰 수로 고정한 칸 간격입니다.</summary>
-        private float slotSpacing;
+        /// <summary>고정 칸 간격과 움직이는 줄의 뒤쪽 좌표 계산입니다.</summary>
+        private SpawnLayoutBrick layout;
 
         /// <summary>전체·종류별 동시 상한과 점유를 판정하는 순수 로직입니다.</summary>
         private SpawnCountBrick counts;
 
-        /// <summary>다음 순환 요청에서 시도할 종류의 순서입니다.</summary>
-        private int nextKindIndex;
-
-        /// <summary>현재 종류의 순환 차례에 남아 있는 수량입니다.</summary>
-        private int remainingInTurn;
+        /// <summary>점유 모델을 공유하고 수량 차례만 소유하는 순수 계산입니다.</summary>
+        private SpawnCycleBrick cycle;
 
         /// <summary>종료 후 스폰을 막고 중복 정리를 방지하는 상태입니다.</summary>
         private bool disposed;
@@ -89,9 +89,16 @@ namespace TopXTop.Enemy
 
         /// <summary>VContainer에서 공통 풀을 생성자로 주입받습니다.</summary>
         /// <param name="pool">대여·반환에 사용할 풀입니다.</param>
-        public EnemySpawnGlue(EnemyPoolGlue pool)
+        public EnemySpawnGlue(EnemyPoolGlue pool, EnemyCatalogGlue catalog, int deathTimeoutMs)
         {
             this.pool = pool ?? throw new ArgumentNullException(nameof(pool));
+            this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            if (deathTimeoutMs < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(deathTimeoutMs));
+            }
+
+            this.deathTimeoutMs = deathTimeoutMs;
         }
 
         /// <summary>유효한 난이도 참조와 상한을 복사합니다. 활성 개체가 있으면 변경을 거부합니다.</summary>
@@ -106,32 +113,44 @@ namespace TopXTop.Enemy
                 throw new InvalidOperationException("기존 스폰 개체를 먼저 반환해야 난이도를 변경할 수 있습니다.");
             }
 
+            ApplyDifficulty(config, frontX, backX);
+        }
+
+        /// <summary>암전 중 다음 난이도를 검사하고 이전 줄의 생존·사망 대여를 반환한 뒤 새 순환을 엽니다.</summary>
+        public void SwitchDifficulty(DifficultyConfig config, float frontX, float backX)
+        {
+            ThrowIfDisposed();
+            ApplyDifficulty(config, frontX, backX);
+        }
+
+        private void ApplyDifficulty(DifficultyConfig config, float frontX, float backX)
+        {
             if (config == null)
             {
                 throw new ArgumentNullException(nameof(config));
             }
 
-            if (!config.TryValidate(out string error))
-            {
-                throw new ArgumentException(error, nameof(config));
-            }
+            catalog.ValidateDifficulty(config);
 
-            this.frontX = frontX;
-            slotSpacing = config.MaxTotalSpawnCount > 1
-                ? (backX - frontX) / (config.MaxTotalSpawnCount - 1)
-                : 0f;
-
-            prefabs.Clear();
+            var nextLayout = new SpawnLayoutBrick(frontX, backX, config.MaxTotalSpawnCount);
+            var nextIds = new List<EnemyId>();
             var limits = new List<int>();
             foreach (EnemySpawnEntry entry in config.Enemies)
             {
-                prefabs.Add(entry.Prefab);
+                nextIds.Add(entry.Id);
                 limits.Add(entry.MaxSpawnCount);
             }
 
-            counts = new SpawnCountBrick(limits, config.MaxTotalSpawnCount);
-            nextKindIndex = 0;
-            remainingInTurn = counts.GetLimit(0);
+            var nextCounts = new SpawnCountBrick(limits, config.MaxTotalSpawnCount);
+            var nextCycle = new SpawnCycleBrick(nextCounts, nextIds.Count);
+
+            // 새 설정이 모두 유효한 경우에만 현재 전투의 대여를 끝냅니다.
+            ReturnAllLeases();
+            this.frontX = frontX;
+            layout = nextLayout;
+            enemyIds = nextIds;
+            counts = nextCounts;
+            cycle = nextCycle;
         }
 
         /// <summary>수량 가중 순환에서 가능한 종류를 찾아 전체에서 최대 한 마리만 등장시킵니다.</summary>
@@ -150,42 +169,38 @@ namespace TopXTop.Enemy
             }
 
             // 종류 수만큼만 탐색합니다. 모든 상한이 차도 반드시 유한하게 끝납니다.
-            for (int checkedKinds = 0; checkedKinds < prefabs.Count; checkedKinds++)
+            for (int checkedKinds = 0; checkedKinds < enemyIds.Count; checkedKinds++)
             {
-                if (TrySpawn(prefabs[nextKindIndex], position, out instance))
+                if (TrySpawn(enemyIds[cycle.NextKind], position, out instance))
                 {
-                    remainingInTurn--;
-                    if (remainingInTurn == 0)
-                    {
-                        AdvanceKind();
-                    }
+                    cycle.ConfirmSpawn();
 
                     return true;
                 }
 
-                AdvanceKind();
+                cycle.SkipKind();
             }
 
             return false;
         }
 
         /// <summary>지정한 종류 한 마리를 전체·종류별 상한 안에서 등장시킵니다.</summary>
-        /// <param name="prefab">현재 난이도에 등록된 원본 프리팹입니다.</param>
+        /// <param name="id">현재 난이도에 등록된 적 ID입니다.</param>
         /// <param name="position">활성화 전에 설정할 월드 위치입니다.</param>
         /// <param name="instance">성공 시 새 상태로 초기화된 대여 개체입니다.</param>
-        public bool TrySpawn(EnemyGlue prefab, Vector3 position, out EnemyGlue instance)
+        public bool TrySpawn(EnemyId id, Vector3 position, out EnemyGlue instance)
         {
             ThrowIfDisposed();
             EnsureConfigured();
             instance = null;
-            int index = prefabs.IndexOf(prefab);
+            int index = enemyIds.IndexOf(id);
             if (index < 0 || !counts.TryAcquire(index))
             {
                 return false;
             }
 
-            bool fadeIn = active.Count > 0;
-            if (fadeIn)
+            bool hasEnemiesAhead = active.Count > 0;
+            if (hasEnemiesAhead)
             {
                 position.x = GetNextSlotX();
             }
@@ -193,36 +208,39 @@ namespace TopXTop.Enemy
             EnemyGlue rented = null;
             try
             {
-                rented = pool.Rent(prefab);
+                rented = pool.Rent(catalog.GetRequired(id));
                 rented.transform.SetParent(null, false);
                 rented.transform.position = position;
                 active.Add(new ActiveEnemy(rented, index));
                 RefreshDisplayOrder();
+                rented.BeginSpawnFade(hasEnemiesAhead);
                 rented.gameObject.SetActive(true);
                 rented.ShowIdle();
-                if (fadeIn)
-                {
-                    rented.BeginSpawnFade();
-                }
 
                 instance = rented;
                 return true;
             }
             catch
             {
-                if (rented != null)
+                try
                 {
-                    int addedIndex = FindActiveIndex(rented);
-                    if (addedIndex >= 0)
+                    if (rented != null)
                     {
-                        active.RemoveAt(addedIndex);
-                    }
+                        int addedIndex = FindActiveIndex(rented);
+                        if (addedIndex >= 0)
+                        {
+                            active.RemoveAt(addedIndex);
+                        }
 
-                    pool.TryReturn(rented);
-                    RefreshDisplayOrder();
+                        pool.TryReturn(rented);
+                        RefreshDisplayOrder();
+                    }
+                }
+                finally
+                {
+                    counts.TryRelease(index);
                 }
 
-                counts.TryRelease(index);
                 throw;
             }
         }
@@ -230,10 +248,7 @@ namespace TopXTop.Enemy
         /// <summary>현재 줄 바로 뒤 칸을 계산합니다. 앞선 적이 당겨지는 중이면 그 줄의 위치를 따릅니다.</summary>
         private float GetNextSlotX()
         {
-            int tailIndex = active.Count - 1;
-            float tailSlotX = frontX + tailIndex * slotSpacing;
-            float tailOffset = Mathf.Max(0f, active[tailIndex].Instance.transform.position.x - tailSlotX);
-            return frontX + active.Count * slotSpacing + tailOffset;
+            return layout.GetNextX(active.Count, active[active.Count - 1].Instance.transform.position.x);
         }
 
         /// <summary>생존 적을 전진시키고 실제 이동 거리의 최댓값으로 사망 연출을 함께 이동시킵니다.</summary>
@@ -254,7 +269,7 @@ namespace TopXTop.Enemy
 
                 instance.AdvanceSpawnFade(deltaSeconds);
                 Vector3 destination = instance.transform.position;
-                destination.x = frontX + i * slotSpacing;
+                destination.x = layout.GetSlotX(i);
                 maxDistance = Mathf.Max(maxDistance, MoveEnemy(instance.transform, destination, movementLimit));
             }
 
@@ -332,15 +347,21 @@ namespace TopXTop.Enemy
             }
 
             ReleaseActive(index);
-            if (instance.TryPlayDeath())
+            try
             {
-                long animationDeadlineMs = Math.Min(nowMs, long.MaxValue - DeathTimeoutMs) + DeathTimeoutMs;
-                dying.Add(new DyingEnemy(instance, instance.State, animationDeadlineMs));
+                if (instance.TryPlayDeath())
+                {
+                    long deadline = TopXTop.Combat.AttackTimingBrick.AddTime(nowMs, deathTimeoutMs);
+                    dying.Add(new DyingEnemy(instance, instance.State, deadline));
+                    return true;
+                }
             }
-            else
+            catch (Exception error)
             {
-                pool.TryReturn(instance);
+                Debug.LogException(error);
             }
+
+            pool.TryReturn(instance);
 
             return true;
         }
@@ -387,10 +408,10 @@ namespace TopXTop.Enemy
         }
 
         /// <summary>해당 종류의 현재 점유 수를 제공합니다.</summary>
-        /// <param name="prefab">조회할 원본 프리팹입니다.</param>
-        public int GetActiveCount(EnemyGlue prefab)
+        /// <param name="id">조회할 적 ID입니다.</param>
+        public int GetActiveCount(EnemyId id)
         {
-            int index = prefabs.IndexOf(prefab);
+            int index = enemyIds.IndexOf(id);
             return index < 0 || counts == null ? 0 : counts.GetCount(index);
         }
 
@@ -403,30 +424,31 @@ namespace TopXTop.Enemy
             }
 
             disposed = true;
-            foreach (ActiveEnemy entry in active)
+            ReturnAllLeases();
+            enemyIds.Clear();
+            counts = null;
+        }
+
+        private void ReturnAllLeases()
+        {
+            for (int i = active.Count - 1; i >= 0; i--)
             {
+                ActiveEnemy entry = active[i];
                 pool.TryReturn(entry.Instance);
+                counts.TryRelease(entry.KindIndex);
+                active.RemoveAt(i);
             }
 
-            foreach (DyingEnemy entry in dying)
+            for (int i = dying.Count - 1; i >= 0; i--)
             {
+                DyingEnemy entry = dying[i];
                 if (entry.Instance != null && ReferenceEquals(entry.State, entry.Instance.State))
                 {
                     pool.TryReturn(entry.Instance);
                 }
+
+                dying.RemoveAt(i);
             }
-
-            dying.Clear();
-            active.Clear();
-            prefabs.Clear();
-            counts = null;
-        }
-
-        /// <summary>한 종류의 차례가 끝나거나 포화되면 다음 종류와 수량으로 이동합니다.</summary>
-        private void AdvanceKind()
-        {
-            nextKindIndex = (nextKindIndex + 1) % prefabs.Count;
-            remainingInTurn = counts.GetLimit(nextKindIndex);
         }
 
         /// <summary>현재 목록 크기로 표시 순서를 다시 계산해 먼저 등장한 생존 적이 앞에 보이게 합니다.</summary>
@@ -437,7 +459,14 @@ namespace TopXTop.Enemy
                 if (active[i].Instance != null)
                 {
                     // 누적 스폰 횟수를 쓰지 않아 장시간 실행해도 sortingOrder가 증가하지 않습니다.
-                    active[i].Instance.SetDisplayOrder(Math.Min(short.MaxValue, active.Count - i - 1));
+                    try
+                    {
+                        active[i].Instance.SetDisplayOrder(Math.Min(short.MaxValue, active.Count - i - 1));
+                    }
+                    catch (Exception error)
+                    {
+                        Debug.LogException(error);
+                    }
                 }
             }
         }

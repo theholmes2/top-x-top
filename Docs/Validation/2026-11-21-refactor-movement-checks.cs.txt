@@ -1,0 +1,187 @@
+
+var testCatalogConfig = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Enemy.EnemyCatalogConfig>("Assets/Configs/Enemy/EnemyCatalogConfig.asset");
+var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCatalogGlue.Definition>();
+foreach (var entry in testCatalogConfig.Entries)
+{
+    testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+}
+var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
+var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
+var testFade = new TopXTop.Enemy.SpawnFadeBrick(testPresentation.EmptyLaneFadeSeconds, testPresentation.SpawnFadeSeconds);
+
+bool paused = UnityEditor.EditorApplication.isPaused;
+UnityEditor.EditorApplication.isPaused = true;
+var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+int checks = 0;
+void Check(bool ok, string label)
+{
+    if (!ok) throw new System.Exception(label);
+    checks++;
+}
+void CheckOpacity(TopXTop.Enemy.EnemyGlue enemy, float expected, string label)
+{
+    var group = enemy.GetComponentInChildren<TopXTop.Enemy.EnemyHealthBarGlue>(true)
+        .GetComponent<UnityEngine.CanvasGroup>();
+    Check(group.gameObject.activeInHierarchy &&
+        UnityEngine.Mathf.Approximately(enemy.Body.color.a, expected) &&
+        UnityEngine.Mathf.Approximately(group.alpha, expected), label);
+}
+
+var builder = new VContainer.ContainerBuilder();
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testCatalog);
+VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testFade);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
+VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
+var container = builder.Build();
+var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
+var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000);
+var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset");
+var background = UnityEngine.Object.Instantiate(UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.BackgroundScrollGlue>());
+try
+{
+    spawner.Configure(config, 0, 1);
+    spawner.TrySpawnNext(UnityEngine.Vector3.right * 1.2f, out var first);
+    spawner.TrySpawnNext(UnityEngine.Vector3.right * 9f, out var second);
+    Check(UnityEngine.Mathf.Approximately(second.transform.position.x, 1.7f), "spawn follows moving tail offset");
+    CheckOpacity(first, 0f, "first body and health bar are transparent on spawn");
+    CheckOpacity(second, 0f, "queued body and health bar are transparent on spawn");
+    var extra = new UnityEngine.GameObject("Unrelated renderer").AddComponent<UnityEngine.SpriteRenderer>();
+    extra.transform.SetParent(second.transform, false);
+    extra.sortingOrder = -9;
+    second.SetDisplayOrder(7);
+    Check(second.Body.sortingOrder == 7 && extra.sortingOrder == -9, "explicit Body unaffected by unrelated renderer");
+    spawner.AdvanceMovement(0, 60, .06f);
+    CheckOpacity(first, .5f, "empty lane at 60ms");
+    CheckOpacity(second, .24f, "queued at 60ms, independent from first");
+    spawner.AdvanceMovement(0, 120, .06f);
+    CheckOpacity(first, 1f, "empty lane completes at 120ms");
+    spawner.AdvanceMovement(0, 125, .005f);
+    CheckOpacity(second, .5f, "queued at 125ms while stationary");
+    spawner.AdvanceMovement(0, 250, .125f);
+    CheckOpacity(second, 1f, "queued completes at 250ms");
+    var oldState = first.State;
+    var animator = first.GetComponentInChildren<UnityEngine.Animator>();
+    animator.Rebind();
+    animator.Update(0f);
+    oldState.ChangeHp(-oldState.MaxHp);
+    Check(spawner.TryBeginDeath(first, 250) && spawner.ActiveCount == 1, "death releases occupancy before animation");
+    float corpseX = first.transform.position.x;
+    float livingX = second.transform.position.x;
+    float moved = spawner.AdvanceMovement(.3f, 300, .1f);
+    Check(UnityEngine.Mathf.Approximately(moved, .3f) &&
+        UnityEngine.Mathf.Approximately(livingX - second.transform.position.x, moved) &&
+        UnityEngine.Mathf.Approximately(corpseX - first.transform.position.x, moved), "actual distance synchronizes corpse and living enemy");
+    var phaseField = background.GetType().GetField("phase", flags);
+    float oldPhase = (float)phaseField.GetValue(background);
+    background.Advance(moved);
+    Check(UnityEngine.Mathf.Approximately((float)phaseField.GetValue(background), oldPhase + moved), "background receives same actual distance");
+    spawner.AdvanceMovement(0, 2250, 0);
+    var rented = (System.Collections.Generic.HashSet<TopXTop.Enemy.EnemyGlue>)pool.GetType().GetField("rented", flags).GetValue(pool);
+    Check(!rented.Contains(first), "death timeout returns corpse");
+    second.Body.color = new UnityEngine.Color(.25f, .5f, .75f, .75f);
+    var authoredColor = second.Body.color;
+    var originalState = second.State;
+    Check(spawner.TryDespawn(second), "return colored lease");
+    Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, UnityEngine.Vector3.right, out var next) &&
+        next == second && !object.ReferenceEquals(next.State, originalState), "same body reuses a fresh state");
+    CheckOpacity(next, 0f, "re-rental starts at zero");
+    spawner.AdvanceMovement(0, 2310, .06f);
+    CheckOpacity(next, authoredColor.a * .5f, "midway uses this body's original alpha");
+    Check(spawner.TryDespawn(next) && next.State == null && next.Body.color == authoredColor,
+        "early pool return restores alpha and retains RGB");
+    Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, UnityEngine.Vector3.right, out var reused) && reused == next,
+        "same body immediately re-rents after interrupted fade");
+    CheckOpacity(reused, 0f, "interrupted elapsed cleared on new rental");
+    spawner.AdvanceMovement(0, 2430, .12f);
+    CheckOpacity(reused, authoredColor.a, "reused body and health bar reach original body alpha");
+    Check(reused.Body.color == authoredColor, "completed fade preserves body RGB and original alpha");
+    // 같은 중앙 Tick과 풀로 대시, 달리기, 후딜 중간 종료 시의 실제 위치와 첫 피해를 확인합니다.
+    var spawnMarker = new UnityEngine.GameObject("Approach test spawn");
+    var frontMarker = new UnityEngine.GameObject("Approach test front");
+    var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
+    try
+    {
+        void CheckApproach(float spawnX)
+        {
+            spawnMarker.transform.position = UnityEngine.Vector3.right * spawnX;
+            var testSpawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000);
+            var timing = new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20);
+            var skill = new TopXTop.Skill.SkillUseBrick(
+                new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 8, 0)), 525, 1000);
+            var schedule = new TopXTop.Enemy.SpawnScheduleBrick(10000);
+            var approach = new TopXTop.Combat.ApproachBrick(1, 4, .24, .9, .055, .12);
+            var tick = new TopXTop.Simulation.SimulationTickGlue(
+                skill, testSpawner, schedule, config, spawnMarker.transform, bus, null,
+                frontMarker.transform, frontMarker.transform, null, 1f, timing, approach);
+            try
+            {
+                tick.Start();
+                long start = schedule.NextSpawnAtMs - 10000;
+                var enemy = testSpawner.GetFirstLivingEnemy();
+                var state = enemy.State;
+                if (spawnX == .5f)
+                {
+                    // 16ms Tick에서 이동량은 15.625ms. 도착은 125.375ms이므로 타격은 126ms부터입니다.
+                    tick.TickAt(start + 16, .015625f);
+                    Check(timing.HasReservation && enemy.transform.position.x == .4375f, "first dash plans and moves");
+                    tick.TickAt(start + 125, .109375f);
+                    Check(enemy.transform.position.x == 0 && state.CurrentHp == 45, "fractional arrival rounds up");
+                    tick.TickAt(start + 126);
+                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 651, "first dash strikes on rounded deadline");
+                }
+                else if (spawnX > 0)
+                {
+                    tick.TickAt(start + 100, .1f);
+                    Check(!timing.HasReservation && state.CurrentHp == 45, "run-only has no in-flight strike");
+                    tick.TickAt(start + 125, .026f);
+                    Check(enemy.transform.position.x == 0 && timing.HasReservation, "run-only reserves after arrival");
+                    tick.TickAt(start + 324);
+                    Check(state.CurrentHp == 45, "first run-only contact waits for stationary windup");
+                    tick.TickAt(start + 325);
+                    Check(state.CurrentHp == 37, "run-only first contact");
+                }
+                else
+                {
+                    tick.TickAt(start + 200, .2f);
+                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 725, "previous hit starts recovery and cooldown");
+                    Check(testSpawner.TryDespawn(enemy), "previous target returned");
+                    Check(testSpawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, UnityEngine.Vector3.right * .5f, out var nextEnemy), "new lease for approach");
+                    var newState = nextEnemy.State;
+                    tick.TickAt(start + 599, .399f);
+                    Check(nextEnemy.transform.position.x == .5f && !timing.HasReservation, "recovery keeps new target stationary");
+                    tick.TickAt(start + 640, .125f);
+                    Check(UnityEngine.Mathf.Approximately(nextEnemy.transform.position.x, .34f) && timing.HasReservation, "only 40ms of 125ms frame is usable");
+                    tick.TickAt(start + 724, .084f);
+                    Check(newState.CurrentHp == 45, "partial recovery plan cannot hit before cooldown");
+                    tick.TickAt(start + 725, .0011f);
+                    Check(newState.CurrentHp == 37 && state.CurrentHp == 37 && timing.RecoveryStage == 1, "new lease hit at exact cooldown with combo reset");
+                }
+            }
+            finally
+            {
+                tick.Dispose();
+                testSpawner.Dispose();
+            }
+        }
+
+        CheckApproach(.5f);
+        CheckApproach(.125f);
+        CheckApproach(0f);
+    }
+    finally
+    {
+        UnityEngine.Object.Destroy(spawnMarker);
+        UnityEngine.Object.Destroy(frontMarker);
+    }
+
+    return $"{checks} fade, movement and approach checks PASS";
+}
+finally
+{
+    spawner.Dispose();
+    container.Dispose();
+    UnityEngine.Object.Destroy(background.gameObject);
+    UnityEditor.EditorApplication.isPaused = paused;
+}
+
