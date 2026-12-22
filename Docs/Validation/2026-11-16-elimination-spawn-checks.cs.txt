@@ -47,11 +47,12 @@ void RunScenario(
     var attacker = new TopXTop.Enemy.EnemyState(100, attackPower, 0);
     var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(attacker), 1, 1000);
     var schedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-    using var tick = new TopXTop.Simulation.SimulationTickGlue(
-        skill, spawner, schedule, difficulty, point.transform, bus, null,
-        point.transform, point.transform, null, 1f, timing);
+    var testSkills = new TopXTop.Skill.SkillCatalog(new TopXTop.Skill.SkillEntry("basic_attack", "평타", .4f, 0, TopXTop.Skill.TargetType.Single, skill));
+    var testActions = new TopXTop.Skill.CombatActionBrick(testSkills, timing, 250, 351);
+    using var tick = new TopXTop.Simulation.SimulationTickGlue(testSkills, spawner, schedule, difficulty, point.transform, bus, null,
+        point.transform, point.transform, null, 1f, timing, testActions);
     tick.Start();
-    Check(spawner.ActiveCount == 1 && timing.HasReservation && skill.NextUseAtMs == 0,
+    Check(spawner.ActiveCount == 1 && timing.HasReservation && skill.NextUseAtMs == schedule.NextSpawnAtMs - 999,
         "startup spawns one, binds the target and reserves its first contact in that Tick");
     verify(tick, schedule, spawner, pool, schedule.NextSpawnAtMs - 1000);
 }
@@ -80,33 +81,28 @@ void VerifyWipe(
     tick.TickAt(start + 599, 0.399f);
     Check(spawner.ActiveCount == 1 && second.State.IsAlive, "recovery prevents early next hit");
     tick.TickAt(start + 600, 0.001f);
+    tick.TickAt(start + 800, .2f);
     var replacement = spawner.GetFirstLivingEnemy();
     Check(spawner.ActiveCount == 1 && !secondState.IsAlive && replacement != second, "final kill replenishes one in the same Tick");
     Check(first.gameObject.activeSelf && second.gameObject.activeSelf, "replenishment while dying objects remain");
-    Check(schedule.NextSpawnAtMs == start + 1600, "early wipe resets regular deadline from its actual success time");
-    tick.TickAt(start + 600);
+    Check(schedule.NextSpawnAtMs == start + 1800, "early wipe resets regular deadline from its actual success time");
+    tick.TickAt(start + 800);
     Check(spawner.ActiveCount == 1, "same-time Tick cannot add another enemy");
     tick.TickAt(start + 999, 0.399f);
     Check(spawner.ActiveCount == 1 && replacement.State.IsAlive, "400ms common recovery maintained");
 
     var replacementState = replacement.State;
-    tick.TickAt(start + 1000, 0.001f);
-    Check(!replacementState.IsAlive && spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 2000,
-        "next wipe again replaces exactly one before its reservation");
+    tick.TickAt(start + 1200);
+    tick.TickAt(start + 1400);
+    Check(!replacementState.IsAlive && schedule.NextSpawnAtMs == start + 2400, "second wipe deadline");
     var lastState = spawner.GetFirstLivingEnemy().State;
-    tick.TickAt(start + 2000);
-    var survivor = spawner.GetFirstLivingEnemy();
-    Check(!lastState.IsAlive && survivor != null && survivor.State.IsAlive && spawner.ActiveCount == 1,
-        "due regular spawn followed by simultaneous kill leaves only the new survivor");
-    Check(schedule.NextSpawnAtMs == start + 3000, "regular success schedules from now");
-
-    Check(spawner.TryDespawn(survivor), "empty field prepared for same-Tick spawn and hit");
-    tick.TickAt(start + 3000);
-    Check(spawner.ActiveCount == 0 && schedule.NextSpawnAtMs == start + 4000,
-        "new regular spawn can die on its birth Tick without a second spawn");
-    tick.TickAt(start + 3001);
-    Check(spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 4001,
-        "deferred wipe immediately fills on next Tick and moves the deadline");
+    tick.TickAt(start + 2200);
+    tick.TickAt(start + 2400);
+    Check(!lastState.IsAlive && spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 3400,
+        "regular spawn and death share a single spawn");
+    Check(spawner.TryDespawn(spawner.GetFirstLivingEnemy()), "empty field");
+    tick.TickAt(start + 3400);
+    Check(spawner.ActiveCount == 1 && schedule.NextSpawnAtMs == start + 4400, "new spawn waits for windup");
     Check(spawner.TrySpawnNext(point.transform.position, out _) && spawner.TrySpawnNext(point.transform.position, out _) &&
         !spawner.TrySpawnNext(point.transform.position, out _) && spawner.ActiveCount == 3, "overall and kind limits retained");
 }
@@ -170,9 +166,13 @@ void VerifyFullToVacancy(
     Check(!first.IsAlive && spawner.ActiveCount == 3 && schedule.NextSpawnAtMs == start + 6200,
         "5.2 full at Tick start; nonfinal lethal hit and overdue refill succeed on that Tick");
 
-    var second = spawner.GetCombatTarget().State;
+    var secondEnemy = spawner.GetCombatTarget();
+    var second = secondEnemy.State;
     second.ChangeHp(1 - second.CurrentHp);
     tick.TickAt(start + 5400);
+    Check(spawner.TryBeginDeath(secondEnemy, start + 5400) == false, "new windup keeps target alive");
+    second.ChangeHp(-second.CurrentHp);
+    Check(spawner.TryBeginDeath(secondEnemy, start + 5400), "independent death");
     Check(!second.IsAlive && spawner.ActiveCount == 2 && schedule.NextSpawnAtMs == start + 6200,
         "5.4 another kill with survivors waits for 6.2");
     tick.TickAt(start + 6199);

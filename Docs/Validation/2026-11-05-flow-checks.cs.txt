@@ -107,7 +107,10 @@ try
     var multiPoint = new UnityEngine.GameObject("MultiTestPoint");
     var multiAttack = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(60, 8, 0)), 1000, 1000);
     var multiSchedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-    var multiTick = new TopXTop.Simulation.SimulationTickGlue(multiAttack, spawner, multiSchedule, multiConfig, multiPoint.transform, hitBus, null, multiPoint.transform, multiPoint.transform, null, 1f, new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20));
+    var multiTiming = new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20);
+    var multiSkills = new TopXTop.Skill.SkillCatalog(new TopXTop.Skill.SkillEntry("basic_attack", "평타", .4f, 0, TopXTop.Skill.TargetType.Single, multiAttack));
+    var multiActions = new TopXTop.Skill.CombatActionBrick(multiSkills, multiTiming, 250, 1350);
+    var multiTick = new TopXTop.Simulation.SimulationTickGlue(multiSkills, spawner, multiSchedule, multiConfig, multiPoint.transform, hitBus, null, multiPoint.transform, multiPoint.transform, null, 1f, multiTiming, multiActions);
     multiTick.Start();
     long multiStart = multiSchedule.NextSpawnAtMs - 1000;
     check(spawner.ActiveCount == 1, "Startup only one despite cap3");
@@ -131,37 +134,38 @@ try
     var point = new UnityEngine.GameObject("TestPoint");
     var attack = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(60, 8, 0)), 1000, 1000);
     var frameSchedule = new TopXTop.Enemy.SpawnScheduleBrick(1000);
-    var tick = new TopXTop.Simulation.SimulationTickGlue(attack, spawner, frameSchedule, config1, point.transform, hitBus, null, point.transform, point.transform, null, 1f, new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20));
+    var testTiming = new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20);
+    var testSkills = new TopXTop.Skill.SkillCatalog(new TopXTop.Skill.SkillEntry("basic_attack", "평타", .4f, 0, TopXTop.Skill.TargetType.Single, attack));
+    var testActions = new TopXTop.Skill.CombatActionBrick(testSkills, testTiming, 250, 1350);
+    var tick = new TopXTop.Simulation.SimulationTickGlue(testSkills, spawner, frameSchedule, config1, point.transform, hitBus, null, point.transform, point.transform, null, 1f, testTiming, testActions);
     tick.Start();
     long startMs = frameSchedule.NextSpawnAtMs - 1000;
     var initial = spawner.GetFirstLivingEnemy();
     var initialState = initial.State;
-    check(spawner.ActiveCount == 1 && initialState.CurrentHp == 45 && attack.NextUseAtMs == 0, "Immediate spawn and read-only first windup");
+    check(spawner.ActiveCount == 1 && initialState.CurrentHp == 45 && attack.NextUseAtMs == startMs + 1000, "Immediate spawn and first windup starts cooldown");
     tick.TickAt(startMs + 199);
-    check(initialState.CurrentHp == 45 && attack.NextUseAtMs == 0, "No damage or cooldown before contact");
+    check(initialState.CurrentHp == 45 && attack.NextUseAtMs == startMs + 1000, "Windup consumes cooldown before damage");
     tick.TickAt(startMs + 200);
-    check(initialState.CurrentHp == 37 && attack.NextUseAtMs == startMs + 1200, "First hit and cooldown at contact");
-    tick.TickAt(startMs + 1199);
-    check(initialState.CurrentHp == 37, "No early damage");
-    for (int i = 1; i <= 4; i++)
+    check(initialState.CurrentHp == 37 && attack.NextUseAtMs == startMs + 1000, "First contact preserves start cooldown");
+    for (int i = 1; i <= 5; i++)
     {
-        tick.TickAt(startMs + 200 + i * 1000);
-        check(initialState.CurrentHp == 37 - i * 8, "1000ms HP progression");
+        long next = startMs + i * 1350;
+        tick.TickAt(next);
+        check(initialState.CurrentHp == 45 - i * 8, "Start does not damage");
+        tick.TickAt(next + (i % 3 == 1 ? 300 : 200));
     }
-    tick.TickAt(startMs + 5200);
     var respawned = spawner.GetFirstLivingEnemy();
-    check(initialState.CurrentHp == 0 && spawner.ActiveCount == 1 && respawned != null, "Death frees slot and replenishes in the same tick");
-    check(!object.ReferenceEquals(initialState, respawned.State) && respawned.State.CurrentHp == 45, "Replacement receives a new undamaged State");
-    check(!spawner.TryBeginDeath(initial, startMs + 5200), "Old death cannot release a live lease");
-    tick.TickAt(startMs + 6199);
-    check(spawner.ActiveCount == 1 && respawned.State.CurrentHp == 45, "Replacement retains previous cooldown");
-    tick.TickAt(startMs + 6200);
-    check(spawner.ActiveCount == 1 && respawned.State.CurrentHp == 37, "Replacement attacked when cooldown ends");
+    check(!initialState.IsAlive && spawner.ActiveCount == 1 && respawned.State != initialState, "Single replacement");
+    check(!spawner.TryBeginDeath(initial, initialState, startMs + 7000), "Old lease rejected");
+    tick.TickAt(startMs + 8100);
+    check(respawned.State.CurrentHp == 45, "New target waits for contact");
+    tick.TickAt(startMs + 8300);
+    check(respawned.State.CurrentHp == 37, "New target first contact");
     tick.Dispose();
     int frozenHp = respawned.State.CurrentHp;
     tick.TickAt(startMs + 20000);
     check(respawned.State.CurrentHp == frozenHp, "Disposed tick stops");
-    notes.Add("TickAt: immediate spawn at " + startMs + "ms; first contact +200; HP37/29/21/13/5/death at +5200; same-tick replacement; next hit at +6200");
+    notes.Add("TickAt: immediate spawn at " + startMs + "ms; first contact +200; HP37/29/21/13/5/death at +6950; same-tick replacement; next hit at +8300");
     // 타입 등록으로 생성된 서비스의 실제 컨테이너 종료를 검사합니다.
     container.Dispose();
     check(spawner.IsDisposed && respawned == null, "Container disposes spawner and pool instances");

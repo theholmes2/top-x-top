@@ -16,3 +16,6 @@ MonoBehaviour:
   displayName: "\uAE30\uBCF8\uACF5\uACA9"
   baseCooldownMs: 1000
   powerPermille: 1000
+  CastRange: 0.4
+  EffectRange: 0
+  TargetType: 0

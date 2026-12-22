@@ -49,7 +49,7 @@ namespace TopXTop.Difficulty
             var labels = new List<string>(model.DifficultyIds.Count);
             foreach (int id in model.DifficultyIds)
             {
-                labels.Add(id == 0 ? "집" : $"난이도 {id}");
+                labels.Add(id == DifficultySelectionViewModel.HomeId ? "집" : $"난이도 {id}");
             }
 
             difficultyDropdown.ClearOptions();

@@ -150,7 +150,7 @@ namespace TopXTop.Difficulty
         /// <summary>새 적을 스폰한 Tick에서 화면을 밝히고 중앙 난이도 문구를 지운 뒤 완료를 알립니다.</summary>
         public void BeginReveal(int difficultyId, Action onFinished, CharacterAnimationGlue homePlayer = null)
         {
-            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || difficultyId < 0)
+            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || difficultyId < DifficultySelectionViewModel.HomeId)
             {
                 throw new InvalidOperationException("암전 완료 후 유효한 난이도와 수신자로 화면을 복구해야 합니다.");
             }
@@ -158,7 +158,7 @@ namespace TopXTop.Difficulty
             try
             {
                 phase = Phase.Reveal;
-                difficultyTitle.text = difficultyId == 0 ? "집" : $"난이도 {difficultyId}";
+                difficultyTitle.text = difficultyId == DifficultySelectionViewModel.HomeId ? "집" : $"난이도 {difficultyId}";
                 difficultyTitle.alpha = 1f;
 
                 Sequence current = CreateSequence();

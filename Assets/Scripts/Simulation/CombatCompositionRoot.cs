@@ -120,7 +120,7 @@ namespace TopXTop.Simulation
         /// <summary>조립 전에 필수 원본과 실제 씬 연결을 확인합니다.</summary>
         private void ValidateSceneReferences()
         {
-            if (!playerConfig || !startingDifficulty || !skillCatalog || !combatActions || !battleCamera ||
+            if (!playerConfig || !startingDifficulty || !skillCatalog || !battleCamera ||
                 !flowConfig || !presentationConfig || !catalogConfig ||
                 !enemySpawnPoint || !frontPoint || !backPoint || !background)
             {
@@ -216,54 +216,41 @@ namespace TopXTop.Simulation
             {
                 throw new InvalidOperationException("스킬 목록과 입력·자동 대기 설정을 확인하세요.");
             }
-            var skills = new Dictionary<string, SkillUseBrick>(StringComparer.Ordinal);
-            var ranges = new Dictionary<string, float>(StringComparer.Ordinal);
-            var ids = new List<string>();
-            var names = new List<string>();
+            var entries = new List<SkillEntry>();
             var attack = new AttackBrick(player);
             foreach (var config in skillCatalog.Skills)
             {
                 if (!config)
                 {
-                    throw new InvalidOperationException("스킬 목록에 누락된 정의가 있습니다.");
+                    throw new InvalidOperationException("스킬 정의가 누락되었습니다.");
                 }
                 config.Validate();
-                if (!skills.TryAdd(config.SkillId, new SkillUseBrick(attack, config.BaseCooldownMs, config.PowerPermille)))
-                {
-                    throw new InvalidOperationException($"중복 스킬 ID: {config.SkillId}");
-                }
-                ids.Add(config.SkillId);
-                names.Add(config.DisplayName);
-                ranges.Add(config.SkillId, config.ForwardRange);
+                var use = new SkillUseBrick(attack, config.BaseCooldownMs, config.PowerPermille);
+                entries.Add(new SkillEntry(config.SkillId, config.DisplayName,
+                    config.CastRange, config.EffectRange, config.TargetType, use));
             }
-            if (!skills.TryGetValue(CombatActionViewModel.Basic, out var basicAttack))
-            {
-                throw new InvalidOperationException("스킬 목록에 기본공격이 필요합니다.");
-            }
-            int manualInterval = skillCatalog.Skills[ids.IndexOf(CombatActionViewModel.Basic)].BaseCooldownMs;
-            if (skillCatalog.AutoIntervalMs <= manualInterval)
-            {
-                throw new InvalidOperationException("자동 평타 간격은 수동 평타 간격보다 길어야 합니다.");
-            }
-            var actions = new CombatActionViewModel(skills, ranges, ids.ToArray(), names.ToArray(),
-                skillCatalog.BufferMs, skillCatalog.AutoIntervalMs - manualInterval);
-            builder.RegisterInstance(actions);
-            builder.RegisterBuildCallback(_ => combatActions.Bind(actions));
-            builder.RegisterDisposeCallback(_ =>
-            {
-                if (combatActions)
-                {
-                    combatActions.Unbind();
-                }
-                actions.Dispose();
-            });
+            var catalog = new SkillCatalog(entries.ToArray());
             var timing = new AttackTimingBrick(
                 flowConfig.FirstContactMs,
                 flowConfig.SecondContactMs,
                 flowConfig.ThirdContactMs,
                 flowConfig.AttackRecoveryMs,
-                flowConfig.MinimumWindupMs);
-            builder.RegisterInstance(basicAttack);
+                flowConfig.MinimumWindupMs, flowConfig.CompressionMs);
+            var actions = new CombatActionBrick(catalog, timing, skillCatalog.BufferMs, skillCatalog.AutoIntervalMs);
+            builder.RegisterInstance(catalog);
+            builder.RegisterInstance(actions);
+            if (combatActions)
+            {
+                builder.Register<CombatActionViewModel>(Lifetime.Scoped);
+                builder.RegisterBuildCallback(scope => combatActions.Bind(scope.Resolve<CombatActionViewModel>()));
+                builder.RegisterDisposeCallback(_ =>
+                {
+                    if (combatActions)
+                    {
+                        combatActions.Unbind();
+                    }
+                });
+            }
             builder.RegisterInstance(timing);
             builder.Register<CombatHitBus>(Lifetime.Singleton);
             builder.RegisterBuildCallback(container =>
@@ -384,7 +371,7 @@ namespace TopXTop.Simulation
                 throw new InvalidOperationException("난이도 선택 목록에는 씬의 시작 난이도 에셋도 포함해야 합니다.");
             }
 
-            var selectableIds = new List<int>(byId.Keys) { 0 };
+            var selectableIds = new List<int>(byId.Keys) { DifficultySelectionViewModel.HomeId };
             builder.Register<DifficultySelectionViewModel>(Lifetime.Scoped)
                 .WithParameter<IReadOnlyList<int>>(selectableIds)
                 .WithParameter(startingDifficulty.DifficultyId);

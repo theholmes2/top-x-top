@@ -16,4 +16,6 @@ MonoBehaviour:
   displayName: "\uC2A4\uB9E4\uC2DC"
   baseCooldownMs: 2500
   powerPermille: 2000
-  forwardRange: 0
+  CastRange: 0.4
+  EffectRange: 0
+  TargetType: 0

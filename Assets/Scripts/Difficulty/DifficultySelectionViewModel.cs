@@ -8,6 +8,7 @@ namespace TopXTop.Difficulty
     /// <summary>선택한 난이도와 전투에 적용된 난이도를 구분하고 확정 요청을 중앙 Tick에 전달합니다.</summary>
     public sealed class DifficultySelectionViewModel : IDisposable
     {
+        public const int HomeId = 0;
         private readonly ReadOnlyCollection<int> difficultyIds;
         private readonly ReactiveProperty<(int Applied, int Selected, bool Busy)> values;
         private bool requestPending;
@@ -30,7 +31,7 @@ namespace TopXTop.Difficulty
             var options = new List<int>(difficultyIds.Count);
             foreach (int id in difficultyIds)
             {
-                if (id < 0 || options.Contains(id))
+                if (id < DifficultySelectionViewModel.HomeId || options.Contains(id))
                 {
                     throw new ArgumentException($"난이도 번호 {id}가 유효하지 않거나 중복되었습니다.", nameof(difficultyIds));
                 }

@@ -70,6 +70,9 @@ namespace TopXTop.Simulation
         /// <summary>선딜 표시를 시작할 최소 남은 밀리초입니다.</summary>
         public int MinimumWindupMs => minimumWindupMs;
 
+        /// <summary>원래 선딜에서 이 시간 이상 단축될 때 잔상을 표시합니다.</summary>
+        [Min(1)] public int CompressionMs = 50;
+
         /// <summary>모든 난이도가 공유하는 정기 스폰 간격 밀리초입니다.</summary>
         [SerializeField]
         private int spawnIntervalMs = 1000;

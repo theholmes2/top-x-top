@@ -111,9 +111,10 @@ try
                 new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 8, 0)), 525, 1000);
             var schedule = new TopXTop.Enemy.SpawnScheduleBrick(10000);
             var approach = new TopXTop.Combat.ApproachBrick(1, 4, .24, .9, .055, .12);
-            var tick = new TopXTop.Simulation.SimulationTickGlue(
-                skill, testSpawner, schedule, config, spawnMarker.transform, bus, null,
-                frontMarker.transform, frontMarker.transform, null, 1f, timing, approach);
+            var testSkills = new TopXTop.Skill.SkillCatalog(new TopXTop.Skill.SkillEntry("basic_attack", "평타", .4f, 0, TopXTop.Skill.TargetType.Single, skill));
+            var testActions = new TopXTop.Skill.CombatActionBrick(testSkills, timing, 250, 875);
+            var tick = new TopXTop.Simulation.SimulationTickGlue(testSkills, testSpawner, schedule, config, spawnMarker.transform, bus, null,
+                frontMarker.transform, frontMarker.transform, null, 1f, timing, testActions, approach);
             try
             {
                 tick.Start();
@@ -128,7 +129,7 @@ try
                     tick.TickAt(start + 125, .109375f);
                     Check(enemy.transform.position.x == 0 && state.CurrentHp == 45, "fractional arrival rounds up");
                     tick.TickAt(start + 126);
-                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 651, "first dash strikes on rounded deadline");
+                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 541, "first dash strikes on rounded deadline");
                 }
                 else if (spawnX > 0)
                 {
@@ -144,18 +145,22 @@ try
                 else
                 {
                     tick.TickAt(start + 200, .2f);
-                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 725, "previous hit starts recovery and cooldown");
+                    Check(state.CurrentHp == 37 && skill.NextUseAtMs == start + 525, "windup starts cooldown");
                     Check(testSpawner.TryDespawn(enemy), "previous target returned");
                     Check(testSpawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, UnityEngine.Vector3.right * .5f, out var nextEnemy), "new lease for approach");
                     var newState = nextEnemy.State;
                     tick.TickAt(start + 599, .399f);
                     Check(nextEnemy.transform.position.x == .5f && !timing.HasReservation, "recovery keeps new target stationary");
                     tick.TickAt(start + 640, .125f);
-                    Check(UnityEngine.Mathf.Approximately(nextEnemy.transform.position.x, .34f) && timing.HasReservation, "only 40ms of 125ms frame is usable");
+                    Check(UnityEngine.Mathf.Approximately(nextEnemy.transform.position.x, .46f) && !timing.HasReservation, "only 40ms of 125ms frame is usable");
                     tick.TickAt(start + 724, .084f);
                     Check(newState.CurrentHp == 45, "partial recovery plan cannot hit before cooldown");
-                    tick.TickAt(start + 725, .0011f);
-                    Check(newState.CurrentHp == 37 && state.CurrentHp == 37 && timing.RecoveryStage == 1, "new lease hit at exact cooldown with combo reset");
+                    tick.TickAt(start + 875, .151f);
+                    Check(newState.CurrentHp == 45, "cooldown must finish before dash");
+                    tick.TickAt(start + 1101, .226f);
+                    Check(newState.CurrentHp == 45 && timing.HasReservation, "remaining distance below minimum dash uses windup");
+                    tick.TickAt(start + 1301, .2f);
+                    Check(newState.CurrentHp == 37 && state.CurrentHp == 37 && timing.RecoveryStage == 1, "new lease hit after short run with combo reset");
                 }
             }
             finally

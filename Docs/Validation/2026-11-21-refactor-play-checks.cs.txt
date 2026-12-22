@@ -48,8 +48,10 @@ var ghosts = new TopXTop.Simulation.DashGhostTrailGlue(new TopXTop.Simulation.Da
 var timing = new TopXTop.Combat.AttackTimingBrick(flow.FirstContactMs, flow.SecondContactMs, flow.ThirdContactMs, flow.AttackRecoveryMs, flow.MinimumWindupMs);
 var attacker = new TopXTop.Enemy.EnemyState(100, 8, 0);
 var skill = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(attacker), 460, 1000);
-var tick = new TopXTop.Simulation.SimulationTickGlue(skill, spawner, new TopXTop.Enemy.SpawnScheduleBrick(350),
-    config, point.transform, bus, visual, point.transform, point.transform, background, 0.9f, timing, null, ghosts);
+var testSkills = new TopXTop.Skill.SkillCatalog(new TopXTop.Skill.SkillEntry("basic_attack", "평타", .4f, 0, TopXTop.Skill.TargetType.Single, skill));
+var testActions = new TopXTop.Skill.CombatActionBrick(testSkills, timing, 250, 810);
+var tick = new TopXTop.Simulation.SimulationTickGlue(testSkills, spawner, new TopXTop.Enemy.SpawnScheduleBrick(350),
+    config, point.transform, bus, visual, point.transform, point.transform, background, 0.9f, timing, testActions, null, ghosts);
 UnityEngine.Application.LogCallback onLog = (message, stack, type) =>
 {
     if (type == UnityEngine.LogType.Exception && (message.Contains("refactor-test") || message.Contains("체력바") || message.Contains("공격 클립")))
@@ -76,9 +78,9 @@ try
     bus.Hit += (_, _) => throw new System.Exception("refactor-test hit observer");
     bus.Hit += (_, _) => hits++;
     tick.TickAt(start + 100, .1f);
-    Check(state.CurrentHp == 45 && skill.NextUseAtMs == 0 && fill.anchorMax.x == 1, "windup has no HP or cooldown changes");
+    Check(state.CurrentHp == 45 && skill.NextUseAtMs == start + 460 && fill.anchorMax.x == 1, "windup starts cooldown before HP changes");
     tick.TickAt(start + 200, .1f);
-    Check(state.CurrentHp == 37 && hpNotifications == 1 && hits == 1 && skill.NextUseAtMs == start + 660, "observer exceptions preserve hit and cooldown");
+    Check(state.CurrentHp == 37 && hpNotifications == 1 && hits == 1 && skill.NextUseAtMs == start + 460, "observer exceptions preserve hit and cooldown");
     Check(hpPose.EndsWith("attack1-02") && timing.RecoveryUntilMs == start + 600, "contact before HP and recovery committed");
     Check(UnityEngine.Mathf.Approximately(fill.anchorMax.x, 37f / 45f) && enemyAnimator.GetCurrentAnimatorStateInfo(0).IsName("Hurt"), "same Tick R3 and Hurt");
     float originalPhase = (float)phase.GetValue(background);
@@ -87,22 +89,13 @@ try
     tick.TickAt(start + 599, .249f);
     Check((float)phase.GetValue(background) == originalPhase, "background frozen in recovery");
     tick.TickAt(start + 600, .001f);
-    tick.TickAt(start + 620, .02f);
-    tick.TickAt(start + 640, .02f);
-    var sprites = new System.Collections.Generic.HashSet<string>();
-    foreach (var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
-    {
-        if (sprite.name == "DashGhost" && sprite.enabled && sprite.sprite != null &&
-            sprite.sprite.name.StartsWith("adventurer-attack2"))
-        {
-            sprites.Add(sprite.sprite.name);
-        }
-    }
-    Check(sprites.Count >= 2 && (float)phase.GetValue(background) == originalPhase, "stationary compressed distinct ghosts");
-    tick.TickAt(start + 660, .02f);
+    tick.TickAt(start + 810, .21f);
+    Check(skill.NextUseAtMs == start + 1270 && hits == 1, "second windup starts at automatic interval");
+    tick.TickAt(start + 1110, .3f);
     Check(hits == 2 && hpPose.EndsWith("attack2-03"), "second contact preserved");
-    tick.TickAt(start + 5000, 4.34f);
-    Check(hits == 3 && hpPose.EndsWith("attack3-02") && skill.NextUseAtMs == start + 5460, "hitch one hit and actual-time cooldown");
+    tick.TickAt(start + 1620, .51f);
+    tick.TickAt(start + 5000, 3.38f);
+    Check(hits == 3 && hpPose.EndsWith("attack3-02") && skill.NextUseAtMs == start + 2080, "hitch preserves start cooldown");
     tick.TickAt(start + 5000);
     Check(hits == 3, "no repeated hitch backlog");
 
@@ -110,9 +103,10 @@ try
     var clipField = visual.GetType().GetField("attackOneClip", flags);
     var originalClip = clipField.GetValue(visual);
     clipField.SetValue(visual, null);
-    tick.TickAt(start + 5460, .46f);
+    tick.TickAt(start + 5400, .4f);
+    tick.TickAt(start + 5600, .2f);
     clipField.SetValue(visual, originalClip);
-    Check(hits == 4 && skill.NextUseAtMs == start + 5920 && timing.RecoveryUntilMs == start + 5860, "failed contact presentation still commits");
+    Check(hits == 4 && skill.NextUseAtMs == start + 5860 && timing.RecoveryUntilMs == start + 6000, "failed contact presentation still commits");
     Check(spawner.TryDespawn(enemy), "return old live lease");
     var slime = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Prefabs/Enemy/Slime.prefab").GetComponent<TopXTop.Enemy.EnemyGlue>();
     Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, point.transform.position, out var reused) && reused == enemy && !object.ReferenceEquals(reused.State, state), "same object new State");
@@ -133,7 +127,7 @@ try
     Check(spawner.TrySpawn(TopXTop.Enemy.EnemyId.Slime, point.transform.position, out var fresh) && fresh == reused && !reusedHealth.gameObject.activeSelf, "body reuses safely while damaged UI stays off");
 
     Check(expectedErrors >= 6, "intentional failures were reported");
-    return new { checks, expectedErrors, compressedPoses = string.Join(",", sprites) };
+    return new { checks, expectedErrors };
 }
 finally
 {

@@ -95,6 +95,15 @@ namespace TopXTop.Character
             }
         }
 
+        internal void FinishRecovery(bool moving)
+        {
+            SetMoving(moving);
+            if (PlayFromStart(moving ? RunState : IdleState))
+            {
+                animator.Update(0f);
+            }
+        }
+
         /// <summary>실제 플레이어 연출의 필수 참조와 클립 안의 접촉 시각을 검사합니다.</summary>
         public void ValidateAttackReferences(int firstContactMs, int secondContactMs, int thirdContactMs)
         {

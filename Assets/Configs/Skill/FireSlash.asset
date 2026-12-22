@@ -16,4 +16,6 @@ MonoBehaviour:
   displayName: "\uBD88 \uBCA0\uAE30"
   baseCooldownMs: 6000
   powerPermille: 2500
-  forwardRange: 1.15
+  CastRange: 1.15
+  EffectRange: 1.15
+  TargetType: 1

@@ -72,6 +72,31 @@ namespace TopXTop.Combat
             this.maxSlashSeconds = maxSlashSeconds;
         }
 
+        internal static double Remaining(double forward, double range)
+        {
+            return Math.Max(0, forward - range);
+        }
+
+        /// <summary>전방 거리가 0 이상이고 사거리 끝의 허용 오차 이내이면 true, 뒤쪽이거나 범위를 벗어나면 false입니다.</summary>
+        internal static bool InReach(double forward, double range)
+        {
+            return forward >= 0 && Remaining(forward, range) <= .00001;
+        }
+
+        internal static double Step(double remaining, double speed, double seconds)
+        {
+            return Math.Min(remaining, speed * seconds);
+        }
+
+        internal double Step(Plan plan, double elapsed, double seconds, double remaining)
+        {
+            if (elapsed + seconds >= plan.ArrivalSeconds)
+            {
+                return remaining;
+            }
+            return Math.Min(remaining, DistanceAt(plan, elapsed + seconds) - DistanceAt(plan, elapsed));
+        }
+
         /// <summary>일반 달리기로 준비 시각을 맞추거나 마지막 구간의 대시 거리를 역산합니다.</summary>
         public Plan Create(double distance, double cooldownSeconds)
         {
@@ -89,7 +114,7 @@ namespace TopXTop.Combat
                 return new Plan(runOnly, 0d, 0d);
             }
 
-            double requiredDash = (runOnly - cooldownSeconds) / (1d / runSpeed - 1d / dashSpeed);
+            double requiredDash = distance - cooldownSeconds * runSpeed;
             double dashDistance = Math.Min(requiredDash, Math.Min(distance, maxDashDistance));
             double dashSeconds = dashDistance / dashSpeed;
             double slashSeconds = Math.Min(maxSlashSeconds, dashSeconds * 0.65d);
@@ -98,7 +123,7 @@ namespace TopXTop.Combat
                 return new Plan(runOnly, 0d, 0d);
             }
 
-            return new Plan((distance - dashDistance) / runSpeed, dashSeconds, slashSeconds);
+            return new Plan(Math.Max(cooldownSeconds, (distance - dashDistance) / runSpeed), dashSeconds, slashSeconds);
         }
 
         /// <summary>프레임이 베기 시작점을 지나도 남은 연출 시간이 충분한지 확인합니다.</summary>

@@ -1,0 +1,33 @@
+var root = UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>();
+T Get<T>() => (T)root.Container.Resolve(typeof(T));
+var tick = (TopXTop.Simulation.SimulationTickGlue)Get<VContainer.Unity.ITickable>();
+var actions = Get<TopXTop.Skill.CombatActionBrick>();
+var catalog = Get<TopXTop.Skill.SkillCatalog>();
+var view = UnityEngine.Object.FindFirstObjectByType<TopXTop.Skill.CombatActionView>();
+var spawner = Get<TopXTop.Enemy.EnemySpawnGlue>();
+var hunter = UnityEngine.GameObject.Find("PlayerVisual").transform;
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var timing = Get<TopXTop.Combat.AttackTimingBrick>();
+long now = (long)(UnityEngine.Time.timeAsDouble*1000);
+if(actions.Auto) view.Auto.onClick.Invoke();
+for(int i=0;i<120;i++) tick.TickAt(now+=10,.01f);
+var enemy = spawner.GetFirstLivingEnemy();
+var lease = enemy.State;
+lease.ChangeMaxHp(500);
+enemy.transform.position = hunter.position + UnityEngine.Vector3.right*1.6f;
+int hp = lease.CurrentHp;
+var fire = catalog["fire_slash"].Use;
+if (!actions.Press("fire_slash")) throw new Exception("제자리 입력 거절");
+view.GetType().GetMethod("Bind",flags).Invoke(view,new object[]{Get<TopXTop.Skill.CombatActionViewModel>()});
+if(actions.Pending!="fire_slash" || actions.Auto) throw new Exception("재바인딩");
+for(int i=0;i<100 && fire.NextUseAtMs==0;i++)
+{
+    tick.TickAt(now+=10,.01f);
+    if(enemy.transform.position.x-hunter.position.x>1.15001f && fire.NextUseAtMs!=0) throw new Exception("접근 중 소비");
+}
+long cooldown = fire.NextUseAtMs;
+float range = enemy.transform.position.x-hunter.position.x;
+if(Math.Abs(range-1.15f)>.00002f || cooldown!=now+6000 || lease.CurrentHp!=hp) throw new Exception("경계 시작 "+range);
+tick.TickAt(now+=500,.5f);
+if(lease.CurrentHp>=hp || fire.NextUseAtMs!=cooldown) throw new Exception("경계 피해");
+return $"PASS range {range}, damage {hp-lease.CurrentHp}, cooldown {cooldown}, rebind";

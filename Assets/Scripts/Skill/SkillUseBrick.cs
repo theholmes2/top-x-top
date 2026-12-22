@@ -13,7 +13,7 @@ namespace TopXTop.Skill
         /// <summary>공격자의 현재 능력치로 피해를 한 번 적용하는 효과입니다.</summary>
         private readonly AttackBrick attack;
 
-        /// <summary>성공 후 기다릴 스킬별 쿨타임이며 단위는 밀리초입니다.</summary>
+        /// <summary>실제 동작을 시작한 시각부터 다음 시작까지의 최소 간격입니다. 단위는 밀리초입니다.</summary>
         private readonly int cooldownMs;
 
         /// <summary>SO에서 읽어 전달한 위력 천분율입니다. 1000은 1배입니다.</summary>
@@ -46,12 +46,29 @@ namespace TopXTop.Skill
             this.powerPermille = powerPermille;
         }
 
-        internal bool ApplyAdditionalTarget(CharacterState target, out int damage)
+        internal int CooldownMs => cooldownMs;
+
+        /// <summary>시작 조건을 충족하면 다음 사용 시각을 갱신하고 true, 실패하면 기존 시각을 유지하고 false를 반환합니다.</summary>
+        internal bool TryStart(long nowMs, CharacterState target)
+        {
+            if (!CanUse(nowMs, target))
+            {
+                return false;
+            }
+            NextUseAtMs = nowMs + cooldownMs;
+            return true;
+        }
+
+        /// <summary>서로 다른 공격자와 대상이 모두 생존하면 true, 대상 누락·자기 공격·사망이면 false입니다. 거리와 쿨타임은 별도로 검사합니다.</summary>
+        internal bool ValidTarget(CharacterState target) => attack.CanAttack(target);
+
+        /// <summary>시작한 스킬의 피해를 한 대상에 적용하면 0 피해도 true, 대상이 유효하지 않으면 false입니다. 쿨타임은 다시 소비하지 않습니다.</summary>
+        internal bool ApplyHit(CharacterState target, out int damage)
         {
             return attack.TryAttack(target, powerPermille, out damage);
         }
 
-        /// <summary>피해와 쿨타임을 바꾸지 않고 예약 시각의 스킬 사용 가능 여부를 확인합니다.</summary>
+        /// <summary>예정 시작 시각에 쿨타임이 끝났고 다음 시각을 표현할 수 있으며 대상이 유효하면 true, 하나라도 실패하면 false입니다. 상태는 변경하지 않습니다.</summary>
         public bool CanUse(long atMs, CharacterState target)
         {
             return atMs >= NextUseAtMs && atMs <= long.MaxValue - cooldownMs && attack.CanAttack(target);
@@ -66,7 +83,7 @@ namespace TopXTop.Skill
         }
 
         /// <summary>
-        /// 요청 시각에 사용 가능하면 최대 한 번 공격합니다. 첫 유효 요청은 즉시 성공할 수 있습니다.
+        /// 즉시 사용 경로에서 동작 시작과 한 대상의 피해 적용을 연달아 처리합니다.
         /// 0피해 성공도 쿨타임을 소비하며, 대상·생존·쿨타임 실패는 다음 시각을 바꾸지 않습니다.
         /// </summary>
         /// <param name="nowMs">Unity가 아닌 호출 측에서 공급한 0 이상의 정수 밀리초 시각입니다.</param>
@@ -77,29 +94,12 @@ namespace TopXTop.Skill
         public bool TryUse(long nowMs, CharacterState target, out int appliedDamage)
         {
             appliedDamage = 0;
-            if (nowMs < 0)
+            if (nowMs < 0 || nowMs > long.MaxValue - cooldownMs)
             {
                 throw new ArgumentOutOfRangeException(nameof(nowMs));
             }
 
-            if (nowMs < NextUseAtMs)
-            {
-                return false;
-            }
-
-            if (nowMs > long.MaxValue - cooldownMs)
-            {
-                throw new ArgumentOutOfRangeException(nameof(nowMs));
-            }
-
-            if (!attack.TryAttack(target, powerPermille, out appliedDamage))
-            {
-                return false;
-            }
-
-            // 실제 성공한 시각에서 다음 시각을 잡습니다. 밀린 공격을 반복 실행하지 않습니다.
-            NextUseAtMs = nowMs + cooldownMs;
-            return true;
+            return TryStart(nowMs, target) && ApplyHit(target, out appliedDamage);
         }
     }
 }

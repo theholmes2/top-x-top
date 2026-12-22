@@ -1,14 +1,16 @@
+// 새 Play Mode 세션에서 단독 실행합니다. TickAt으로 실제 시각보다 앞선 시간을 사용합니다.
 var root=UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>();var scope=root.Container;
 T Get<T>()=>(T)scope.Resolve(typeof(T));
 var tick=(TopXTop.Simulation.SimulationTickGlue)Get<VContainer.Unity.ITickable>();
 var sp=Get<TopXTop.Enemy.EnemySpawnGlue>();var dv=Get<TopXTop.Difficulty.DifficultySelectionViewModel>();
-var b=UnityEngine.GameObject.Find("CombatActions").GetComponentsInChildren<UnityEngine.UI.Button>();
+var view = UnityEngine.Object.FindFirstObjectByType<TopXTop.Skill.CombatActionView>();
+var b = view.ButtonParent.GetComponentsInChildren<UnityEngine.UI.Button>();
 var hunter=UnityEngine.GameObject.Find("PlayerVisual").transform;var camera=UnityEngine.Camera.main;
 long now=(long)(UnityEngine.Time.timeAsDouble*1000);
 var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
 var tr=UnityEngine.Object.FindFirstObjectByType<TopXTop.Difficulty.DifficultyTransitionGlue>();
 void Complete(){var seq=(DG.Tweening.Sequence)tr.GetType().GetField("sequence",flags).GetValue(tr);if(seq!=null)DG.Tweening.TweenExtensions.Complete(seq,true);}
-if(b[3].GetComponentInChildren<TMPro.TMP_Text>().text.Contains("켜짐")) b[3].onClick.Invoke();
+if(view.Auto.GetComponentInChildren<TMPro.TMP_Text>().text.Contains("켜짐")) view.Auto.onClick.Invoke();
 dv.Select(2);dv.Confirm();tick.TickAt(++now);Complete();tick.TickAt(++now);Complete();tick.TickAt(++now);
 while(sp.ActiveCount<3 && sp.TrySpawnNext(hunter.position+UnityEngine.Vector3.right*.5f,out _)){}
 var enemies=UnityEngine.Object.FindObjectsByType<TopXTop.Enemy.EnemyGlue>(UnityEngine.FindObjectsSortMode.None).Where(x=>x.State!=null&&x.State.IsAlive).OrderBy(x=>x.transform.position.x).ToArray();
@@ -26,9 +28,9 @@ if(kills!=3 || wallet.Balance-before!=gold || hunter.position!=pos)throw new Exc
 while(now<timing.RecoveryUntilMs-80)tick.TickAt(now+=10,.01f);
 b[1].onClick.Invoke();b[2].onClick.Invoke();
 if(!b[1].GetComponentInChildren<TMPro.TMP_Text>().text.Contains("예약"))throw new Exception("쿨타임 중 기존 예약 소실");
-b[3].onClick.Invoke();
-var basic=Get<TopXTop.Skill.SkillUseBrick>();long prev=basic.NextUseAtMs;
+view.Auto.onClick.Invoke();
+var basic=Get<TopXTop.Skill.SkillCatalog>().Basic.Use;long prev=basic.NextUseAtMs;
 for(int i=0;i<900 && basic.NextUseAtMs==prev;i++)tick.TickAt(now+=10,.01f);
 if(basic.NextUseAtMs==prev)throw new Exception("평타 미재개");
-return $"제자리 불 베기 3마리 각 1회, 골드 {gold}, 불 베기 재입력 거절 후 강타 예약 유지, 자동 평타 재개";
+return $"제자리 불 베기 3마리 각 1회, 골드 {gold}, 불 베기 재입력 거절 후 스매시 예약 유지, 자동 평타 재개";
 }finally{bus.Defeated-=K;}

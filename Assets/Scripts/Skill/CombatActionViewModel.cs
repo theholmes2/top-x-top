@@ -1,71 +1,41 @@
 using System;
-using System.Collections.Generic;
 using R3;
 
 namespace TopXTop.Skill
 {
-    /// <summary>전투 화면의 자동·대시 선택과 다음 수동 입력 한 칸을 관리합니다.</summary>
+    /// <summary>슬롯 순서와 이름을 복사하고 입력 상태 변화를 R3로 알립니다.</summary>
     public sealed class CombatActionViewModel : IDisposable
     {
-        internal const string Basic = "basic_attack";
-        internal readonly Dictionary<string, SkillUseBrick> Skills;
-        internal readonly Dictionary<string, float> Ranges;
-        internal readonly string[] Ids;
-        internal readonly string[] Names;
-        internal readonly int BufferMs;
-        internal readonly int AutoDelayMs;
-        internal Func<string, bool> Accept;
+        private readonly CombatActionBrick actions;
         private readonly Subject<Unit> changed = new Subject<Unit>();
         internal Observable<Unit> Changed => changed;
-        internal string Pending { get; private set; }
-        internal bool Auto { get; private set; } = true;
-        internal bool Dash { get; private set; } = true;
+        internal readonly (string Id, string Name)[] Slots;
+        internal bool Auto => actions.Auto;
+        internal bool Dash => actions.Dash;
+        internal string Pending => actions.Pending;
 
-        internal CombatActionViewModel(Dictionary<string, SkillUseBrick> skills, Dictionary<string, float> ranges,
-            string[] ids, string[] names, int bufferMs, int autoDelayMs)
+        /// <summary>표시용 슬롯과 현재 입력 상태를 연결합니다.</summary>
+        public CombatActionViewModel(CombatActionBrick actions, SkillCatalog catalog)
         {
-            Skills = skills;
-            Ranges = ranges;
-            Ids = ids;
-            Names = names;
-            BufferMs = bufferMs;
-            AutoDelayMs = autoDelayMs;
-        }
-
-        internal void Press(string id)
-        {
-            if (Accept?.Invoke(id) == true)
+            this.actions = actions;
+            Slots = new (string, string)[catalog.Slots.Count];
+            for (int i = 0; i < Slots.Length; i++)
             {
-                Pending = id;
-                changed.OnNext(Unit.Default);
+                var entry = catalog.Slots[i];
+                Slots[i] = (entry.Id, entry.DisplayName);
             }
+            actions.Changed += Refresh;
         }
 
-        internal void Clear()
-        {
-            if (Pending != null)
-            {
-                Pending = null;
-                changed.OnNext(Unit.Default);
-            }
-        }
+        private void Refresh() => changed.OnNext(Unit.Default);
+        internal void Press(string id) => actions.Press(id);
+        internal void ToggleAuto() => actions.ToggleAuto();
+        internal void ToggleDash() => actions.ToggleDash();
 
-        internal void ToggleAuto()
-        {
-            Auto = !Auto;
-            changed.OnNext(Unit.Default);
-        }
-
-        internal void ToggleDash()
-        {
-            Dash = !Dash;
-            changed.OnNext(Unit.Default);
-        }
-
-        /// <summary>전투 화면 종료 시 입력과 구독을 해제합니다.</summary>
+        /// <summary>전투 화면 종료 시 상태 알림을 해제합니다.</summary>
         public void Dispose()
         {
-            Accept = null;
+            actions.Changed -= Refresh;
             changed.Dispose();
         }
     }

@@ -1,0 +1,37 @@
+void Check(bool ok, string label)
+{
+    if (!ok) throw new Exception(label);
+}
+var timing = new TopXTop.Combat.AttackTimingBrick(200,300,200,400,20,50);
+Check(timing.GetStationaryStrikeAt(1900,2000)==2200,"start vs impact");
+Check(timing.GetStationaryStrikeAt(long.MaxValue-1,0)==long.MaxValue,"saturation");
+timing.Reserve(2200);
+Check(timing.AdvanceWindup(2050,true,out _,out bool ghost) && ghost,"50ms");
+Check(timing.AdvanceWindup(2125,true,out float p,out _) && p==.5f,"half");
+timing.Cancel();
+timing.Reserve(2200);
+Check(timing.AdvanceWindup(2049,true,out _,out ghost) && !ghost,"49ms");
+timing.ConfirmHit(2200);
+Check(timing.GetStationaryStrikeAt(2350,2400)==2900,"recovery");
+var approach = new TopXTop.Combat.ApproachBrick(.9,4,.24,.9,.055,.12);
+var plan = approach.Create(1.2,.7);
+Check(plan.RunSeconds>=.7 && plan.DashSeconds>0 && Math.Abs(approach.DistanceAt(plan,100)-1.2)<.000001,"dash after cooldown");
+var actor = new TopXTop.Enemy.EnemyState(100,8,0);
+var use = new TopXTop.Skill.SkillUseBrick(new TopXTop.Combat.AttackBrick(actor),1000,1000);
+var entry = new TopXTop.Skill.SkillEntry("basic_attack","평타",.4f,0,TopXTop.Skill.TargetType.Single,use);
+bool duplicate=false;
+try { new TopXTop.Skill.SkillCatalog(entry,entry); } catch(ArgumentException){duplicate=true;}
+Check(duplicate,"duplicate ID");
+var catalog = new TopXTop.Skill.SkillCatalog(entry);
+Check(ReferenceEquals(catalog.Basic,catalog.Slots[0]),"shared basic");
+var actions = new TopXTop.Skill.CombatActionBrick(catalog,timing,250,1350);
+var flags = System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+void Window(long now) => actions.GetType().GetMethod("UpdateWindow",flags).Invoke(actions,new object[]{now,true});
+Window(2349);
+Check(!actions.Press(entry.Id),"251ms");
+Window(2350);
+Check(actions.Press(entry.Id) && !actions.Press("invalid") && actions.Pending==entry.Id,"250ms");
+var area = new TopXTop.Skill.SkillEntry("center","중심",1f,.5f,TopXTop.Skill.TargetType.TargetArea,use);
+bool Includes(float x) => (bool)area.GetType().GetMethod("Includes",flags).Invoke(area,new object[]{false,0f,1f,x});
+Check(Includes(.5f) && Includes(1.5f) && !Includes(1.51f),"centered range");
+return "PASS timing / dash / catalog / buffer / target area";

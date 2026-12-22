@@ -21,4 +21,5 @@ MonoBehaviour:
   thirdContactMs: 200
   attackRecoveryMs: 400
   minimumWindupMs: 20
+  CompressionMs: 50
   spawnIntervalMs: 1000

@@ -30,9 +30,13 @@ namespace TopXTop.Skill
         [Tooltip("1000=1배, 2000=2배입니다. 공격력에 적용한 뒤 소수점 이하를 버리고 방어력을 뺍니다.")]
         private int powerPermille = 1000;
 
-        /// <summary>0이면 단일 대상, 양수이면 시전 위치부터 전방 범위를 타격합니다.</summary>
-        [SerializeField, Min(0)] private float forwardRange;
-        internal float ForwardRange => forwardRange;
+        /// <summary>시전자 앞에서 동작을 시작할 수 있는 거리입니다.</summary>
+        [Min(0)] public float CastRange = .4f;
+        /// <summary>타격 순간 효과가 닿는 거리입니다.</summary>
+        [UnityEngine.Serialization.FormerlySerializedAs("forwardRange")]
+        [Min(0)] public float EffectRange;
+        /// <summary>피해를 받을 대상의 선택 방식입니다.</summary>
+        public TargetType TargetType;
 
         /// <summary>스킬의 안정 식별자를 제공합니다.</summary>
         public string SkillId => skillId;
@@ -48,7 +52,7 @@ namespace TopXTop.Skill
         /// <summary>상태 생성 전에 기획 원본의 잘못된 정의를 진단합니다.</summary>
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(skillId) || baseCooldownMs < 1 || powerPermille < 0 || !(forwardRange >= 0f) || float.IsInfinity(forwardRange))
+            if (string.IsNullOrWhiteSpace(skillId) || baseCooldownMs < 1 || powerPermille < 0 || !(EffectRange >= 0f) || float.IsInfinity(EffectRange))
             {
                 throw new System.InvalidOperationException($"기획 정의 '{name}'의 수치와 식별자를 확인해야 합니다.");
             }

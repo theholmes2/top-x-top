@@ -1,3 +1,4 @@
+using TopXTop.Skill;
 using System;
 using TopXTop.Combat;
 using System.Collections.Generic;
@@ -319,7 +320,7 @@ namespace TopXTop.Enemy
             return Vector3.Distance(previous, next);
         }
 
-        internal void CollectForwardTargets(float origin, float range,
+        internal void CollectTargets(EnemyGlue primary, float origin, SkillEntry skill,
             List<(EnemyGlue Enemy, EnemyState Lease)> results)
         {
             results.Clear();
@@ -330,8 +331,7 @@ namespace TopXTop.Enemy
                 {
                     continue;
                 }
-                float distance = enemy.transform.position.x - origin;
-                if (distance >= 0 && distance <= range)
+                if (skill.Includes(enemy == primary, origin, primary.transform.position.x, enemy.transform.position.x))
                 {
                     results.Add((enemy, enemy.State));
                 }
