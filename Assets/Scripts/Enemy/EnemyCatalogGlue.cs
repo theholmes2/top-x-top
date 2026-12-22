@@ -25,11 +25,16 @@ namespace TopXTop.Enemy
             /// <summary>새 State의 방어력입니다.</summary>
             public int Defense { get; }
 
+            public int KillXp { get; }
+
+            /// <summary>확정 처치 한 번의 골드입니다.</summary>
+            public int KillGold { get; }
+
             /// <summary>Root가 매핑한 유효한 정의 값을 받습니다.</summary>
-            public Definition(EnemyId id, EnemyGlue prefab, int maxHp, int attack, int defense)
+            public Definition(EnemyId id, EnemyGlue prefab, int maxHp, int attack, int defense, int killXp = 0, int killGold = 0)
             {
                 if (id == EnemyId.None || !Enum.IsDefined(typeof(EnemyId), id) ||
-                    prefab == null || maxHp < 1 || attack < 0 || defense < 0)
+                    prefab == null || maxHp < 1 || attack < 0 || defense < 0 || killXp < 0 || killGold < 0)
                 {
                     throw new ArgumentException($"적 정의 '{id}'의 프리팹·능력치가 유효하지 않습니다.");
                 }
@@ -39,6 +44,8 @@ namespace TopXTop.Enemy
                 MaxHp = maxHp;
                 Attack = attack;
                 Defense = defense;
+                KillXp = killXp;
+                KillGold = killGold;
             }
         }
 

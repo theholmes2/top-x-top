@@ -4,7 +4,7 @@ var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCat
 foreach (var entry in testCatalogConfig.Entries)
 {
     testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
-        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense, entry.StatsConfig.KillXp, entry.StatsConfig.KillGold));
 }
 var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
 var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
@@ -35,7 +35,7 @@ VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(buil
 VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
 var container = builder.Build();
 var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
-var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000);
+var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000, new TopXTop.Combat.EnemyDefeatedBus());
 var config = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Difficulty.DifficultyConfig>("Assets/Configs/Difficulty/Difficulty2Config.asset");
 var background = UnityEngine.Object.Instantiate(UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.BackgroundScrollGlue>());
 try
@@ -105,7 +105,7 @@ try
         void CheckApproach(float spawnX)
         {
             spawnMarker.transform.position = UnityEngine.Vector3.right * spawnX;
-            var testSpawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000);
+            var testSpawner = new TopXTop.Enemy.EnemySpawnGlue(pool, testCatalog, 2000, new TopXTop.Combat.EnemyDefeatedBus());
             var timing = new TopXTop.Combat.AttackTimingBrick(200, 300, 200, 400, 20);
             var skill = new TopXTop.Skill.SkillUseBrick(
                 new TopXTop.Combat.AttackBrick(new TopXTop.Enemy.EnemyState(100, 8, 0)), 525, 1000);

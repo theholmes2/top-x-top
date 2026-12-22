@@ -25,6 +25,10 @@ namespace TopXTop.Character
         [SerializeField]
         private SpriteRenderer body;
 
+        /// <summary>피격 순간에 바로 표시할 Hurt 클립의 시작 위치입니다.</summary>
+        [SerializeField, Range(0f, 1f)]
+        private float hurtStartNormalizedTime;
+
         /// <summary>잔상용 스프라이트 렌더러입니다.</summary>
         public SpriteRenderer Body => body;
 
@@ -148,10 +152,10 @@ namespace TopXTop.Character
             }
         }
 
-        /// <summary>피격 모션을 첫 프레임부터 재생합니다.</summary>
+        /// <summary>설정한 시작 위치의 피격 프레임을 즉시 표시합니다.</summary>
         public void PlayHurt()
         {
-            if (PlayFromStart(HurtState))
+            if (PlayFromStart(HurtState, hurtStartNormalizedTime))
             {
                 animator.Update(0f);
             }

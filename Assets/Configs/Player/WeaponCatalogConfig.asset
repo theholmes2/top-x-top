@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ba83a3e138b1d4287d8e5ff4273b85, type: 3}
+  m_Name: WeaponCatalogConfig
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Player.WeaponCatalogConfig
+  ReferenceStrength: 3
+  Swords:
+  - Id: 0
+    Name: "\uAE30\uBCF8 \uAC80"
+    Level: 1
+    Strength: 0
+    BaseAttack: 2
+    ScaleTenths: 20
+    GainTenths: 4
+    FirstCost: 12
+  - Id: 1
+    Name: "\uCD08\uAE09 \uAC80"
+    Level: 3
+    Strength: 3
+    BaseAttack: 4
+    ScaleTenths: 25
+    GainTenths: 5
+    FirstCost: 24
+  - Id: 2
+    Name: "\uC911\uAE09 \uAC80"
+    Level: 6
+    Strength: 8
+    BaseAttack: 7
+    ScaleTenths: 30
+    GainTenths: 6
+    FirstCost: 48
+  - Id: 3
+    Name: "\uACE0\uAE09 \uAC80"
+    Level: 10
+    Strength: 15
+    BaseAttack: 11
+    ScaleTenths: 40
+    GainTenths: 8
+    FirstCost: 96

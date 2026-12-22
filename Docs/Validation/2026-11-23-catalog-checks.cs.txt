@@ -46,7 +46,7 @@ try
     {
         entry.Prefab.ValidateRequiredReferences();
         definitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(entry.Id,entry.Prefab,
-            entry.StatsConfig.BaseMaxHp,entry.StatsConfig.BaseAttack,entry.StatsConfig.BaseDefense));
+            entry.StatsConfig.BaseMaxHp,entry.StatsConfig.BaseAttack,entry.StatsConfig.BaseDefense, entry.StatsConfig.KillXp, entry.StatsConfig.KillGold));
     }
     var catalog=new TopXTop.Enemy.EnemyCatalogGlue(definitions);
     for(int i=1;i<=5;i++)

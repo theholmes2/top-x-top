@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SmashConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Skill.SkillConfig
   skillId: smash
-  displayName: "\uAC15\uD0C0"
-  baseCooldownMs: 1000
+  displayName: "\uC2A4\uB9E4\uC2DC"
+  baseCooldownMs: 2500
   powerPermille: 2000
+  forwardRange: 0

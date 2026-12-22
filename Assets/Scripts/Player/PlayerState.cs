@@ -8,6 +8,27 @@ namespace TopXTop.Player
     /// </summary>
     public sealed class PlayerState : CharacterState
     {
+        internal WeaponInventoryBrick Weapons { get; set; }
+        internal int InvestedStrength => Strength - startingStrength;
+        private readonly int startingStrength;
+        private readonly int attackGain;
+
+        /// <summary>기본 무기 공격력에 시작 이후의 힘 변화량을 반영합니다.</summary>
+        public override int Attack => ClampStat(AttackAtStrength(Strength));
+
+        internal bool CanRaiseAttackWithStrength => AttackAtStrength((long)Strength + 1) <= int.MaxValue;
+
+        private long AttackAtStrength(long strength)
+        {
+            long invested = strength - startingStrength;
+            if (Weapons == null)
+            {
+                return base.Attack + invested * attackGain;
+            }
+            var equipped = Weapons.Equipped;
+            return Weapons.Attack(equipped, Weapons.Rank(equipped), invested);
+        }
+
         /// <summary>현재 힘입니다. 범위는 0부터 int.MaxValue까지입니다.</summary>
         public int Strength { get; private set; }
 
@@ -35,10 +56,13 @@ namespace TopXTop.Player
             int dexterity,
             int vitality,
             int regenerationAmount,
-            int regenerationIntervalMs)
+            int regenerationIntervalMs,
+            int attackGain = 2)
             : base(maxHp, attack, defense)
         {
-            Strength = ClampStat(strength);
+            if (attackGain < 1) throw new System.ArgumentOutOfRangeException(nameof(attackGain));
+            this.attackGain = attackGain;
+            startingStrength = Strength = ClampStat(strength);
             Dexterity = ClampStat(dexterity);
             Vitality = ClampStat(vitality);
             RegenerationAmount = ClampStat(regenerationAmount);
@@ -51,7 +75,7 @@ namespace TopXTop.Player
             // 현재 HP까지 복원할지는 별도 정책으로 결정하며 여기서는 최대 HP로 시작합니다.
         }
 
-        /// <summary>힘을 증감합니다. 공격력 파생 계산은 이후 성장 규칙에서 다룹니다.</summary>
+        /// <summary>힘을 증감합니다. 기본 무기 공격력은 조회 시 현재 힘을 반영합니다.</summary>
         public void ChangeStrength(int amount)
         {
             Strength = ClampStat((long)Strength + amount);

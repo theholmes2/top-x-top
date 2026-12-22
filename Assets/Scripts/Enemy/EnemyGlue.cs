@@ -13,6 +13,9 @@ namespace TopXTop.Enemy
         [SerializeField]
         private CharacterAnimationGlue animationGlue;
 
+        /// <summary>현재 대여에서 마지막으로 전달한 이동 상태입니다.</summary>
+        private bool moving;
+
         /// <summary>현재 대여의 체력을 표시할 월드 체력바입니다.</summary>
         [SerializeField]
         private EnemyHealthBarGlue healthBar;
@@ -54,6 +57,11 @@ namespace TopXTop.Enemy
 
         /// <summary>풀 복원 시 사용할 명시적인 본체 참조입니다.</summary>
         public SpriteRenderer Body => body;
+
+        /// <summary>피격 문구가 출발할 현재 대여의 머리 위치입니다.</summary>
+        public Vector3 PopupHead => healthBarRoot != null
+            ? healthBarRoot.transform.position
+            : new Vector3(body.bounds.center.x, body.bounds.max.y, body.bounds.center.z);
 
         /// <summary>표시 선택 기능과 분리하여 전투에 필요한 본체만 검사합니다.</summary>
         public void ValidateRequiredReferences()
@@ -97,8 +105,22 @@ namespace TopXTop.Enemy
         {
             if (animationGlue != null)
             {
+                moving = false;
+                animationGlue.SetMoving(false);
                 animationGlue.ResetToIdle();
             }
+        }
+
+        /// <summary>실제 이동 여부가 바뀌면 Idle과 Run 사이의 전환 조건을 갱신합니다.</summary>
+        public void SetMoving(bool isMoving)
+        {
+            if (animationGlue == null || moving == isMoving)
+            {
+                return;
+            }
+
+            moving = isMoving;
+            animationGlue.SetMoving(isMoving);
         }
 
         /// <summary>활성화 전에 이번 대여의 본체와 체력바를 투명하게 준비합니다.</summary>

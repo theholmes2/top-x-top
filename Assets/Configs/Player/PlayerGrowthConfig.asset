@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7e92d72e567719468643362230c53d9, type: 3}
+  m_Name: PlayerGrowthConfig
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Player.PlayerGrowthConfig
+  <MaxLevel>k__BackingField: 100
+  <BaseXp>k__BackingField: 20
+  <XpStep>k__BackingField: 10
+  <StatGrant>k__BackingField: 3
+  <SkillGrant>k__BackingField: 1
+  <MaxStrength>k__BackingField: 300
+  <AttackGain>k__BackingField: 2

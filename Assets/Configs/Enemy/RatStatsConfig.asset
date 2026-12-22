@@ -15,3 +15,5 @@ MonoBehaviour:
   baseMaxHp: 35
   baseAttack: 6
   baseDefense: 0
+  killXp: 8
+  killGold: 4

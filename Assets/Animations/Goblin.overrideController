@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Goblin
+  m_Controller: {fileID: 9100000, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -6182547657801910951, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 16d4ec12143a4d24e956a7635b347dfc, type: 2}
+  - m_OriginalClip: {fileID: 3722546312417268754, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4fcb367e8928f4b48b4ceb23029f0e1f, type: 2}
+  - m_OriginalClip: {fileID: -6586400492789340576, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5a1af3965cd1e3745ad55d1eb68e4381, type: 2}
+  - m_OriginalClip: {fileID: 7435357869866246851, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5056bb8b0737b994eaf67e0fea5882be, type: 2}

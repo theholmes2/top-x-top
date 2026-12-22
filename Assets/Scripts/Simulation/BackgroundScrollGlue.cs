@@ -45,6 +45,16 @@ namespace TopXTop.Simulation
             calculation = new BackgroundLoopBrick(sectionWidth, sections.Length);
         }
 
+        internal void FollowCamera(float offset)
+        {
+            for (int i = 0; i < sections.Length; i++)
+            {
+                Vector3 position = sections[i].position;
+                position.x = offset + calculation.GetX(calculation.Advance(0, offset), i, wrapLeftX);
+                sections[i].position = position;
+            }
+        }
+
         /// <summary>중앙 Tick이 공급한 거리만큼 배경을 이동합니다.</summary>
         /// <param name="distance">이번 프레임에 왼쪽으로 이동할 월드 거리입니다.</param>
         public void Advance(float distance)

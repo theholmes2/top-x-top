@@ -19,6 +19,20 @@ namespace TopXTop.Simulation
         [SerializeField]
         private PlayerStatsConfig playerConfig;
 
+        /// <summary>네 종류의 검과 강화 계수 정의입니다.</summary>
+        [SerializeField] private WeaponCatalogConfig weaponConfig;
+        /// <summary>인벤토리 선택 및 장착·강화 화면입니다.</summary>
+        [SerializeField] private WeaponInventoryView weaponView;
+
+        /// <summary>현재 회차에 적용할 성장 수치입니다.</summary>
+        [SerializeField] private PlayerGrowthConfig growthConfig;
+
+        /// <summary>성장 상태를 표시하고 입력을 받는 도시 HUD입니다.</summary>
+        [SerializeField] private PlayerGrowthView growthView;
+
+        /// <summary>확정 피해와 레벨 증가를 표시하는 씬 HUD입니다.</summary>
+        [SerializeField] private CombatPopupGlue combatPopups;
+
         /// <summary>게임을 시작할 난이도와 등장 프리팹·상한 정의입니다.</summary>
         [SerializeField]
         private DifficultyConfig startingDifficulty;
@@ -37,7 +51,11 @@ namespace TopXTop.Simulation
 
         /// <summary>현재 기본공격의 위력과 쿨타임 고정 정의입니다.</summary>
         [SerializeField]
-        private SkillConfig basicAttackConfig;
+        private SkillCatalogConfig skillCatalog;
+        /// <summary>스킬 버튼과 시험용 자동·대시 스위치입니다.</summary>
+        [SerializeField] private CombatActionView combatActions;
+        /// <summary>전투 카메라와 헌터의 실제 이동을 연결합니다.</summary>
+        [SerializeField] private BattleCameraGlue battleCamera;
 
         /// <summary>줄이 비었을 때 첫 적이 진입할 씬의 우측 지점입니다.</summary>
         [SerializeField]
@@ -78,22 +96,42 @@ namespace TopXTop.Simulation
             ValidateSceneReferences();
             PlayerState player = RegisterPlayer(builder);
             RegisterCombat(builder, player);
+            RegisterGrowth(builder, player);
             RegisterPresentation(builder);
             RegisterMovement(builder);
             EnemyCatalogGlue catalog = RegisterEnemiesAndSpawn(builder);
             var difficulties = RegisterDifficultySelection(builder, catalog);
+            if (combatPopups != null)
+            {
+                builder.RegisterBuildCallback(scope => combatPopups.Bind(
+                    scope.Resolve<CombatHitBus>(), scope.Resolve<EnemySpawnGlue>(),
+                    scope.Resolve<PlayerGrowthViewModel>()));
+                builder.RegisterDisposeCallback(_ =>
+                {
+                    if (combatPopups != null)
+                    {
+                        combatPopups.Unbind();
+                    }
+                });
+            }
             RegisterTick(builder, difficulties);
         }
 
         /// <summary>조립 전에 필수 원본과 실제 씬 연결을 확인합니다.</summary>
         private void ValidateSceneReferences()
         {
-            if (!playerConfig || !startingDifficulty || !basicAttackConfig ||
+            if (!playerConfig || !startingDifficulty || !skillCatalog || !combatActions || !battleCamera ||
                 !flowConfig || !presentationConfig || !catalogConfig ||
                 !enemySpawnPoint || !frontPoint || !backPoint || !background)
             {
                 throw new InvalidOperationException("플레이어·스킬·전투·연출·적 목록·난이도와 씬 위치·배경 참조가 필요합니다.");
             }
+
+            if (!growthConfig || !growthView || !weaponConfig || !weaponView)
+            {
+                throw new InvalidOperationException("성장·무기 설정과 각 HUD를 연결하세요.");
+            }
+            growthView.ValidateReferences();
 
             if (backPoint.position.x < frontPoint.position.x || enemySpawnPoint.position.x <= backPoint.position.x)
             {
@@ -113,16 +151,58 @@ namespace TopXTop.Simulation
                 playerConfig.BaseDexterity,
                 playerConfig.BaseVitality,
                 playerConfig.BaseRegenerationAmount,
-                playerConfig.RegenerationIntervalMs);
+                playerConfig.RegenerationIntervalMs, growthConfig.AttackGain);
             player.ObserverError = Debug.LogException;
             builder.RegisterInstance(player);
             return player;
         }
 
+        private void RegisterGrowth(IContainerBuilder builder, PlayerState player)
+        {
+            var growth = new PlayerGrowthBrick(player, growthConfig.MaxLevel, growthConfig.BaseXp,
+                growthConfig.XpStep, growthConfig.StatGrant, growthConfig.SkillGrant,
+                growthConfig.MaxStrength);
+            var inventory = new WeaponInventoryBrick(weaponConfig.Swords, weaponConfig.ReferenceStrength, player.Strength);
+            player.Weapons = inventory;
+            builder.RegisterInstance(inventory);
+            builder.Register<WeaponInventoryViewModel>(Lifetime.Scoped);
+            builder.RegisterBuildCallback(scope => weaponView.Bind(scope.Resolve<WeaponInventoryViewModel>()));
+            var wallet = new GoldWalletBrick();
+            var bus = new EnemyDefeatedBus { ObserverError = Debug.LogException };
+            void Grant(EnemyId id, int xp, int gold)
+            {
+                growth.GrantKillXp(xp);
+            }
+
+            void Credit(EnemyId id, int xp, int gold) => wallet.Credit(gold);
+
+            bus.Defeated += Grant;
+            bus.Defeated += Credit;
+            builder.RegisterInstance(wallet);
+            builder.RegisterInstance(bus);
+            builder.RegisterInstance(growth);
+            builder.Register<PlayerGrowthViewModel>(Lifetime.Scoped);
+            builder.RegisterBuildCallback(scope => growthView.Bind(scope.Resolve<PlayerGrowthViewModel>()));
+            builder.RegisterDisposeCallback(_ =>
+            {
+                if (weaponView != null)
+                {
+                    weaponView.Unbind();
+                }
+                bus.Defeated -= Grant;
+                bus.Defeated -= Credit;
+                bus.Dispose();
+                if (growthView != null)
+                {
+                    growthView.Unbind();
+                }
+            });
+        }
+
         /// <summary>명시적으로 받은 플레이어의 공격 효과·스킬·시간 상태를 독립 생성합니다.</summary>
         private void RegisterCombat(IContainerBuilder builder, PlayerState player)
         {
-            basicAttackConfig.Validate();
+
             flowConfig.Validate();
             if (playerAnimation != null)
             {
@@ -132,10 +212,51 @@ namespace TopXTop.Simulation
                     flowConfig.ThirdContactMs);
             }
 
-            var basicAttack = new SkillUseBrick(
-                new AttackBrick(player),
-                basicAttackConfig.BaseCooldownMs,
-                basicAttackConfig.PowerPermille);
+            if (skillCatalog.Skills == null || skillCatalog.BufferMs < 1 || skillCatalog.AutoIntervalMs < 1)
+            {
+                throw new InvalidOperationException("스킬 목록과 입력·자동 대기 설정을 확인하세요.");
+            }
+            var skills = new Dictionary<string, SkillUseBrick>(StringComparer.Ordinal);
+            var ranges = new Dictionary<string, float>(StringComparer.Ordinal);
+            var ids = new List<string>();
+            var names = new List<string>();
+            var attack = new AttackBrick(player);
+            foreach (var config in skillCatalog.Skills)
+            {
+                if (!config)
+                {
+                    throw new InvalidOperationException("스킬 목록에 누락된 정의가 있습니다.");
+                }
+                config.Validate();
+                if (!skills.TryAdd(config.SkillId, new SkillUseBrick(attack, config.BaseCooldownMs, config.PowerPermille)))
+                {
+                    throw new InvalidOperationException($"중복 스킬 ID: {config.SkillId}");
+                }
+                ids.Add(config.SkillId);
+                names.Add(config.DisplayName);
+                ranges.Add(config.SkillId, config.ForwardRange);
+            }
+            if (!skills.TryGetValue(CombatActionViewModel.Basic, out var basicAttack))
+            {
+                throw new InvalidOperationException("스킬 목록에 기본공격이 필요합니다.");
+            }
+            int manualInterval = skillCatalog.Skills[ids.IndexOf(CombatActionViewModel.Basic)].BaseCooldownMs;
+            if (skillCatalog.AutoIntervalMs <= manualInterval)
+            {
+                throw new InvalidOperationException("자동 평타 간격은 수동 평타 간격보다 길어야 합니다.");
+            }
+            var actions = new CombatActionViewModel(skills, ranges, ids.ToArray(), names.ToArray(),
+                skillCatalog.BufferMs, skillCatalog.AutoIntervalMs - manualInterval);
+            builder.RegisterInstance(actions);
+            builder.RegisterBuildCallback(_ => combatActions.Bind(actions));
+            builder.RegisterDisposeCallback(_ =>
+            {
+                if (combatActions)
+                {
+                    combatActions.Unbind();
+                }
+                actions.Dispose();
+            });
             var timing = new AttackTimingBrick(
                 flowConfig.FirstContactMs,
                 flowConfig.SecondContactMs,
@@ -208,7 +329,8 @@ namespace TopXTop.Simulation
                     entry.Prefab,
                     entry.StatsConfig.BaseMaxHp,
                     entry.StatsConfig.BaseAttack,
-                    entry.StatsConfig.BaseDefense));
+                    entry.StatsConfig.BaseDefense,
+                    entry.StatsConfig.KillXp, entry.StatsConfig.KillGold));
             }
 
             var catalog = new EnemyCatalogGlue(definitions);
@@ -262,8 +384,9 @@ namespace TopXTop.Simulation
                 throw new InvalidOperationException("난이도 선택 목록에는 씬의 시작 난이도 에셋도 포함해야 합니다.");
             }
 
+            var selectableIds = new List<int>(byId.Keys) { 0 };
             builder.Register<DifficultySelectionViewModel>(Lifetime.Scoped)
-                .WithParameter<IReadOnlyList<int>>(new List<int>(byId.Keys))
+                .WithParameter<IReadOnlyList<int>>(selectableIds)
                 .WithParameter(startingDifficulty.DifficultyId);
             builder.RegisterBuildCallback(scope => difficultyView.Bind(scope.Resolve<DifficultySelectionViewModel>()));
             builder.RegisterDisposeCallback(_ =>
@@ -281,6 +404,7 @@ namespace TopXTop.Simulation
         {
             var tick = builder.RegisterEntryPoint<SimulationTickGlue>(Lifetime.Scoped)
                 .WithParameter(startingDifficulty)
+                .WithParameter(battleCamera)
                 .WithParameter("spawnPoint", enemySpawnPoint)
                 .WithParameter("frontPoint", frontPoint)
                 .WithParameter("backPoint", backPoint)

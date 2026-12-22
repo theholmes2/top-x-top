@@ -1,4 +1,5 @@
 using System;
+using TopXTop.Combat;
 using System.Collections.Generic;
 using TopXTop.Difficulty;
 using UnityEngine;
@@ -59,6 +60,7 @@ namespace TopXTop.Enemy
 
         /// <summary>적 종류를 실물 프리팹과 시작 능력치로 해석하는 조회표입니다.</summary>
         private readonly EnemyCatalogGlue catalog;
+        private readonly EnemyDefeatedBus defeatedBus;
 
         /// <summary>등장 성공 순서를 보장하는 활성 개체 목록입니다. 재대여는 맨 뒤에 추가합니다.</summary>
         private readonly List<ActiveEnemy> active = new List<ActiveEnemy>();
@@ -89,8 +91,9 @@ namespace TopXTop.Enemy
 
         /// <summary>VContainer에서 공통 풀을 생성자로 주입받습니다.</summary>
         /// <param name="pool">대여·반환에 사용할 풀입니다.</param>
-        public EnemySpawnGlue(EnemyPoolGlue pool, EnemyCatalogGlue catalog, int deathTimeoutMs)
+        public EnemySpawnGlue(EnemyPoolGlue pool, EnemyCatalogGlue catalog, int deathTimeoutMs, EnemyDefeatedBus defeatedBus)
         {
+            this.defeatedBus = defeatedBus ?? throw new ArgumentNullException(nameof(defeatedBus));
             this.pool = pool ?? throw new ArgumentNullException(nameof(pool));
             this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             if (deathTimeoutMs < 1)
@@ -270,7 +273,10 @@ namespace TopXTop.Enemy
                 instance.AdvanceSpawnFade(deltaSeconds);
                 Vector3 destination = instance.transform.position;
                 destination.x = layout.GetSlotX(i);
-                maxDistance = Mathf.Max(maxDistance, MoveEnemy(instance.transform, destination, movementLimit));
+                float travelled = MoveEnemy(instance.transform, destination, movementLimit);
+                // 몬스터는 이동 중에도 대기 모션을 유지합니다. Run 전환을 재개할 때 활성화합니다.
+                // instance.SetMoving(travelled > 0f);
+                maxDistance = Mathf.Max(maxDistance, travelled);
             }
 
             for (int i = dying.Count - 1; i >= 0; i--)
@@ -313,6 +319,25 @@ namespace TopXTop.Enemy
             return Vector3.Distance(previous, next);
         }
 
+        internal void CollectForwardTargets(float origin, float range,
+            List<(EnemyGlue Enemy, EnemyState Lease)> results)
+        {
+            results.Clear();
+            foreach (var entry in active)
+            {
+                var enemy = entry.Instance;
+                if (enemy == null || enemy.State == null || !enemy.State.IsAlive)
+                {
+                    continue;
+                }
+                float distance = enemy.transform.position.x - origin;
+                if (distance >= 0 && distance <= range)
+                {
+                    results.Add((enemy, enemy.State));
+                }
+            }
+        }
+
         /// <summary>0번 칸에 도착한 첫 생존 적을 공격 대상으로 제공합니다.</summary>
         public EnemyGlue GetCombatTarget()
         {
@@ -330,12 +355,35 @@ namespace TopXTop.Enemy
             return null;
         }
 
+        /// <summary>사망 정리 전 활성 대여의 머리 좌표를 값으로 복사합니다.</summary>
+        public bool TryGetHeadPosition(EnemyState lease, out Vector3 position)
+        {
+            foreach (var entry in active)
+            {
+                if (entry.Instance != null && ReferenceEquals(entry.Instance.State, lease))
+                {
+                    position = entry.Instance.PopupHead;
+                    return true;
+                }
+            }
+
+            position = default;
+            return false;
+        }
+
         /// <summary>사망한 적의 스폰 점유를 한 번 해제하고 현재 위치에서 사망 연출을 시작합니다.</summary>
         /// <param name="instance">이번 타격으로 사망한 적입니다.</param>
         /// <param name="nowMs">사망이 확정된 게임 시각입니다.</param>
         public bool TryBeginDeath(EnemyGlue instance, long nowMs)
         {
-            if (disposed || instance == null || instance.State == null || instance.State.IsAlive)
+            return TryBeginDeath(instance, instance == null ? null : instance.State, nowMs);
+        }
+
+        /// <summary>타격 당시 대여가 아직 활성 목록을 소유할 때만 처치를 확정합니다.</summary>
+        public bool TryBeginDeath(EnemyGlue instance, EnemyState expected, long nowMs)
+        {
+            if (disposed || instance == null || expected == null || expected.IsAlive ||
+                !ReferenceEquals(instance.State, expected))
             {
                 return false;
             }
@@ -346,7 +394,19 @@ namespace TopXTop.Enemy
                 return false;
             }
 
+            EnemyId id = instance.EnemyId;
+            var reward = catalog.GetRequired(id);
             ReleaseActive(index);
+            defeatedBus.Publish(id, reward.KillXp, reward.KillGold);
+            try
+            {
+                RefreshDisplayOrder();
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+            }
+
             try
             {
                 if (instance.TryPlayDeath())
@@ -396,6 +456,7 @@ namespace TopXTop.Enemy
             }
 
             ReleaseActive(index);
+            RefreshDisplayOrder();
             return true;
         }
 
@@ -404,7 +465,6 @@ namespace TopXTop.Enemy
         {
             counts.TryRelease(active[index].KindIndex);
             active.RemoveAt(index);
-            RefreshDisplayOrder();
         }
 
         /// <summary>해당 종류의 현재 점유 수를 제공합니다.</summary>
@@ -429,7 +489,7 @@ namespace TopXTop.Enemy
             counts = null;
         }
 
-        private void ReturnAllLeases()
+        internal void ReturnAllLeases()
         {
             for (int i = active.Count - 1; i >= 0; i--)
             {

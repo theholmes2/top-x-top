@@ -1,0 +1,70 @@
+var scope = UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>().Container;
+T Get<T>() => (T)scope.Resolve(typeof(T));
+var tick = (TopXTop.Simulation.SimulationTickGlue)Get<VContainer.Unity.ITickable>();
+var spawner = Get<TopXTop.Enemy.EnemySpawnGlue>();
+var growth = Get<TopXTop.Player.PlayerGrowthBrick>();
+var view = UnityEngine.Object.FindFirstObjectByType<TopXTop.Player.PlayerGrowthView>();
+var vm = Get<TopXTop.Player.PlayerGrowthViewModel>();
+var button = view.GetComponentInChildren<UnityEngine.UI.Button>();
+var hits = Get<TopXTop.Combat.CombatHitBus>();
+var deaths = Get<TopXTop.Combat.EnemyDefeatedBus>();
+var wallet = Get<TopXTop.Player.GoldWalletBrick>();
+long startingGold = wallet.Balance;
+long now = (long)(UnityEngine.Time.timeAsDouble * 1000);
+int kills = 0, before = 0, after = 0;
+int originalAttack = growth.Attack;
+bool clicked = false;
+TopXTop.Enemy.EnemyGlue killed = null;
+TopXTop.Enemy.EnemyState lease = null;
+void Hit(TopXTop.Enemy.EnemyState state, int damage)
+{
+    if (!state.IsAlive)
+    {
+        lease = state;
+    }
+    else if (clicked) after = damage;
+    else before = damage;
+}
+void Death(TopXTop.Enemy.EnemyId id, int xp, int gold)
+{
+    if (id == TopXTop.Enemy.EnemyId.Slime && xp == 5 && gold == 3) kills++;
+}
+hits.Hit += Hit;
+deaths.Defeated += Death;
+try
+{
+    for (int i = 0; i < 2000 && (kills < 4 || before == 0); i++)
+    {
+        var leading = spawner.GetFirstLivingEnemy();
+        tick.TickAt(now += 50, .05f);
+        if (leading != null && lease != null && ReferenceEquals(lease, leading.State))
+        {
+            killed = leading;
+        }
+    }
+    if (kills != 4 || before != originalAttack || growth.StatPoints < 1 || killed == null ||
+        spawner.TryBeginDeath(killed, lease, now)) throw new System.Exception("처치 또는 중복 대여 검사 실패");
+
+    if (wallet.Balance != startingGold + kills * 3 || view.transform.Find("Gold").GetComponent<TMPro.TMP_Text>().text != $"골드 {wallet.Balance}") throw new System.Exception("처치 골드 또는 HUD 불일치");
+    int balance = growth.StatPoints;
+    view.Bind(vm);
+    view.Bind(vm);
+    var pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+    UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, pointer,
+        UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+    clicked = true;
+    if (growth.StatPoints != balance - 1 || growth.Attack != originalAttack + 2)
+        throw new System.Exception("재바인딩 후 단일 클릭");
+    for (int i = 0; i < 200 && after == 0; i++) tick.TickAt(now += 50, .05f);
+    if (after != growth.Attack) throw new System.Exception("투자 후 실제 타격 피해");
+    while (growth.StatPoints > 0 && growth.CanInvestStrength) vm.InvestStrength();
+    int finalStrength = growth.Strength;
+    if (growth.TryInvestStrength() || finalStrength != growth.Strength || growth.StatPoints != 0) throw new System.Exception("포인트 부족");
+    return $"골드 {wallet.Balance}, 슬라임 처치 {kills}, 클릭 전후 피해 {before} → {after}, 잔액 {balance} → {growth.StatPoints}, HUD " +
+        view.transform.Find("Stats").GetComponent<TMPro.TMP_Text>().text;
+}
+finally
+{
+    hits.Hit -= Hit;
+    deaths.Defeated -= Death;
+}

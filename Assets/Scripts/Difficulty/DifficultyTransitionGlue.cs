@@ -33,6 +33,9 @@ namespace TopXTop.Difficulty
         [SerializeField, Min(0.01f)]
         private float retreatSeconds = 0.45f;
 
+        /// <summary>집 귀환 경계를 넘었을 때 화면이 어두워지는 시간입니다.</summary>
+        [SerializeField, Min(.01f)] private float homeDarkenSeconds = .12f;
+
         /// <summary>새 전투가 시작된 뒤 화면이 밝아지는 데 걸리는 게임 초입니다.</summary>
         [SerializeField, Min(0.01f)]
         private float revealSeconds = 0.35f;
@@ -61,7 +64,7 @@ namespace TopXTop.Difficulty
             }
 
             if (!IsPositiveFinite(retreatDistance) || !IsPositiveFinite(retreatSeconds) ||
-                !IsPositiveFinite(revealSeconds) || !IsPositiveFinite(titleFadeSeconds))
+                !IsPositiveFinite(homeDarkenSeconds) || !IsPositiveFinite(revealSeconds) || !IsPositiveFinite(titleFadeSeconds))
             {
                 throw new InvalidOperationException($"난이도 전환 '{name}'의 거리와 시간은 유한한 양수여야 합니다.");
             }
@@ -83,7 +86,7 @@ namespace TopXTop.Difficulty
         }
 
         /// <summary>플레이어를 왼쪽으로 달리게 하고 완전히 암전된 뒤 한 번 통지합니다.</summary>
-        public void BeginRetreat(CharacterAnimationGlue player, Action onBlackout)
+        public void BeginRetreat(CharacterAnimationGlue player, Action onBlackout, bool home = false)
         {
             ValidateReferences();
             if (!isActiveAndEnabled || phase != Phase.Idle)
@@ -114,7 +117,8 @@ namespace TopXTop.Difficulty
                 Sequence current = CreateSequence();
                 float destinationX = player.transform.position.x - retreatDistance;
                 current.Append(player.transform.DOMoveX(destinationX, retreatSeconds).SetEase(Ease.Linear));
-                current.Join(DOTween.To(() => blackout.alpha, alpha => blackout.alpha = alpha, 1f, retreatSeconds)
+                current.Join(DOTween.To(() => blackout.alpha, alpha => blackout.alpha = alpha, 1f,
+                    home ? Mathf.Min(retreatSeconds, homeDarkenSeconds) : retreatSeconds)
                     .SetEase(Ease.InQuad));
                 current.OnComplete(() =>
                 {
@@ -144,9 +148,9 @@ namespace TopXTop.Difficulty
         }
 
         /// <summary>새 적을 스폰한 Tick에서 화면을 밝히고 중앙 난이도 문구를 지운 뒤 완료를 알립니다.</summary>
-        public void BeginReveal(int difficultyId, Action onFinished)
+        public void BeginReveal(int difficultyId, Action onFinished, CharacterAnimationGlue homePlayer = null)
         {
-            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || difficultyId < 1)
+            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || difficultyId < 0)
             {
                 throw new InvalidOperationException("암전 완료 후 유효한 난이도와 수신자로 화면을 복구해야 합니다.");
             }
@@ -154,12 +158,23 @@ namespace TopXTop.Difficulty
             try
             {
                 phase = Phase.Reveal;
-                difficultyTitle.text = $"난이도 {difficultyId}";
+                difficultyTitle.text = difficultyId == 0 ? "집" : $"난이도 {difficultyId}";
                 difficultyTitle.alpha = 1f;
 
                 Sequence current = CreateSequence();
                 current.Append(DOTween.To(() => blackout.alpha, alpha => blackout.alpha = alpha, 0f, revealSeconds)
                     .SetEase(Ease.Linear));
+                if (homePlayer != null)
+                {
+                    retreatingPlayer = homePlayer;
+                    originalLocalPosition = homePlayer.transform.localPosition;
+                    originalFlipX = homePlayer.Body != null && homePlayer.Body.flipX;
+                    float destination = homePlayer.transform.position.x;
+                    homePlayer.transform.position += Vector3.left * retreatDistance;
+                    homePlayer.SetMoving(true);
+                    current.Join(homePlayer.transform.DOMoveX(destination, revealSeconds).SetEase(Ease.Linear)
+                        .OnComplete(RestorePlayer));
+                }
                 current.Append(DOTween.To(() => difficultyTitle.alpha, alpha => difficultyTitle.alpha = alpha, 0f, titleFadeSeconds)
                     .SetEase(Ease.Linear));
                 current.OnComplete(() =>

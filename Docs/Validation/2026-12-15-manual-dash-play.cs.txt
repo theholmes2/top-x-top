@@ -1,0 +1,26 @@
+var root=UnityEngine.Object.FindFirstObjectByType<TopXTop.Simulation.CombatCompositionRoot>();var scope=root.Container;
+T Get<T>()=>(T)scope.Resolve(typeof(T));
+var tick=(TopXTop.Simulation.SimulationTickGlue)Get<VContainer.Unity.ITickable>();
+var sp=Get<TopXTop.Enemy.EnemySpawnGlue>();var dv=Get<TopXTop.Difficulty.DifficultySelectionViewModel>();
+var b=UnityEngine.GameObject.Find("CombatActions").GetComponentsInChildren<UnityEngine.UI.Button>();
+var hunter=UnityEngine.GameObject.Find("PlayerVisual").transform;var camera=UnityEngine.Camera.main;
+long now=(long)(UnityEngine.Time.timeAsDouble*1000);
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var tr=UnityEngine.Object.FindFirstObjectByType<TopXTop.Difficulty.DifficultyTransitionGlue>();void Complete(){var s=(DG.Tweening.Sequence)tr.GetType().GetField("sequence",flags).GetValue(tr);if(s!=null)DG.Tweening.TweenExtensions.Complete(s,true);}
+if(b[3].GetComponentInChildren<TMPro.TMP_Text>().text.Contains("켜짐"))b[3].onClick.Invoke();
+dv.Select(2);dv.Confirm();tick.TickAt(++now);Complete();tick.TickAt(++now);Complete();tick.TickAt(++now);
+var basic=Get<TopXTop.Skill.SkillUseBrick>();var hits=Get<TopXTop.Combat.CombatHitBus>();var times=new System.Collections.Generic.List<long>();void Hit(TopXTop.Enemy.EnemyState s,int d){times.Add(now);}hits.Hit+=Hit;
+try{
+ var enemy=sp.GetFirstLivingEnemy();enemy.State.ChangeMaxHp(10000);
+ now=Math.Max(now+1000,basic.NextUseAtMs);tick.TickAt(now);b[0].onClick.Invoke();
+ bool dash=false;var timing=Get<TopXTop.Combat.AttackTimingBrick>();
+ for(int i=0;i<400 && times.Count<1;i++){tick.TickAt(now+=10,.01f);dash|=(bool)tick.GetType().GetField("sampleDash",flags).GetValue(tick);}
+ if(times.Count!=1 || !dash)throw new Exception("수동 대시 실패 "+times.Count+"/"+dash);
+ for(int i=0;i<125;i++){tick.TickAt(now+=10,.01f);if(i==80)b[0].onClick.Invoke();}
+ if(times.Count!=2)throw new Exception("수동 두 번째 "+times.Count);
+ b[3].onClick.Invoke();for(int i=0;i<400 && times.Count<4;i++)tick.TickAt(now+=10,.01f);
+ if(times.Count!=4)throw new Exception("자동 재개");
+ long manual=times[1]-times[0],auto=times[3]-times[2];
+ if(manual<1000 || auto<1350 || auto<=manual || times[2]-times[1]<1350)throw new Exception("간격 "+string.Join(",",times));
+ return $"자동 OFF 수동 대시와 1회 타격, 수동 {manual}ms, 전환 후 자동 {auto}ms";
+}finally{hits.Hit-=Hit;}

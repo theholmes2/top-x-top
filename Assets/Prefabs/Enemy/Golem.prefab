@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1353184748627142066}
   - component: {fileID: 7264933470367668715}
+  - component: {fileID: 1361171515848886774}
+  - component: {fileID: 4616267880784312840}
   m_Layer: 0
   m_Name: Golem
   m_TagString: Untagged
@@ -46,10 +48,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16b7d474bb97c4349b26811a8b539b17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyGlue
-  animationGlue: {fileID: 0}
+  animationGlue: {fileID: 4616267880784312840}
   healthBar: {fileID: 3424690124385339143}
   healthBarRoot: {fileID: 2446247104845619822}
   body: {fileID: 4556211237782329559}
+--- !u!95 &1361171515848886774
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575429218416289702}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 09d1fdec3ad94734d94253c2c3fccbc0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4616267880784312840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575429218416289702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2165ea4d7876ff4eb7400d9de718deb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Character.CharacterAnimationGlue
+  animator: {fileID: 1361171515848886774}
+  attackOneClip: {fileID: 0}
+  attackTwoClip: {fileID: 0}
+  attackThreeClip: {fileID: 0}
+  body: {fileID: 4556211237782329559}
+  hurtStartNormalizedTime: 0
 --- !u!1 &637929532377706098
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +279,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0.115}
+  m_AnchoredPosition: {x: 0, y: 0.26}
   m_SizeDelta: {x: 36, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &8541609040386198855
@@ -316,7 +358,7 @@ Transform:
   m_GameObject: {fileID: 3143748310117170845}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.175, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -373,7 +415,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1207821662, guid: 59a0c32053120284b9cbe7b6dc80909d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.9, y: 0.64}

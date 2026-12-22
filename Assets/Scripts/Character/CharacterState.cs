@@ -21,7 +21,9 @@ namespace TopXTop.Character
         public Action<Exception> ObserverError { private get; set; }
 
         /// <summary>현재 공격력입니다. 범위는 0부터 int.MaxValue까지입니다.</summary>
-        public int Attack { get; private set; }
+        public virtual int Attack => baseAttack;
+
+        private int baseAttack;
 
         /// <summary>현재 방어력입니다. 범위는 0부터 int.MaxValue까지입니다.</summary>
         public int Defense { get; private set; }
@@ -34,7 +36,7 @@ namespace TopXTop.Character
         {
             MaxHp = ClampStat(maxHp, 1);
             CurrentHp = MaxHp;
-            Attack = ClampStat(attack);
+            baseAttack = ClampStat(attack);
             Defense = ClampStat(defense);
         }
 
@@ -76,7 +78,7 @@ namespace TopXTop.Character
         /// <summary>공격력을 증감합니다. 음수 amount로 감소시키며 유효 범위로 제한합니다.</summary>
         public void ChangeAttack(int amount)
         {
-            Attack = ClampStat((long)Attack + amount);
+            baseAttack = ClampStat((long)baseAttack + amount);
         }
 
         /// <summary>방어력을 증감합니다. 음수 amount로 감소시키며 유효 범위로 제한합니다.</summary>

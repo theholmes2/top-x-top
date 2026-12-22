@@ -46,6 +46,11 @@ namespace TopXTop.Skill
             this.powerPermille = powerPermille;
         }
 
+        internal bool ApplyAdditionalTarget(CharacterState target, out int damage)
+        {
+            return attack.TryAttack(target, powerPermille, out damage);
+        }
+
         /// <summary>피해와 쿨타임을 바꾸지 않고 예약 시각의 스킬 사용 가능 여부를 확인합니다.</summary>
         public bool CanUse(long atMs, CharacterState target)
         {

@@ -15,6 +15,71 @@ namespace TopXTop.Simulation
     {
         /// <summary>대상이 바뀌어도 유지할 플레이어 기본공격 실행 상태입니다.</summary>
         private readonly SkillUseBrick basicAttack;
+        private readonly CombatActionViewModel actions;
+        private readonly List<(EnemyGlue Enemy, EnemyState Lease)> areaTargets =
+            new List<(EnemyGlue, EnemyState)>();
+        private string currentId;
+        private bool reservedAutomatically;
+        private long lastTickMs;
+        private SkillUseBrick CurrentSkill => currentId == null ? basicAttack : actions.Skills[currentId];
+        private bool InputAllowed => started && !disposed && !atHome &&
+            (transitionPhase == TransitionPhase.Combat || transitionPhase == TransitionPhase.Revealing);
+        private bool atHome;
+        private bool returningHome;
+        private readonly BattleCameraGlue world;
+
+        private bool AcceptInput(string id)
+        {
+            if (!InputAllowed || !actions.Skills.TryGetValue(id, out var skill))
+            {
+                return false;
+            }
+
+            long nextAction = Math.Max(lastTickMs, timing.RecoveryUntilMs);
+            if (timing.HasWindup)
+            {
+                nextAction = AttackTimingBrick.AddTime(timing.ReservedAtMs, timing.RecoveryDurationMs);
+            }
+            if (nextAction - lastTickMs > actions.BufferMs ||
+                skill.NextUseAtMs > AttackTimingBrick.AddTime(nextAction, timing.ContactMs))
+            {
+                return false;
+            }
+
+            if (timing.HasReservation && !timing.HasWindup)
+            {
+                CancelStrike();
+            }
+            if (!timing.HasWindup && id == CombatActionViewModel.Basic && actions.Dash && !sampleDash)
+            {
+                approachPending = true;
+                approachElapsed = 0;
+            }
+            return true;
+        }
+
+        private bool ChooseSkill()
+        {
+            if (actions == null)
+            {
+                return true;
+            }
+            string id = actions.Pending;
+            reservedAutomatically = id == null;
+            if (reservedAutomatically && !actions.Auto)
+            {
+                return false;
+            }
+            currentId = id ?? CombatActionViewModel.Basic;
+            return true;
+        }
+
+        private long ReadyAt()
+        {
+            long ready = CurrentSkill.NextUseAtMs;
+            return reservedAutomatically && ready > 0
+                ? AttackTimingBrick.AddTime(ready, actions.AutoDelayMs) : ready;
+        }
 
         /// <summary>등장 순서·상한·반환을 관리하는 공통 스폰 담당입니다.</summary>
         private readonly EnemySpawnGlue spawner;
@@ -132,8 +197,19 @@ namespace TopXTop.Simulation
             DashGhostTrailGlue ghosts = null,
             DifficultySelectionViewModel difficultySelection = null,
             DifficultyTransitionGlue difficultyTransition = null,
-            IReadOnlyDictionary<int, DifficultyConfig> difficulties = null)
+            IReadOnlyDictionary<int, DifficultyConfig> difficulties = null,
+            CombatActionViewModel actions = null, BattleCameraGlue world = null)
         {
+            this.world = world;
+            if (world != null)
+            {
+                world.Initialize(playerAnimation.transform, frontPoint.position.x);
+            }
+            this.actions = actions;
+            if (actions != null)
+            {
+                actions.Accept = AcceptInput;
+            }
             this.hitBus = hitBus ?? throw new ArgumentNullException(nameof(hitBus));
             this.playerAnimation = playerAnimation;
             this.frontPoint = frontPoint != null ? frontPoint : throw new ArgumentNullException(nameof(frontPoint));
@@ -202,19 +278,46 @@ namespace TopXTop.Simulation
                 return;
             }
 
+            lastTickMs = nowMs;
+            if (reservedAutomatically && actions != null && !actions.Auto && !timing.HasWindup)
+            {
+                CancelStrike();
+            }
+
             if (AdvanceDifficultyTransition(nowMs))
             {
                 return;
             }
 
+            if (atHome)
+            {
+                return;
+            }
             bool recovering = UpdateRecovery(nowMs);
             double availableMovementSeconds = timing.GetMovementSeconds(nowMs, deltaSeconds);
             EnemyGlue leading = spawner.GetFirstLivingEnemy();
             SetFrontLease(leading);
 
-            float distance = GetMovementDistance(leading, nowMs, availableMovementSeconds);
-            float travelled = spawner.AdvanceMovement(distance, nowMs, deltaSeconds);
-            if (travelled > 0f && background != null)
+            float distance = CanUseAreaInPlace(leading) ? 0f :
+                GetMovementDistance(leading, nowMs, availableMovementSeconds);
+            float travelled;
+            if (world != null)
+            {
+                travelled = world.Walk(Mathf.Min(distance, Remaining(leading)));
+                spawner.AdvanceMovement(0f, nowMs, deltaSeconds);
+                if (world.Advance(deltaSeconds, moveSpeed, background) && transitionPhase == TransitionPhase.Combat)
+                {
+                    difficultySelection.Select(0);
+                    difficultySelection.Confirm();
+                    AdvanceDifficultyTransition(nowMs);
+                    return;
+                }
+            }
+            else
+            {
+                travelled = spawner.AdvanceMovement(distance, nowMs, deltaSeconds);
+            }
+            if (world == null && travelled > 0f && background != null)
             {
                 background.Advance(travelled);
             }
@@ -252,7 +355,7 @@ namespace TopXTop.Simulation
 
             bool leaveGhost = compressedWindup || (sampleDash && travelled > 0f);
             SpriteRenderer ghostSource = leaveGhost && playerAnimation != null ? playerAnimation.Body : null;
-            ghosts?.Advance(travelled, deltaSeconds, ghostSource, compressedWindup, travelled <= 0f);
+            ghosts?.Advance(world == null ? travelled : 0f, deltaSeconds, ghostSource, compressedWindup, travelled <= 0f);
         }
 
         /// <summary>전환 신호를 먼저 소비합니다. 퇴각·암전 적용 Tick에서는 일반 전투를 건너뜁니다.</summary>
@@ -291,13 +394,15 @@ namespace TopXTop.Simulation
                     return false;
                 }
 
-                if (!difficulties.TryGetValue(id, out requestedDifficulty) || requestedDifficulty == null ||
+                returningHome = id == 0;
+                if ((!returningHome && (!difficulties.TryGetValue(id, out requestedDifficulty) || requestedDifficulty == null)) ||
                     difficultyTransition == null || !difficultyTransition.isActiveAndEnabled)
                 {
                     throw new InvalidOperationException($"난이도 {id}의 설정과 활성 전환 연출을 확인해야 합니다.");
                 }
 
                 // 이전 대여의 예약과 자세만 정리합니다. 기본공격의 다음 사용 가능 시각은 유지합니다.
+                actions?.Clear();
                 CancelStrike(true);
                 SetFrontLease(null);
                 playerMoving = false;
@@ -310,7 +415,7 @@ namespace TopXTop.Simulation
                     {
                         transitionPhase = TransitionPhase.BlackoutReady;
                     }
-                });
+                }, returningHome);
                 return true;
             }
             catch (Exception error)
@@ -323,8 +428,17 @@ namespace TopXTop.Simulation
 
         private void ApplyBlackout(long nowMs)
         {
-            int id = requestedDifficulty.DifficultyId;
-            spawner.SwitchDifficulty(requestedDifficulty, frontPoint.position.x, backPoint.position.x);
+            int id = returningHome ? 0 : requestedDifficulty.DifficultyId;
+            world?.ResetRun(background);
+            atHome = returningHome;
+            if (atHome)
+            {
+                spawner.ReturnAllLeases();
+            }
+            else
+            {
+                spawner.SwitchDifficulty(requestedDifficulty, frontPoint.position.x, backPoint.position.x);
+            }
             // 실제 전투의 난이도는 이 시점부터 바뀝니다. 이후 표시 또는 대여 오류에도 같은 값을 유지합니다.
             difficultySelection.MarkApplied(id);
             if (disposed)
@@ -332,7 +446,8 @@ namespace TopXTop.Simulation
                 return;
             }
 
-            if (!TrySpawnIfReady(nowMs, out EnemyGlue first))
+            EnemyGlue first = null;
+            if (!atHome && !TrySpawnIfReady(nowMs, out first))
             {
                 throw new InvalidOperationException($"난이도 {id}의 빈 전투 줄에 첫 적을 스폰할 수 없습니다.");
             }
@@ -347,7 +462,7 @@ namespace TopXTop.Simulation
                 {
                     transitionPhase = TransitionPhase.RevealFinished;
                 }
-            });
+            }, atHome ? playerAnimation : null);
         }
 
         private void OnTransitionInterrupted()
@@ -383,7 +498,13 @@ namespace TopXTop.Simulation
                 return false;
             }
 
-            if (!spawner.TrySpawnNext(spawnPoint.position, out spawned))
+            Vector3 spawn = spawnPoint.position;
+            if (world != null)
+            {
+                spawn.x += world.Offset;
+                spawn.x = Mathf.Max(spawn.x, world.HunterX + world.Reach);
+            }
+            if (!spawner.TrySpawnNext(spawn, out spawned))
             {
                 return false;
             }
@@ -401,7 +522,7 @@ namespace TopXTop.Simulation
             {
                 ShowAttack(stage, progress, true);
             }
-            else if (stage != 0)
+            else if (stage != 0 && actions?.Pending == null)
             {
                 ResetPlayerPose();
             }
@@ -412,16 +533,22 @@ namespace TopXTop.Simulation
         /// <summary>현재 앞칸과 스킬 유효성을 확인해 예약을 표시하거나 한 번 확정합니다.</summary>
         private bool AdvanceStrike(long nowMs)
         {
-            EnemyGlue target = spawner.GetCombatTarget();
-            if (!timing.HasReservation && target != null)
+            var leading = spawner.GetFirstLivingEnemy();
+            EnemyGlue target = CanUseAreaInPlace(leading) ? leading : ContactTarget();
+            if (!timing.HasReservation && target != null && ChooseSkill())
             {
-                ReserveStrike(timing.GetStationaryStrikeAt(nowMs, basicAttack.NextUseAtMs));
+                long contact = timing.GetStationaryStrikeAt(nowMs, ReadyAt());
+                if (actions != null)
+                {
+                    contact = Math.Max(contact, AttackTimingBrick.AddTime(nowMs, timing.ContactMs));
+                }
+                ReserveStrike(contact);
             }
 
             if (timing.IsStrikeDue(nowMs))
             {
                 if (target == null || !ReferenceEquals(target.State, frontLease) ||
-                    !basicAttack.CanUse(nowMs, frontLease))
+                    !CurrentSkill.CanUse(nowMs, frontLease))
                 {
                     CancelStrike();
                     return false;
@@ -445,9 +572,13 @@ namespace TopXTop.Simulation
         /// <summary>피해 없는 사용 검사에 통과한 시각만 예약합니다.</summary>
         private void ReserveStrike(long atMs)
         {
-            if (basicAttack.CanUse(atMs, frontLease))
+            if (CurrentSkill.CanUse(atMs, frontLease))
             {
                 timing.Reserve(atMs);
+                if (actions != null && !reservedAutomatically)
+                {
+                    actions.Clear();
+                }
             }
         }
 
@@ -507,16 +638,50 @@ namespace TopXTop.Simulation
                 Debug.LogException(error);
             }
 
+            areaTargets.Clear();
+            float range = actions != null && currentId != null ? actions.Ranges[currentId] : 0;
+            if (range > 0 && world != null)
+            {
+                spawner.CollectForwardTargets(world.HunterX, range, areaTargets);
+            }
             ShowAttack(stage, 0f, true);
 
-            if (!basicAttack.TryUse(nowMs, state, out int appliedDamage))
+            if (!CurrentSkill.TryUse(nowMs, state, out int appliedDamage))
             {
                 CancelStrike(true);
                 return;
             }
 
+            SkillUseBrick cast = CurrentSkill;
             timing.ConfirmHit(nowMs);
+            reservedAutomatically = false;
+            currentId = null;
+            PublishHit(target, state, appliedDamage, nowMs);
+            foreach (var extra in areaTargets)
+            {
+                if (ReferenceEquals(extra.Lease, state) || !extra.Enemy ||
+                    !ReferenceEquals(extra.Enemy.State, extra.Lease) || !extra.Lease.IsAlive)
+                {
+                    continue;
+                }
+                try
+                {
+                    extra.Enemy.FinishSpawnFade();
+                }
+                catch (Exception error)
+                {
+                    Debug.LogException(error);
+                }
+                if (cast.ApplyAdditionalTarget(extra.Lease, out int damage))
+                {
+                    PublishHit(extra.Enemy, extra.Lease, damage, nowMs);
+                }
+            }
+            areaTargets.Clear();
+        }
 
+        private void PublishHit(EnemyGlue target, EnemyState state, int appliedDamage, long nowMs)
+        {
             try
             {
                 if (appliedDamage > 0)
@@ -528,7 +693,7 @@ namespace TopXTop.Simulation
             {
                 if (!state.IsAlive)
                 {
-                    spawner.TryBeginDeath(target, nowMs);
+                    spawner.TryBeginDeath(target, state, nowMs);
                 }
             }
         }
@@ -542,6 +707,8 @@ namespace TopXTop.Simulation
             }
 
             timing.Cancel();
+            reservedAutomatically = false;
+            currentId = null;
         }
 
         /// <summary>State 동일성이 바뀌면 이전 예약과 연계를 초기화합니다.</summary>
@@ -562,26 +729,58 @@ namespace TopXTop.Simulation
             approachPending = lease != null;
         }
 
+        private bool CanUseAreaInPlace(EnemyGlue enemy)
+        {
+            string id = timing.HasReservation ? currentId : actions?.Pending;
+            if (!enemy || world == null || id == null || actions.Ranges[id] <= 0)
+            {
+                return false;
+            }
+            float distance = enemy.transform.position.x - world.HunterX;
+            return distance >= 0 && distance <= actions.Ranges[id];
+        }
+
+        private float Remaining(EnemyGlue enemy)
+        {
+            if (!enemy)
+            {
+                return 0f;
+            }
+            float contact = world == null ? frontPoint.position.x : world.HunterX + world.Reach;
+            return Mathf.Max(0, enemy.transform.position.x - contact);
+        }
+
+        private EnemyGlue ContactTarget()
+        {
+            if (world == null)
+            {
+                return spawner.GetCombatTarget();
+            }
+            var enemy = spawner.GetFirstLivingEnemy();
+            return enemy && Remaining(enemy) <= .0001f ? enemy : null;
+        }
+
         /// <summary>실제 거리와 접근 계획을 읽어 이번 프레임의 이동만 적용합니다.</summary>
         private float GetMovementDistance(EnemyGlue leading, long nowMs, double availableMovementSeconds)
         {
             sampleDash = false;
-            if (availableMovementSeconds <= 0d || (timing.HasWindup && spawner.GetCombatTarget() != null))
+            if (availableMovementSeconds <= 0d || (timing.HasWindup && ContactTarget() != null))
             {
                 return 0f;
             }
 
-            float remaining = leading == null ? 0f : Mathf.Max(0f, leading.transform.position.x - frontPoint.position.x);
+            float remaining = Remaining(leading);
             if (approachPending)
             {
                 approachPending = false;
                 // 이번 Tick에서 후딜이 끝난 뒤 실제로 움직일 수 있는 구간의 시작입니다.
                 decimal planStartMs = Math.Max(timing.RecoveryUntilMs,
                     nowMs - (decimal)(availableMovementSeconds * MillisecondsPerSecond));
-                long nextUseAtMs = basicAttack.NextUseAtMs;
+                bool maySlash = ChooseSkill() && (currentId == null || currentId == CombatActionViewModel.Basic);
+                long nextUseAtMs = maySlash ? ReadyAt() : basicAttack.NextUseAtMs;
                 double remainingCooldownSeconds = (double)Math.Max(0m, nextUseAtMs - planStartMs) / MillisecondsPerSecond;
-                approachPlan = approach == null ? default : approach.Create(remaining, remainingCooldownSeconds);
-                if (approachPlan.DashSeconds > 0d)
+                approachPlan = approach == null || actions?.Dash == false || !maySlash ? default : approach.Create(remaining, remainingCooldownSeconds);
+                if (maySlash && approachPlan.DashSeconds > 0d)
                 {
                     long strikeAtMs = AttackTimingBrick.GetDashStrikeAt(
                         nowMs, nextUseAtMs, planStartMs, approachPlan.ArrivalSeconds);
@@ -589,6 +788,20 @@ namespace TopXTop.Simulation
                 }
             }
 
+            if (actions?.Dash == false && approachPlan.DashSeconds > 0d)
+            {
+                approachPlan = default;
+                if (!timing.HasWindup && timing.HasReservation)
+                {
+                    // 달리기로 바뀌면 기존 대시 도착 예약을 접촉 위치에서 새로 잡습니다.
+                    string manual = reservedAutomatically ? null : currentId;
+                    CancelStrike();
+                    if (manual != null)
+                    {
+                        actions.Press(manual);
+                    }
+                }
+            }
             if (remaining > 0f && approachPlan.DashSeconds > 0d && approachElapsed < approachPlan.ArrivalSeconds)
             {
                 double before = approachElapsed;
@@ -614,6 +827,11 @@ namespace TopXTop.Simulation
             }
 
             disposed = true;
+            if (actions != null)
+            {
+                actions.Accept = null;
+                actions.Clear();
+            }
             if (!ReferenceEquals(difficultyTransition, null))
             {
                 difficultyTransition.Interrupted -= OnTransitionInterrupted;

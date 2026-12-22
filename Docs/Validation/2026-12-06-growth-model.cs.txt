@@ -1,0 +1,33 @@
+var player = new TopXTop.Player.PlayerState(60, 8, 0, 0, 0, 0, 0, 500);
+var growth = new TopXTop.Player.PlayerGrowthBrick(player, 4, 20, 10, 3, 1, 1);
+using var vm = new TopXTop.Player.PlayerGrowthViewModel(growth, new TopXTop.Player.GoldWalletBrick());
+int changes = 0;
+TopXTop.Player.PlayerGrowthViewModel.Values visible = default;
+using var sub = R3.ObservableSubscribeExtensions.Subscribe(vm.State, value =>
+{
+    changes++;
+    visible = value;
+});
+void Check(bool test, string reason)
+{
+    if (!test) throw new System.Exception(reason);
+}
+growth.GrantKillXp(0);
+growth.GrantKillXp(19);
+Check(changes == 2 && visible.Level == 1 && visible.Xp == 19, "첫 임계값 직전");
+growth.GrantKillXp(36);
+Check(visible.Level == 3 && visible.Xp == 5 && visible.RequiredXp == 40 &&
+    visible.StatPoints == 6 && visible.SkillPoints == 2, "초과 XP와 다중 레벨");
+vm.InvestStrength();
+vm.InvestStrength();
+Check(changes == 4 && visible.Strength == 1 && visible.Attack == 10 &&
+    visible.StatPoints == 5 && !visible.CanInvestStrength, "한 번의 원자적 갱신과 힘 상한");
+growth.GrantKillXp(int.MaxValue);
+growth.GrantKillXp(1);
+Check(changes == 5 && visible.Level == 4 && visible.Xp == 0 && visible.RequiredXp == 0 &&
+    visible.StatPoints == 8 && visible.SkillPoints == 3, "만렙");
+var saturated = new TopXTop.Player.PlayerState(60, int.MaxValue, 0, 0, 0, 0, 0, 500);
+var limit = new TopXTop.Player.PlayerGrowthBrick(saturated, 2, 1, 0, 1, 0, 10);
+limit.GrantKillXp(1);
+Check(!limit.TryInvestStrength() && limit.StatPoints == 1 && saturated.Strength == 0, "공격력 표현 범위");
+return "성장 Brick·VM 경계 검사 통과";

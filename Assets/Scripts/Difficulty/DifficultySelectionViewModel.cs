@@ -30,7 +30,7 @@ namespace TopXTop.Difficulty
             var options = new List<int>(difficultyIds.Count);
             foreach (int id in difficultyIds)
             {
-                if (id < 1 || options.Contains(id))
+                if (id < 0 || options.Contains(id))
                 {
                     throw new ArgumentException($"난이도 번호 {id}가 유효하지 않거나 중복되었습니다.", nameof(difficultyIds));
                 }

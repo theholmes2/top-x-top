@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wolf
+  m_Controller: {fileID: 9100000, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -6182547657801910951, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3c894a103371f7f45a60b55fc7fef531, type: 2}
+  - m_OriginalClip: {fileID: 3722546312417268754, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3c894a103371f7f45a60b55fc7fef531, type: 2}
+  - m_OriginalClip: {fileID: -6586400492789340576, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0a4caa51dce44824d8cce5bea2377e17, type: 2}
+  - m_OriginalClip: {fileID: 7435357869866246851, guid: a0fe12db5f5769b4b9db372886cdcc26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 336196ece50fc0142a7a1e494e194787, type: 2}

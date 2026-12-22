@@ -24,7 +24,7 @@ VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(buil
 var container = builder.Build();
 var pool = (TopXTop.Enemy.EnemyPoolGlue)container.Resolve(typeof(TopXTop.Enemy.EnemyPoolGlue));
 var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));
-var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, catalog, 2000);
+var spawner = new TopXTop.Enemy.EnemySpawnGlue(pool, catalog, 2000, new TopXTop.Combat.EnemyDefeatedBus());
 var temporary = new System.Collections.Generic.List<UnityEngine.Object>();
 TopXTop.Enemy.EnemyGlue RentVisible(TopXTop.Enemy.EnemyCatalogGlue.Definition item)
 {
@@ -177,6 +177,7 @@ try
 
 
     var reverseOrder = new VContainer.ContainerBuilder();
+    VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.EnemyDefeatedBus>(reverseOrder, VContainer.Lifetime.Singleton);
     root.GetType().GetMethod("RegisterEnemiesAndSpawn", flags).Invoke(root, new object[] { reverseOrder });
     root.GetType().GetMethod("RegisterPresentation", flags).Invoke(root, new object[] { reverseOrder });
     register.Invoke(root, new object[] { reverseOrder, playerA });

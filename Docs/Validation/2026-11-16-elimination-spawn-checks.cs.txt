@@ -8,7 +8,7 @@ var testDefinitions = new System.Collections.Generic.List<TopXTop.Enemy.EnemyCat
 foreach (var entry in testCatalogConfig.Entries)
 {
     testDefinitions.Add(new TopXTop.Enemy.EnemyCatalogGlue.Definition(
-        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense));
+        entry.Id, entry.Prefab, entry.StatsConfig.BaseMaxHp, entry.StatsConfig.BaseAttack, entry.StatsConfig.BaseDefense, entry.StatsConfig.KillXp, entry.StatsConfig.KillGold));
 }
 var testCatalog = new TopXTop.Enemy.EnemyCatalogGlue(testDefinitions);
 var testPresentation = UnityEditor.AssetDatabase.LoadAssetAtPath<TopXTop.Simulation.CombatPresentationConfig>("Assets/Configs/Combat/CombatPresentationConfig.asset");
@@ -38,6 +38,7 @@ void RunScenario(
     VContainer.ContainerBuilderExtensions.RegisterInstance(builder, testFade);
     VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.CombatHitBus>(builder, VContainer.Lifetime.Singleton);
     VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemyPoolGlue>(builder, VContainer.Lifetime.Singleton);
+    VContainer.ContainerBuilderExtensions.Register<TopXTop.Combat.EnemyDefeatedBus>(builder, VContainer.Lifetime.Singleton);
     VContainer.ContainerBuilderExtensions.Register<TopXTop.Enemy.EnemySpawnGlue>(builder, VContainer.Lifetime.Singleton).WithParameter("deathTimeoutMs", 2000);
     using var container = builder.Build();
     var bus = (TopXTop.Combat.CombatHitBus)container.Resolve(typeof(TopXTop.Combat.CombatHitBus));

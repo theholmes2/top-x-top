@@ -36,6 +36,8 @@ namespace TopXTop.Combat
         public bool HasWindup => windupStartedAtMs >= 0;
 
         /// <summary>타격 예약이 존재하는지 제공합니다.</summary>
+        internal long ReservedAtMs => strikeAtMs;
+        internal int RecoveryDurationMs => recoveryMs;
         public bool HasReservation => strikeAtMs >= 0;
 
         /// <summary>Config에서 받은 모션별 접촉·공통 후딜·최소 선딜 시간을 검증합니다.</summary>
