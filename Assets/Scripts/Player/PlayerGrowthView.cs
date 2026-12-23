@@ -1,5 +1,6 @@
 using System;
 using R3;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,18 @@ namespace TopXTop.Player
         /// <summary>현재 로컬 지갑 잔액입니다.</summary>
         [SerializeField] private TMP_Text gold;
 
+        /// <summary>경험치 바가 한 구간을 채우는 시간입니다. 0이면 즉시 표시합니다.</summary>
+        [SerializeField, Min(0)] private float fillSeconds = .3f;
+
+        /// <summary>경험치 채움 속도 곡선입니다.</summary>
+        [SerializeField] private Ease fillEase = Ease.OutQuad;
+
+        private Tween fillTween;
+        private bool fillingToEnd;
+        private int displayedLevel;
+        private int targetLevel;
+        private float targetRatio;
+
         private IDisposable goldSubscription;
         private IDisposable subscription;
         private PlayerGrowthViewModel model;
@@ -57,10 +70,92 @@ namespace TopXTop.Player
         {
             level.text = $"레벨 {value.Level}";
             xp.text = value.RequiredXp == 0 ? "MAX" : $"XP  {value.Xp} / {value.RequiredXp}";
-            fill.fillAmount = value.RequiredXp == 0 ? 1f : (float)value.Xp / value.RequiredXp;
+            DisplayExperience(value);
             points.text = $"스탯 포인트 {value.StatPoints}    스킬 포인트 {value.SkillPoints}";
             stats.text = $"힘 {value.Strength}    공격력 {value.Attack}";
             invest.interactable = value.CanInvestStrength;
+        }
+
+        private void DisplayExperience(PlayerGrowthViewModel.Values value)
+        {
+            bool maximum = value.RequiredXp == 0;
+            float ratio = maximum ? 1f : Mathf.Clamp01((float)value.Xp / value.RequiredXp);
+            bool restored = value.Level < targetLevel || (value.Level == targetLevel && ratio < targetRatio);
+            bool changed = value.Level != targetLevel || ratio != targetRatio;
+            targetLevel = value.Level;
+            targetRatio = ratio;
+
+            if (displayedLevel == 0 || restored || !isActiveAndEnabled || fillSeconds <= 0)
+            {
+                SnapExperience();
+                return;
+            }
+            if (!changed)
+            {
+                return;
+            }
+
+            // 다음 레벨로 넘어가는 중이면 현재 채움을 마친 뒤 최신 목표를 읽습니다.
+            if (fillTween != null && displayedLevel < targetLevel && fillingToEnd)
+            {
+                return;
+            }
+            StopFill();
+            AnimateSegment();
+        }
+
+        private void AnimateSegment()
+        {
+            fillingToEnd = displayedLevel < targetLevel;
+            float destination = fillingToEnd ? 1f : targetRatio;
+            if (!fillingToEnd && fill.fillAmount == destination)
+            {
+                return;
+            }
+
+            fillTween = DOTween.To(() => fill.fillAmount, amount => fill.fillAmount = amount,
+                    destination, fillSeconds)
+                .SetTarget(fill)
+                .SetEase(fillEase)
+                .OnComplete(FinishSegment);
+        }
+
+        private void FinishSegment()
+        {
+            fillTween = null;
+            if (!fillingToEnd)
+            {
+                return;
+            }
+
+            displayedLevel++;
+            if (displayedLevel == targetLevel && targetRatio == 1f)
+            {
+                return;
+            }
+            fill.fillAmount = 0f;
+            AnimateSegment();
+        }
+
+        private void StopFill()
+        {
+            fillTween?.Kill();
+            fillTween = null;
+        }
+
+        private void SnapExperience()
+        {
+            StopFill();
+            displayedLevel = targetLevel;
+            fill.fillAmount = targetRatio;
+        }
+
+        private void OnDisable()
+        {
+            if (model != null && fill)
+            {
+                SnapExperience();
+            }
         }
 
         /// <summary>화면 소유권이 끝나면 클릭과 상태 구독을 정리합니다.</summary>
@@ -70,6 +165,8 @@ namespace TopXTop.Player
             {
                 invest.onClick.RemoveListener(model.InvestStrength);
             }
+            StopFill();
+            displayedLevel = 0;
             goldSubscription?.Dispose();
             goldSubscription = null;
             subscription?.Dispose();
