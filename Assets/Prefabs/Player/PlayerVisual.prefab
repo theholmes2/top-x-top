@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 60891426116788742b6f68d9ff972a47, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -164,3 +164,4 @@ MonoBehaviour:
   attackTwoClip: {fileID: 7400000, guid: 0e346f1670712324f828d588b6174b49, type: 2}
   attackThreeClip: {fileID: 7400000, guid: a62d88fd21ea4c4498f1c42e72cb715c, type: 2}
   body: {fileID: 3558762670239727663}
+  hurtStartNormalizedTime: 0

@@ -19,8 +19,10 @@ namespace TopXTop.Player
         /// <summary>경험치 바 채움입니다.</summary>
         [SerializeField] private Image fill;
 
-        /// <summary>미사용 스탯·스킬 포인트입니다.</summary>
+        /// <summary>남은 스탯 포인트입니다.</summary>
         [SerializeField] private TMP_Text points;
+        /// <summary>남은 스킬 포인트입니다.</summary>
+        [SerializeField] private TMP_Text skillPoints;
 
         /// <summary>현재 힘과 공격력입니다.</summary>
         [SerializeField] private TMP_Text stats;
@@ -50,7 +52,7 @@ namespace TopXTop.Player
         /// <summary>전투 시작 전에 성장 HUD 연결을 검사합니다.</summary>
         public void ValidateReferences()
         {
-            if (!level || !xp || !fill || !points || !stats || !gold || !invest)
+            if (!level || !xp || !fill || !points || !skillPoints || !stats || !gold || !invest)
             {
                 throw new InvalidOperationException("성장 HUD의 레벨·XP·포인트·능력치·골드·버튼 연결을 확인하세요.");
             }
@@ -71,7 +73,8 @@ namespace TopXTop.Player
             level.text = $"레벨 {value.Level}";
             xp.text = value.RequiredXp == 0 ? "MAX" : $"XP  {value.Xp} / {value.RequiredXp}";
             DisplayExperience(value);
-            points.text = $"스탯 포인트 {value.StatPoints}    스킬 포인트 {value.SkillPoints}";
+            points.text = $"스탯 포인트   <b><color=#FFCE73>{value.StatPoints}</color></b>";
+            skillPoints.text = $"스킬 포인트   <b><color=#86D9FF>{value.SkillPoints}</color></b>";
             stats.text = $"힘 {value.Strength}    공격력 {value.Attack}";
             invest.interactable = value.CanInvestStrength;
         }

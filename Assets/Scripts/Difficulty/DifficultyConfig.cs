@@ -24,6 +24,13 @@ namespace TopXTop.Difficulty
         [SerializeField]
         private List<EnemySpawnEntry> enemies = new List<EnemySpawnEntry>();
 
+        /// <summary>이 난이도의 다층 배경입니다. 비워 두면 기존 숲을 사용합니다.</summary>
+        [SerializeField]
+        private Material landscape;
+
+        /// <summary>암전 중에 적용할 배경 머티리얼을 제공합니다.</summary>
+        public Material Landscape => landscape;
+
         /// <summary>난이도 식별 번호를 제공합니다.</summary>
         public int DifficultyId => difficultyId;
 

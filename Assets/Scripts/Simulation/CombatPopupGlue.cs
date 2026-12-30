@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening;
 using R3;
 using TMPro;
-using TopXTop.Combat;
-using TopXTop.Enemy;
 using TopXTop.Player;
 using UnityEngine;
 
@@ -31,13 +29,11 @@ namespace TopXTop.Simulation
         [SerializeField, Min(0f)] private float rise = 48f;
 
         private readonly List<TextMeshProUGUI> labels = new List<TextMeshProUGUI>();
-        private CombatHitBus hits;
-        private EnemySpawnGlue enemies;
         private IDisposable levels;
         private int lastLevel;
 
         /// <summary>현재 레벨을 기준점으로 삼고 전투 Scope의 통지를 관찰합니다.</summary>
-        public void Bind(CombatHitBus bus, EnemySpawnGlue spawner, PlayerGrowthViewModel model)
+        public void Bind(PlayerGrowthViewModel model)
         {
             Unbind();
             if (!battleCamera || !playerBody || !template || !(transform is RectTransform))
@@ -46,17 +42,15 @@ namespace TopXTop.Simulation
                 return;
             }
 
-            hits = bus;
-            enemies = spawner;
-            hits.Hit += OnHit;
+
             levels = model.State.Subscribe(OnGrowth);
         }
 
-        private void OnHit(EnemyState lease, int damage)
+        internal void ShowHits(Vector3 head, int damage, int count, bool critical)
         {
-            if (damage > 0 && enemies.TryGetHeadPosition(lease, out Vector3 head))
+            for (int i = 0; i < count; i++)
             {
-                Show(head, damage.ToString(), damageColor, damageSeconds);
+                Show(head, damage.ToString(), critical ? Color.red : damageColor, damageSeconds, i);
             }
         }
 
@@ -72,7 +66,7 @@ namespace TopXTop.Simulation
             }
         }
 
-        private void Show(Vector3 head, string message, Color color, float duration)
+        private void Show(Vector3 head, string message, Color color, float duration, int index = 0)
         {
             if (!isActiveAndEnabled || !battleCamera || !template)
             {
@@ -89,14 +83,20 @@ namespace TopXTop.Simulation
 
             TextMeshProUGUI label = Rent();
             var rect = label.rectTransform;
-            rect.anchoredPosition = origin + Vector2.up * 12f;
+            rect.anchoredPosition = origin + Vector2.up * (12f + 44f * index);
             label.text = message;
             label.color = color;
             label.gameObject.SetActive(true);
             duration = Mathf.Max(.01f, duration);
             var sequence = DOTween.Sequence().SetTarget(label);
+            if (index > 0)
+            {
+                label.alpha = 0;
+                sequence.AppendInterval(index * .1f);
+                sequence.AppendCallback(() => label.alpha = color.a);
+            }
             sequence.Append(rect.DOAnchorPosY(rect.anchoredPosition.y + rise, duration).SetEase(Ease.OutQuad));
-            sequence.Insert(duration * .4f, label.DOFade(0f, duration * .6f));
+            sequence.Insert(index * .1f + duration * .4f, label.DOFade(0f, duration * .6f));
             sequence.OnKill(() =>
             {
                 if (label)
@@ -124,15 +124,14 @@ namespace TopXTop.Simulation
         /// <summary>관찰과 진행 중인 문구를 정리하고 다음 바인딩의 레벨 기준을 초기화합니다.</summary>
         public void Unbind()
         {
-            if (hits != null)
-            {
-                hits.Hit -= OnHit;
-            }
-            hits = null;
-            enemies = null;
             levels?.Dispose();
             levels = null;
             lastLevel = 0;
+            ClearPopups();
+        }
+
+        internal void ClearPopups()
+        {
             foreach (var label in labels)
             {
                 if (label)

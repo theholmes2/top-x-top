@@ -12,8 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e9680670602c349ad5aaffa4b96e61, type: 3}
   m_Name: RatStatsConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyStatsConfig
+  PortraitUV:
+    serializedVersion: 2
+    x: 0.0265625
+    y: 0.890625
+    width: 0.0390625
+    height: 0.05580357
   baseMaxHp: 35
   baseAttack: 6
   baseDefense: 0
   killXp: 8
   killGold: 4
+  Drops:
+  - Id: 0
+    Chance: 4000
+  - Id: 1
+    Chance: 1500

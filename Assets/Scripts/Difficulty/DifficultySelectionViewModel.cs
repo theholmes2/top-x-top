@@ -8,10 +8,9 @@ namespace TopXTop.Difficulty
     /// <summary>선택한 난이도와 전투에 적용된 난이도를 구분하고 확정 요청을 중앙 Tick에 전달합니다.</summary>
     public sealed class DifficultySelectionViewModel : IDisposable
     {
-        public const int HomeId = 0;
+        private readonly LocationBrick location;
         private readonly ReadOnlyCollection<int> difficultyIds;
         private readonly ReactiveProperty<(int Applied, int Selected, bool Busy)> values;
-        private bool requestPending;
         private bool disposed;
 
         /// <summary>선택할 수 있는 난이도 번호를 오름차순으로 제공합니다.</summary>
@@ -21,7 +20,7 @@ namespace TopXTop.Difficulty
         public Observable<(int Applied, int Selected, bool Busy)> Values => values;
 
         /// <summary>등록된 난이도 번호를 복사하고 시작 난이도를 최초 선택값으로 설정합니다.</summary>
-        public DifficultySelectionViewModel(IReadOnlyList<int> difficultyIds, int startingId)
+        public DifficultySelectionViewModel(IReadOnlyList<int> difficultyIds, int startingId, LocationBrick location)
         {
             if (difficultyIds == null)
             {
@@ -31,7 +30,7 @@ namespace TopXTop.Difficulty
             var options = new List<int>(difficultyIds.Count);
             foreach (int id in difficultyIds)
             {
-                if (id < DifficultySelectionViewModel.HomeId || options.Contains(id))
+                if (id <= 0 || options.Contains(id))
                 {
                     throw new ArgumentException($"난이도 번호 {id}가 유효하지 않거나 중복되었습니다.", nameof(difficultyIds));
                 }
@@ -46,7 +45,9 @@ namespace TopXTop.Difficulty
 
             options.Sort();
             this.difficultyIds = options.AsReadOnly();
-            values = new ReactiveProperty<(int Applied, int Selected, bool Busy)>((startingId, startingId, false));
+            values = new ReactiveProperty<(int Applied, int Selected, bool Busy)>((0, startingId, false));
+            this.location = location;
+            location.Changed += Refresh;
         }
 
         /// <summary>전환을 시작하기 전에 드롭다운의 선택값만 변경합니다.</summary>
@@ -74,60 +75,18 @@ namespace TopXTop.Difficulty
                 return;
             }
 
-            requestPending = true;
-            values.Value = (current.Applied, current.Selected, true);
+            location.Request(LocationType.City, current.Selected);
         }
 
-        /// <summary>중앙 Tick이 퇴각을 시작하도록 대기 중인 요청 한 건을 꺼냅니다.</summary>
-        public bool TryBeginRetreat(out int id)
+        private void Refresh()
         {
-            id = 0;
-            if (!requestPending)
+            int selected = location.Busy && location.Destination == LocationType.City
+                ? location.RequestedId : values.Value.Selected;
+            if (!location.Busy && location.InCity)
             {
-                return false;
+                selected = location.Difficulty;
             }
-
-            requestPending = false;
-            id = values.Value.Selected;
-            return true;
-        }
-
-        /// <summary>암전 중 스포너가 새 난이도 설정을 적용하면 화면의 적용 번호도 갱신합니다.</summary>
-        public void MarkApplied(int id)
-        {
-            if (disposed)
-            {
-                return;
-            }
-
-            var current = values.Value;
-            if (!current.Busy || requestPending || id != current.Selected)
-            {
-                throw new InvalidOperationException($"진행 중인 난이도 전환과 적용 번호 {id}가 일치해야 합니다.");
-            }
-
-            values.Value = (id, id, true);
-        }
-
-        /// <summary>밝아지는 연출이 끝나고 적용이 완료되면 다음 난이도 입력을 허용합니다.</summary>
-        public void FinishTransition()
-        {
-            if (!disposed && values.Value.Busy && values.Value.Applied == values.Value.Selected)
-            {
-                values.Value = (values.Value.Applied, values.Value.Applied, false);
-            }
-        }
-
-        /// <summary>남은 요청을 버리고 실제 전투에 적용된 번호로 선택을 복원합니다.</summary>
-        public void CancelTransition()
-        {
-            if (disposed)
-            {
-                return;
-            }
-
-            requestPending = false;
-            values.Value = (values.Value.Applied, values.Value.Applied, false);
+            values.Value = (location.Difficulty, selected, location.Busy);
         }
 
         /// <summary>전투 Scope 종료 시 남은 요청과 화면 상태 스트림을 정리합니다.</summary>
@@ -139,7 +98,7 @@ namespace TopXTop.Difficulty
             }
 
             disposed = true;
-            requestPending = false;
+            location.Changed -= Refresh;
             values.Dispose();
         }
     }

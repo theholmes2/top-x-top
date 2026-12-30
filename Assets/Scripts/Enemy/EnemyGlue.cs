@@ -143,6 +143,10 @@ namespace TopXTop.Enemy
         /// <param name="deltaSeconds">이번 프레임에 흐른 게임 시간입니다.</param>
         public void AdvanceSpawnFade(float deltaSeconds, float approachFraction = 0f)
         {
+            if (healthBar)
+            {
+                healthBar.Advance(deltaSeconds);
+            }
             if (fadeRenderer == null || deltaSeconds <= 0f)
             {
                 return;
@@ -167,6 +171,14 @@ namespace TopXTop.Enemy
             fadeRenderer.color = color;
             healthBar?.SetOpacity(alpha);
         }
+
+        /// <summary>피버 무리는 한 번에 처치되므로 체력바를 숨기고 반환 전에 복원합니다.</summary>
+        internal void SetFeverBarHidden(bool hidden)
+        {
+            healthBar?.SetOpacity(hidden ? 0f : 1f);
+        }
+
+        internal void ShowSwing() => animationGlue?.ShowSwing();
 
         /// <summary>원래 알파를 복원하고 대여의 페이드 진행을 정리합니다.</summary>
         public void FinishSpawnFade()

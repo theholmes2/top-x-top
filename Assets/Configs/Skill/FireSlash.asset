@@ -14,8 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Skill.SkillConfig
   skillId: fire_slash
   displayName: "\uBD88 \uBCA0\uAE30"
+  Icon: {fileID: 21300000, guid: 959769fb8a02d9340a9cab6db478394a, type: 3}
   baseCooldownMs: 6000
   powerPermille: 2500
   CastRange: 1.15
   EffectRange: 1.15
   TargetType: 1
+  Steps:
+  - Power: 2500
+    Hits: 1
+    WindowMs: 3000
+    CritPercent: 0
+    Contact: 14
+    Layers:
+    - {fileID: 2800000, guid: e3b500db3e56dd04eb8963e9d82dbeca, type: 3}
+    - {fileID: 2800000, guid: af7acca2206246944b22ae650c339912, type: 3}
+    - {fileID: 2800000, guid: 906429069de9f6045a7d5e442589c954, type: 3}

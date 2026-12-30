@@ -45,8 +45,42 @@ namespace TopXTop.Simulation
             calculation = new BackgroundLoopBrick(sectionWidth, sections.Length);
         }
 
+        /// <summary>원경과 구조물, 발판을 한 번에 그리는 전투 배경입니다.</summary>
+        [SerializeField]
+        private MeshRenderer landscape;
+
+        /// <summary>암전 중 숲 조각과 다층 배경 중 하나만 표시합니다.</summary>
+        internal void SelectLandscape(Material material)
+        {
+            if (landscape == null && material != null)
+            {
+                throw new InvalidOperationException("다층 전투 배경 렌더러가 연결되지 않았습니다.");
+            }
+
+            foreach (Transform section in sections)
+            {
+                section.gameObject.SetActive(material == null);
+            }
+
+            if (landscape != null)
+            {
+                landscape.enabled = material != null;
+                landscape.sharedMaterial = material;
+            }
+        }
+
         internal void FollowCamera(float offset)
         {
+            if (landscape != null && landscape.enabled)
+            {
+                // 화면을 덮는 면만 카메라와 함께 이동하고, 각 층의 위상은 셰이더에서 계산합니다.
+                Transform panel = landscape.transform;
+                Vector3 center = panel.position;
+                center.x = offset;
+                panel.position = center;
+                return;
+            }
+
             for (int i = 0; i < sections.Length; i++)
             {
                 Vector3 position = sections[i].position;

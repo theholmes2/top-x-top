@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: e3b500db3e56dd04eb8963e9d82dbeca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7537949765677342741
+    second: FireSlash_Back_0
+  - first:
+      213: 5545361698011013078
+    second: FireSlash_Back_1
+  - first:
+      213: -7255088913032385018
+    second: FireSlash_Back_2
+  - first:
+      213: -3870870062743097343
+    second: FireSlash_Back_3
+  - first:
+      213: 1277764633706211656
+    second: FireSlash_Back_4
+  - first:
+      213: -7307198672901583671
+    second: FireSlash_Back_5
+  - first:
+      213: 3949108004118038737
+    second: FireSlash_Back_6
+  - first:
+      213: 1158406428001581819
+    second: FireSlash_Back_7
+  - first:
+      213: 5077997223564450640
+    second: FireSlash_Back_8
+  - first:
+      213: 2642340061173886368
+    second: FireSlash_Back_9
+  - first:
+      213: -5236690043300023029
+    second: FireSlash_Back_10
+  - first:
+      213: 3304071343202201154
+    second: FireSlash_Back_11
+  - first:
+      213: -6797957443330981793
+    second: FireSlash_Back_12
+  - first:
+      213: 4495391405750952162
+    second: FireSlash_Back_13
+  - first:
+      213: -3051165881908419993
+    second: FireSlash_Back_14
+  - first:
+      213: -3086460765375677167
+    second: FireSlash_Back_15
+  - first:
+      213: 8752473041004592259
+    second: FireSlash_Back_16
+  - first:
+      213: -8980789229302652973
+    second: FireSlash_Back_17
+  - first:
+      213: 7976792598311038591
+    second: FireSlash_Back_18
+  - first:
+      213: 3797409565113794468
+    second: FireSlash_Back_19
+  - first:
+      213: -6136969790811104602
+    second: FireSlash_Back_20
+  - first:
+      213: -3131985092849822383
+    second: FireSlash_Back_21
+  - first:
+      213: 5864018941035750546
+    second: FireSlash_Back_22
+  - first:
+      213: -9066373478689301248
+    second: FireSlash_Back_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FireSlash_Back_0
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 407
+        width: 53
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef101a30a2d36790800000000000000
+      internalID: -7537949765677342741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 305
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfd001751515fc40800000000000000
+      internalID: 5545361698011013078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_2
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 304
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e64dc921fb05b90800000000000000
+      internalID: -7255088913032385018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_3
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 304
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100f08acf28e74ac0800000000000000
+      internalID: -3870870062743097343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_4
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 304
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849ad9a1a288bb110800000000000000
+      internalID: 1277764633706211656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_5
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 304
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ccce7ea58d979a90800000000000000
+      internalID: -7307198672901583671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_6
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 303
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d88b157ecc0ec630800000000000000
+      internalID: 3949108004118038737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_7
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 306
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa309e328c731010800000000000000
+      internalID: 1158406428001581819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_8
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 306
+        width: 50
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b9af8029ba87640800000000000000
+      internalID: 5077997223564450640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_9
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 206
+        width: 59
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adad02394a7ba420800000000000000
+      internalID: 2642340061173886368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_10
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 206
+        width: 68
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05f64a962a8357b0800000000000000
+      internalID: -5236690043300023029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_11
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 206
+        width: 77
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e6d14816b6add20800000000000000
+      internalID: 3304071343202201154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_12
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 206
+        width: 86
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50c800f8bdc8a1a0800000000000000
+      internalID: -6797957443330981793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_13
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 206
+        width: 95
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0212a7aa6d26e30800000000000000
+      internalID: 4495391405750952162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_14
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 206
+        width: 98
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762ae02dbc418a5d0800000000000000
+      internalID: -3051165881908419993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_15
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 206
+        width: 98
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d3a926940ba25d0800000000000000
+      internalID: -3086460765375677167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_16
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 206
+        width: 98
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cf243bbd7077970800000000000000
+      internalID: 8752473041004592259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_17
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 106
+        width: 89
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfd2c837c3dd5380800000000000000
+      internalID: -8980789229302652973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_18
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 106
+        width: 80
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e6b45fa9243be60800000000000000
+      internalID: 7976792598311038591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_19
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 106
+        width: 71
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af374341eb13b430800000000000000
+      internalID: 3797409565113794468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_20
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 106
+        width: 62
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa96658d7a15daa0800000000000000
+      internalID: -6136969790811104602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_21
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 106
+        width: 53
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1551edae624f884d0800000000000000
+      internalID: -3131985092849822383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_22
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 106
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2942990782e216150800000000000000
+      internalID: 5864018941035750546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireSlash_Back_23
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 106
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d93b95b55cd2280800000000000000
+      internalID: -9066373478689301248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FireSlash_Back_0: -7537949765677342741
+      FireSlash_Back_1: 5545361698011013078
+      FireSlash_Back_10: -5236690043300023029
+      FireSlash_Back_11: 3304071343202201154
+      FireSlash_Back_12: -6797957443330981793
+      FireSlash_Back_13: 4495391405750952162
+      FireSlash_Back_14: -3051165881908419993
+      FireSlash_Back_15: -3086460765375677167
+      FireSlash_Back_16: 8752473041004592259
+      FireSlash_Back_17: -8980789229302652973
+      FireSlash_Back_18: 7976792598311038591
+      FireSlash_Back_19: 3797409565113794468
+      FireSlash_Back_2: -7255088913032385018
+      FireSlash_Back_20: -6136969790811104602
+      FireSlash_Back_21: -3131985092849822383
+      FireSlash_Back_22: 5864018941035750546
+      FireSlash_Back_23: -9066373478689301248
+      FireSlash_Back_3: -3870870062743097343
+      FireSlash_Back_4: 1277764633706211656
+      FireSlash_Back_5: -7307198672901583671
+      FireSlash_Back_6: 3949108004118038737
+      FireSlash_Back_7: 1158406428001581819
+      FireSlash_Back_8: 5077997223564450640
+      FireSlash_Back_9: 2642340061173886368
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

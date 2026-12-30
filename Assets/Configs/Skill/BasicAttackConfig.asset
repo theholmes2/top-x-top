@@ -14,8 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Skill.SkillConfig
   skillId: basic_attack
   displayName: "\uAE30\uBCF8\uACF5\uACA9"
+  Icon: {fileID: 21300000, guid: f2933dd8d2430234698a1f86ae9f7b8a, type: 3}
   baseCooldownMs: 1000
   powerPermille: 1000
   CastRange: 0.4
   EffectRange: 0
   TargetType: 0
+  Steps:
+  - Power: 1000
+    Hits: 1
+    WindowMs: 3000
+    CritPercent: 0
+    Contact: 12
+    Layers:
+    - {fileID: 2800000, guid: ed7fb2ef069b0c745b5aa21f8c6972f3, type: 3}
+    - {fileID: 2800000, guid: 86a362c7fe1fefa4a89769ed62eda4a0, type: 3}
+    - {fileID: 2800000, guid: 17557c3bb4a3273469c75200e5e706b8, type: 3}

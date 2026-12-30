@@ -1,0 +1,2015 @@
+fileFormatVersion: 2
+guid: 033de91db61dca644a583c1a7a56eefe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 717804077497142604
+    second: Earthbreaker_Front_0
+  - first:
+      213: -6779145403521588866
+    second: Earthbreaker_Front_1
+  - first:
+      213: 5540303822732521494
+    second: Earthbreaker_Front_2
+  - first:
+      213: 6788579438533336346
+    second: Earthbreaker_Front_3
+  - first:
+      213: -7955350535515479214
+    second: Earthbreaker_Front_4
+  - first:
+      213: 7552624173998501916
+    second: Earthbreaker_Front_5
+  - first:
+      213: 6924460525025799759
+    second: Earthbreaker_Front_6
+  - first:
+      213: -7557214074605706042
+    second: Earthbreaker_Front_7
+  - first:
+      213: 4074917586925326630
+    second: Earthbreaker_Front_8
+  - first:
+      213: -7076355730211633564
+    second: Earthbreaker_Front_9
+  - first:
+      213: 1965159418367897309
+    second: Earthbreaker_Front_10
+  - first:
+      213: -3709754005830482337
+    second: Earthbreaker_Front_11
+  - first:
+      213: -2070848549111388539
+    second: Earthbreaker_Front_12
+  - first:
+      213: 2779917412139721149
+    second: Earthbreaker_Front_13
+  - first:
+      213: 3912695630077345667
+    second: Earthbreaker_Front_14
+  - first:
+      213: -175673551001469554
+    second: Earthbreaker_Front_15
+  - first:
+      213: 2502577559161757784
+    second: Earthbreaker_Front_16
+  - first:
+      213: 338659463446393067
+    second: Earthbreaker_Front_17
+  - first:
+      213: 227570489116441441
+    second: Earthbreaker_Front_18
+  - first:
+      213: 2243277896572285312
+    second: Earthbreaker_Front_19
+  - first:
+      213: 4645489702932537569
+    second: Earthbreaker_Front_20
+  - first:
+      213: -2864480070166946835
+    second: Earthbreaker_Front_21
+  - first:
+      213: 2192563975998153324
+    second: Earthbreaker_Front_22
+  - first:
+      213: -5123409435347593454
+    second: Earthbreaker_Front_23
+  - first:
+      213: 5194783148110955858
+    second: Earthbreaker_Front_24
+  - first:
+      213: -6215534274029054291
+    second: Earthbreaker_Front_25
+  - first:
+      213: 5843888141612018161
+    second: Earthbreaker_Front_26
+  - first:
+      213: 8070654526017724892
+    second: Earthbreaker_Front_27
+  - first:
+      213: 1025772380196794579
+    second: Earthbreaker_Front_28
+  - first:
+      213: 4151245186391271640
+    second: Earthbreaker_Front_29
+  - first:
+      213: -1370332895836078382
+    second: Earthbreaker_Front_30
+  - first:
+      213: -6185240849394326069
+    second: Earthbreaker_Front_31
+  - first:
+      213: 3715290181930247574
+    second: Earthbreaker_Front_32
+  - first:
+      213: -6631333851821728840
+    second: Earthbreaker_Front_33
+  - first:
+      213: -4574975306460745960
+    second: Earthbreaker_Front_34
+  - first:
+      213: -8005939901183645520
+    second: Earthbreaker_Front_35
+  - first:
+      213: -10687527146685288
+    second: Earthbreaker_Front_36
+  - first:
+      213: -6625945130745690746
+    second: Earthbreaker_Front_37
+  - first:
+      213: -2494720596828546825
+    second: Earthbreaker_Front_38
+  - first:
+      213: -8247630134285307556
+    second: Earthbreaker_Front_39
+  - first:
+      213: 7148259153145273159
+    second: Earthbreaker_Front_40
+  - first:
+      213: 6138335064168096993
+    second: Earthbreaker_Front_41
+  - first:
+      213: 264546289682617981
+    second: Earthbreaker_Front_42
+  - first:
+      213: 7982489791283170048
+    second: Earthbreaker_Front_43
+  - first:
+      213: 6116326100307317146
+    second: Earthbreaker_Front_44
+  - first:
+      213: 1707232830483514491
+    second: Earthbreaker_Front_45
+  - first:
+      213: -50391849385991737
+    second: Earthbreaker_Front_46
+  - first:
+      213: -3117882235088107540
+    second: Earthbreaker_Front_47
+  - first:
+      213: 1005508042932153024
+    second: Earthbreaker_Front_48
+  - first:
+      213: 7665807342665695857
+    second: Earthbreaker_Front_49
+  - first:
+      213: -4529103996998667135
+    second: Earthbreaker_Front_50
+  - first:
+      213: -1640422640420572742
+    second: Earthbreaker_Front_51
+  - first:
+      213: -3163972144454993618
+    second: Earthbreaker_Front_52
+  - first:
+      213: -5296481479733095658
+    second: Earthbreaker_Front_53
+  - first:
+      213: -4339948967754248351
+    second: Earthbreaker_Front_54
+  - first:
+      213: -1694605449921108757
+    second: Earthbreaker_Front_55
+  - first:
+      213: 1102024855538266750
+    second: Earthbreaker_Front_56
+  - first:
+      213: -6045518279936479336
+    second: Earthbreaker_Front_57
+  - first:
+      213: 5861481027250696198
+    second: Earthbreaker_Front_58
+  - first:
+      213: 3956839186648630342
+    second: Earthbreaker_Front_59
+  - first:
+      213: -8766453460028929793
+    second: Earthbreaker_Front_60
+  - first:
+      213: 4615779568665083211
+    second: Earthbreaker_Front_61
+  - first:
+      213: -8592028958462315800
+    second: Earthbreaker_Front_62
+  - first:
+      213: -6847748048445269510
+    second: Earthbreaker_Front_63
+  - first:
+      213: 6095295125618704927
+    second: Earthbreaker_Front_64
+  - first:
+      213: 8179846496713251878
+    second: Earthbreaker_Front_65
+  - first:
+      213: 2343413591713145603
+    second: Earthbreaker_Front_66
+  - first:
+      213: -7419299502604339942
+    second: Earthbreaker_Front_67
+  - first:
+      213: -558600572245074405
+    second: Earthbreaker_Front_68
+  - first:
+      213: 3642002049494834983
+    second: Earthbreaker_Front_69
+  - first:
+      213: 3367416218880649329
+    second: Earthbreaker_Front_70
+  - first:
+      213: 8048135173479361669
+    second: Earthbreaker_Front_71
+  - first:
+      213: 424451855800749001
+    second: Earthbreaker_Front_72
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Earthbreaker_Front_0
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 222
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d4b81610726f900800000000000000
+      internalID: 717804077497142604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_1
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 218
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71af564c23abe1a0800000000000000
+      internalID: -6779145403521588866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_2
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 219
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610f5b519fc13ec40800000000000000
+      internalID: 5540303822732521494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_3
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 227
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ddc4b2801e53e50800000000000000
+      internalID: 6788579438533336346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_4
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 229
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253e2e256dae89190800000000000000
+      internalID: -7955350535515479214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_5
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 229
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c107535bbaf40d860800000000000000
+      internalID: 7552624173998501916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_6
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 229
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ea06ff820a81060800000000000000
+      internalID: 6924460525025799759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_7
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 243
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c46b87c6d16f1790800000000000000
+      internalID: -7557214074605706042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_8
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 238
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6211da994f30d8830800000000000000
+      internalID: 4074917586925326630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_9
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 230
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4668f6c94fbbbcd90800000000000000
+      internalID: -7076355730211633564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_10
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 214
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddee4d24416a54b10800000000000000
+      internalID: 1965159418367897309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_11
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 218
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f564466036e448cc0800000000000000
+      internalID: -3709754005830482337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_12
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 217
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5862596673ed243e0800000000000000
+      internalID: -2070848549111388539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_13
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 217
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1e28f5820449620800000000000000
+      internalID: 2779917412139721149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_14
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 219
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fbbf8f1ffac4630800000000000000
+      internalID: 3912695630077345667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_15
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 219
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d302c06d1ef8df0800000000000000
+      internalID: -175673551001469554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_16
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85063b4e701fab220800000000000000
+      internalID: 2502577559161757784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_17
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 140
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0fb8adcf823b400800000000000000
+      internalID: 338659463446393067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_18
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 140
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16bb525772e782300800000000000000
+      internalID: 227570489116441441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_19
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 125
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0813dad8c59b12f10800000000000000
+      internalID: 2243277896572285312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_20
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 145
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0670f9548187040800000000000000
+      internalID: 4645489702932537569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_21
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 141
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb53878d825f38d0800000000000000
+      internalID: -2864480070166946835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 141
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6220b8c15d8d6e10800000000000000
+      internalID: 2192563975998153324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_23
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 123
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217d837734ef5e8b0800000000000000
+      internalID: -5123409435347593454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_24
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 141
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255c65400c3971840800000000000000
+      internalID: 5194783148110955858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_25
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 141
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da69b33528cfdb9a0800000000000000
+      internalID: -6215534274029054291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_26
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 141
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9e6e37d49a91150800000000000000
+      internalID: 5843888141612018161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_27
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 120
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd16f200889b00070800000000000000
+      internalID: 8070654526017724892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_28
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 140
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d079068b864c3e00800000000000000
+      internalID: 1025772380196794579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_29
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 140
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8e666b08f2c9930800000000000000
+      internalID: 4151245186391271640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_30
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 140
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de78a7dd799bfce0800000000000000
+      internalID: -1370332895836078382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_31
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 120
+        width: 69
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5ad91e73c992aa0800000000000000
+      internalID: -6185240849394326069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_32
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 138
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695e27b6cbc5f8330800000000000000
+      internalID: 3715290181930247574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_33
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 136
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb942ffef4c8f3a0800000000000000
+      internalID: -6631333851821728840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_34
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 116
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f2932b23c6280c0800000000000000
+      internalID: -4574975306460745960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_35
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 132
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8a2d0c31035e090800000000000000
+      internalID: -8005939901183645520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_36
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 135
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cf4ec20c70adff0800000000000000
+      internalID: -10687527146685288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_37
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 130
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6858ca4620aeb04a0800000000000000
+      internalID: -6625945130745690746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_38
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 129
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f81f24b5d8f06dd0800000000000000
+      internalID: -2494720596828546825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_39
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 127
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51fd1737188a8d80800000000000000
+      internalID: -8247630134285307556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_40
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 124
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b98a1a3d7b33360800000000000000
+      internalID: 7148259153145273159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_41
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e46014f73fbf2550800000000000000
+      internalID: 6138335064168096993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_42
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d761e27e27bdba300800000000000000
+      internalID: 264546289682617981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_43
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 116
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b8d901c2087ce60800000000000000
+      internalID: 7982489791283170048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_44
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 136
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91944bbe2e81e450800000000000000
+      internalID: 6116326100307317146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_45
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 115
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74cad9c63f41b710800000000000000
+      internalID: 1707232830483514491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_46
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 119
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1e5c541e8fc4ff0800000000000000
+      internalID: -50391849385991737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_47
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 132
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7821e50ae0bb4d0800000000000000
+      internalID: -3117882235088107540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_48
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 122
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cae4c5dc3844fd00800000000000000
+      internalID: 1005508042932153024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_49
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 122
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1728b28b92b626a60800000000000000
+      internalID: 7665807342665695857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_50
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 117
+        width: 34
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184b71439e36521c0800000000000000
+      internalID: -4529103996998667135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_51
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 116
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab13934cc4c0c39e0800000000000000
+      internalID: -1640422640420572742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_52
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 128
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29778a19105714d0800000000000000
+      internalID: -3163972144454993618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_53
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 116
+        width: 29
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613d219f72e1f76b0800000000000000
+      internalID: -5296481479733095658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_54
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 128
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f4fa9686765c3c0800000000000000
+      internalID: -4339948967754248351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_55
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4e20b525d8b78e0800000000000000
+      internalID: -1694605449921108757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_56
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72720074cd2b4f00800000000000000
+      internalID: 1102024855538266750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_57
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 120
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f6149a7210a1ca0800000000000000
+      internalID: -6045518279936479336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_58
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 117
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60038f650f9285150800000000000000
+      internalID: 5861481027250696198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_59
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 117
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6448989a64489e630800000000000000
+      internalID: 3956839186648630342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_60
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 117
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff84bf6560d475680800000000000000
+      internalID: -8766453460028929793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_61
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 117
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4db9cfef0b8e0040800000000000000
+      internalID: 4615779568665083211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_62
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 116
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e2fbfe4f2bf2c880800000000000000
+      internalID: -8592028958462315800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_63
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af99b0d4e69e7f0a0800000000000000
+      internalID: -6847748048445269510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_64
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f124cab5f96d69450800000000000000
+      internalID: 6095295125618704927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_65
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c11d1dc07a48170800000000000000
+      internalID: 8179846496713251878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_66
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30362e7ee3a758020800000000000000
+      internalID: 2343413591713145603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_67
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a153909596a590990800000000000000
+      internalID: -7419299502604339942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_68
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e90083db37f38f0800000000000000
+      internalID: -558600572245074405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_69
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f526f519dfa8230800000000000000
+      internalID: 3642002049494834983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_70
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1782541b5377bbe20800000000000000
+      internalID: 3367416218880649329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_71
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c6097ac48b0bf60800000000000000
+      internalID: 8048135173479361669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earthbreaker_Front_72
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb4249c6b4f3e500800000000000000
+      internalID: 424451855800749001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Earthbreaker_Front_0: 717804077497142604
+      Earthbreaker_Front_1: -6779145403521588866
+      Earthbreaker_Front_10: 1965159418367897309
+      Earthbreaker_Front_11: -3709754005830482337
+      Earthbreaker_Front_12: -2070848549111388539
+      Earthbreaker_Front_13: 2779917412139721149
+      Earthbreaker_Front_14: 3912695630077345667
+      Earthbreaker_Front_15: -175673551001469554
+      Earthbreaker_Front_16: 2502577559161757784
+      Earthbreaker_Front_17: 338659463446393067
+      Earthbreaker_Front_18: 227570489116441441
+      Earthbreaker_Front_19: 2243277896572285312
+      Earthbreaker_Front_2: 5540303822732521494
+      Earthbreaker_Front_20: 4645489702932537569
+      Earthbreaker_Front_21: -2864480070166946835
+      Earthbreaker_Front_22: 2192563975998153324
+      Earthbreaker_Front_23: -5123409435347593454
+      Earthbreaker_Front_24: 5194783148110955858
+      Earthbreaker_Front_25: -6215534274029054291
+      Earthbreaker_Front_26: 5843888141612018161
+      Earthbreaker_Front_27: 8070654526017724892
+      Earthbreaker_Front_28: 1025772380196794579
+      Earthbreaker_Front_29: 4151245186391271640
+      Earthbreaker_Front_3: 6788579438533336346
+      Earthbreaker_Front_30: -1370332895836078382
+      Earthbreaker_Front_31: -6185240849394326069
+      Earthbreaker_Front_32: 3715290181930247574
+      Earthbreaker_Front_33: -6631333851821728840
+      Earthbreaker_Front_34: -4574975306460745960
+      Earthbreaker_Front_35: -8005939901183645520
+      Earthbreaker_Front_36: -10687527146685288
+      Earthbreaker_Front_37: -6625945130745690746
+      Earthbreaker_Front_38: -2494720596828546825
+      Earthbreaker_Front_39: -8247630134285307556
+      Earthbreaker_Front_4: -7955350535515479214
+      Earthbreaker_Front_40: 7148259153145273159
+      Earthbreaker_Front_41: 6138335064168096993
+      Earthbreaker_Front_42: 264546289682617981
+      Earthbreaker_Front_43: 7982489791283170048
+      Earthbreaker_Front_44: 6116326100307317146
+      Earthbreaker_Front_45: 1707232830483514491
+      Earthbreaker_Front_46: -50391849385991737
+      Earthbreaker_Front_47: -3117882235088107540
+      Earthbreaker_Front_48: 1005508042932153024
+      Earthbreaker_Front_49: 7665807342665695857
+      Earthbreaker_Front_5: 7552624173998501916
+      Earthbreaker_Front_50: -4529103996998667135
+      Earthbreaker_Front_51: -1640422640420572742
+      Earthbreaker_Front_52: -3163972144454993618
+      Earthbreaker_Front_53: -5296481479733095658
+      Earthbreaker_Front_54: -4339948967754248351
+      Earthbreaker_Front_55: -1694605449921108757
+      Earthbreaker_Front_56: 1102024855538266750
+      Earthbreaker_Front_57: -6045518279936479336
+      Earthbreaker_Front_58: 5861481027250696198
+      Earthbreaker_Front_59: 3956839186648630342
+      Earthbreaker_Front_6: 6924460525025799759
+      Earthbreaker_Front_60: -8766453460028929793
+      Earthbreaker_Front_61: 4615779568665083211
+      Earthbreaker_Front_62: -8592028958462315800
+      Earthbreaker_Front_63: -6847748048445269510
+      Earthbreaker_Front_64: 6095295125618704927
+      Earthbreaker_Front_65: 8179846496713251878
+      Earthbreaker_Front_66: 2343413591713145603
+      Earthbreaker_Front_67: -7419299502604339942
+      Earthbreaker_Front_68: -558600572245074405
+      Earthbreaker_Front_69: 3642002049494834983
+      Earthbreaker_Front_7: -7557214074605706042
+      Earthbreaker_Front_70: 3367416218880649329
+      Earthbreaker_Front_71: 8048135173479361669
+      Earthbreaker_Front_72: 424451855800749001
+      Earthbreaker_Front_8: 4074917586925326630
+      Earthbreaker_Front_9: -7076355730211633564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

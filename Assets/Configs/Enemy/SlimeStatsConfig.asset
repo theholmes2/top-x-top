@@ -12,8 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e9680670602c349ad5aaffa4b96e61, type: 3}
   m_Name: SlimeStatsConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyStatsConfig
+  PortraitUV:
+    serializedVersion: 2
+    x: 0.03125
+    y: -0.28
+    width: 0.9375
+    height: 1.2
   baseMaxHp: 45
   baseAttack: 7
   baseDefense: 0
   killXp: 5
   killGold: 3
+  Drops:
+  - Id: 0
+    Chance: 4000
+  - Id: 1
+    Chance: 1500

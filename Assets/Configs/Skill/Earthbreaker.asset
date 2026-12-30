@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa02d227a179f1e4d9c32fed3e4cb459, type: 3}
+  m_Name: Earthbreaker
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Skill.SkillConfig
+  skillId: earthbreaker
+  displayName: "\uB300\uC9C0 \uBD84\uC1C4"
+  Icon: {fileID: 21300000, guid: 97bd7253a8794b041bf93b297c5a089f, type: 3}
+  baseCooldownMs: 8000
+  powerPermille: 4500
+  CastRange: 0.55
+  EffectRange: 0.85
+  TargetType: 2
+  Steps:
+  - Power: 4500
+    Hits: 1
+    WindowMs: 3000
+    CritPercent: 0
+    Contact: 18
+    Layers:
+    - {fileID: 2800000, guid: 8085c2bc2b958d440a0a7bc98534c6cc, type: 3}
+    - {fileID: 2800000, guid: 106c1e629dda5f5499627180b51460e3, type: 3}
+    - {fileID: 2800000, guid: 033de91db61dca644a583c1a7a56eefe, type: 3}

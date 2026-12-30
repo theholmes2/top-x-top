@@ -1,0 +1,2 @@
+TopSwords.png | 탑x탑 HUD 전용 신규 제작 픽셀 시트. Unity Texture2D 픽셀 도형으로 직접 작성. 외부 이미지 미사용.
+Basic / Beginner / Intermediate / Advanced / Lock / Equipped / Checked / New / Coin (32 px)

@@ -86,7 +86,7 @@ namespace TopXTop.Difficulty
         }
 
         /// <summary>플레이어를 왼쪽으로 달리게 하고 완전히 암전된 뒤 한 번 통지합니다.</summary>
-        public void BeginRetreat(CharacterAnimationGlue player, Action onBlackout, bool home = false)
+        public void BeginRetreat(CharacterAnimationGlue player, Action onBlackout, bool home = false, float? signX = null)
         {
             ValidateReferences();
             if (!isActiveAndEnabled || phase != Phase.Idle)
@@ -109,17 +109,26 @@ namespace TopXTop.Difficulty
                 player.ResetToIdle();
                 player.SetMoving(true);
                 // 오른쪽을 향하도록 제작한 스프라이트의 월드 X 방향에는 부모의 반전도 포함됩니다.
-                player.Body.flipX = player.Body.transform.TransformVector(Vector3.right).x > 0f;
+                float destinationX = signX ?? player.transform.position.x - retreatDistance;
+                bool left = destinationX < player.transform.position.x;
+                player.Body.flipX = left == (player.Body.transform.TransformVector(Vector3.right).x > 0f);
                 blackout.alpha = 0f;
                 blackout.blocksRaycasts = true;
                 difficultyTitle.alpha = 0f;
 
                 Sequence current = CreateSequence();
-                float destinationX = player.transform.position.x - retreatDistance;
                 current.Append(player.transform.DOMoveX(destinationX, retreatSeconds).SetEase(Ease.Linear));
-                current.Join(DOTween.To(() => blackout.alpha, alpha => blackout.alpha = alpha, 1f,
-                    home ? Mathf.Min(retreatSeconds, homeDarkenSeconds) : retreatSeconds)
-                    .SetEase(Ease.InQuad));
+                var fade = DOTween.To(() => blackout.alpha, alpha => blackout.alpha = alpha, 1f,
+                    home || signX.HasValue ? Mathf.Min(retreatSeconds, homeDarkenSeconds) : retreatSeconds)
+                    .SetEase(Ease.InQuad);
+                if (signX.HasValue)
+                {
+                    current.Append(fade);
+                }
+                else
+                {
+                    current.Join(fade);
+                }
                 current.OnComplete(() =>
                 {
                     if (sequence != current)
@@ -148,9 +157,9 @@ namespace TopXTop.Difficulty
         }
 
         /// <summary>새 적을 스폰한 Tick에서 화면을 밝히고 중앙 난이도 문구를 지운 뒤 완료를 알립니다.</summary>
-        public void BeginReveal(int difficultyId, Action onFinished, CharacterAnimationGlue homePlayer = null)
+        public void BeginReveal(string title, Action onFinished, CharacterAnimationGlue homePlayer = null)
         {
-            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || difficultyId < DifficultySelectionViewModel.HomeId)
+            if (phase != Phase.Blackout || !isActiveAndEnabled || onFinished == null || string.IsNullOrEmpty(title))
             {
                 throw new InvalidOperationException("암전 완료 후 유효한 난이도와 수신자로 화면을 복구해야 합니다.");
             }
@@ -158,7 +167,7 @@ namespace TopXTop.Difficulty
             try
             {
                 phase = Phase.Reveal;
-                difficultyTitle.text = difficultyId == DifficultySelectionViewModel.HomeId ? "집" : $"난이도 {difficultyId}";
+                difficultyTitle.text = title;
                 difficultyTitle.alpha = 1f;
 
                 Sequence current = CreateSequence();

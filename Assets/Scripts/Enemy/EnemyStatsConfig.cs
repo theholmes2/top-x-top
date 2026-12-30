@@ -11,6 +11,8 @@ namespace TopXTop.Enemy
         menuName = "TopXTop/Enemy/기본 능력치")]
     public sealed class EnemyStatsConfig : ScriptableObject
     {
+        /// <summary>도시 초상화 전용으로 여백을 제외한 텍스처 UV 영역입니다.</summary>
+        public Rect PortraitUV;
         /// <summary>적이 생성될 때 사용할 기본 최대 체력입니다.</summary>
         [SerializeField, Min(1)]
         [Tooltip("적 종류의 기본 최대 HP입니다. 현재 HP와 구분합니다.")]
@@ -33,6 +35,9 @@ namespace TopXTop.Enemy
         /// <summary>이 종류의 적을 한 번 처치했을 때 지갑에 더할 골드입니다.</summary>
         [SerializeField, Min(0)] private int killGold;
         public int KillGold => killGold;
+
+        /// <summary>처치당 최대 한 자루를 고르는 만분율 표입니다.</summary>
+        public TopXTop.Player.WeaponDrop[] Drops = System.Array.Empty<TopXTop.Player.WeaponDrop>();
 
         /// <summary>적의 기본 최대 체력을 제공합니다.</summary>
         public int BaseMaxHp => baseMaxHp;

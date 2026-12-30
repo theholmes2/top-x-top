@@ -1,0 +1,27 @@
+auto-cycle-lorc.png
+Cycle icon by Lorc, from Game-icons.net.
+Source: https://game-icons.net/1x1/lorc/cycle.html
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+White icon on transparent background; no artwork modification.
+
+dash-run-material.png
+Directions Run icon from Google Material Design Icons.
+Source: https://github.com/google/material-design-icons/tree/master/src/maps/directions_run/materialicons
+License: Apache License 2.0. See MATERIAL-ICONS-LICENSE.txt.
+Rendered from the original SVG in white on transparent background.
+Displayed as a single running pictogram without trailing copies.
+dash-user-selected.png
+User-selected image attached in the UI chat, originally produced by OpenAI's
+built-in image generation tool. Running pictogram with two baked afterimages.
+Copied unchanged from the user attachment and retained as the original reference.
+Not used by the current Dash icon, because it contains baked afterimages.
+
+dash-front-single.png
+Edited from dash-user-selected.png using OpenAI's built-in image generation tool.
+Prompt: retain only the foremost rightmost brightest running person, preserve its
+leaning running pose and thick rounded white silhouette, remove both trailing
+people and stray speckles, restore hidden parts, transparent background, one
+person only, no baked afterimages, center with balanced padding.
+Current Dash base sprite. Existing C# adds two animated copies only while enabled.
+Inspector trailAlpha restored to 0.38; body and copies share 72x72 geometry.

@@ -12,8 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e9680670602c349ad5aaffa4b96e61, type: 3}
   m_Name: GoblinStatsConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Enemy.EnemyStatsConfig
+  PortraitUV:
+    serializedVersion: 2
+    x: 0.0925
+    y: 0.32
+    width: 0.06333333
+    height: 0.25333333
   baseMaxHp: 65
   baseAttack: 12
   baseDefense: 0
   killXp: 12
   killGold: 6
+  Drops:
+  - Id: 1
+    Chance: 4000
+  - Id: 2
+    Chance: 1500

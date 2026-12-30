@@ -1,0 +1,77 @@
+using System;
+using TopXTop.Character;
+using TopXTop.Combat;
+using TopXTop.Skill;
+
+void Check(bool ok, string message)
+{
+    if (!ok)
+    {
+        throw new Exception(message);
+    }
+    Console.WriteLine("PASS " + message);
+}
+var attack = new AttackBrick(new Unit(1000, 100, 0));
+var basic = new SkillUseBrick(attack, 1000, 1000);
+SkillUseBrick Hyper(int chance = 0) => new SkillUseBrick(attack, 5000,
+    new SkillStage(1000, 3, 3000, chance), new SkillStage(2000, 2, 3000, 0),
+    new SkillStage(6000, 1, 3000, 0));
+var h = Hyper();
+var first = new Unit(150, 0, 0);
+var second = new Unit(10000, 0, 20);
+int events = 0;
+first.HpChanged += (_, _) => events++;
+Check(h.TryStart(0, first) && h.ApplyHit(first, out int actual, out int display) &&
+    actual == 150 && display == 100 && h.Hits == 3 && events == 1, "overkill single hp event");
+Check(basic.TryUse(1200, second) && !basic.TryUse(1201, second), "independent basic");
+Check(h.TryUse(2500, second, out int dmg) && dmg == 360 && h.Active == 1, "stage2 new target defense");
+Check(h.TryUse(5200, second, out dmg) && dmg == 580 && h.NextUseAtMs == 5000, "stage3 priority");
+Check(h.TryUse(5800, second) && h.Active == 0 && h.NextUseAtMs == 10800, "restart");
+var crit = Hyper(100);
+Check(crit.TryStart(0, second) && crit.ApplyHit(second, out dmg) && dmg == 480 &&
+    crit.ApplyHit(new Unit(999, 0, 0), out dmg) && dmg == 600, "shared crit");
+Check(Hyper().TryUse(0, new Unit(999, 0, 110), out dmg) && dmg == 0, "zero");
+var timing = new AttackTimingBrick(200, 200, 200, 400, 20);
+var chain = Hyper();
+SkillEntry E(string id, SkillUseBrick skill) => new SkillEntry(id, id, 1, 0, TargetType.Single, skill);
+var catalog = new SkillCatalog(E("basic_attack", basic), E("h", chain), E("extra", Hyper()));
+var loc = new TopXTop.Difficulty.LocationBrick();
+var loadout = new SkillLoadoutBrick(catalog, loc, new[]{"basic_attack","h",null,null,null});
+var actions = new CombatActionBrick(catalog, timing, 250, 1350, loadout);
+Check(!loadout.Remove("basic_attack"), "title block");
+loc.Request(TopXTop.Difficulty.LocationType.Home);
+loc.Apply();
+loc.Finish();
+Check(loadout.Place("h",0) && loadout.At(1)=="basic_attack" && actions.SelectedId=="h","swap auto");
+Check(loadout.Remove("h") && actions.SelectedId==null, "empty auto no fallback");
+Check(loadout.Place("h",0) && !loadout.Place("unknown",1) && !loadout.Place("h",9),"invalid slot");
+loc.ChooseCity();
+loc.Request(TopXTop.Difficulty.LocationType.City,1);
+Check(!loadout.Remove("h"), "transition block");
+loc.Apply();
+loc.Finish();
+Check(!loadout.Place("extra",0) && !loadout.Remove("h"), "city block");
+actions.UpdateWindow(2250,true);
+Check(!actions.Press("extra") && actions.Press("basic_attack") && actions.SelectedId=="basic_attack","manual override");
+actions.Consume("basic_attack");
+Check(actions.SelectedId=="h","resume auto");
+actions.ToggleAuto();
+Check(actions.SelectedId==null && actions.Press("h"),"direct auto slot with toggle off");
+actions.Consume("h");
+actions.ToggleAuto();
+chain.TryStart(0, second);
+actions.UpdateWindow(2900, true);
+Check(actions.Auto && actions.Press("h") && chain.Stage(2900)==1, "manual priority");
+actions.UpdateWindow(3000, true);
+Check(actions.Pending == null && !actions.Press("h") && chain.NextUseAtMs == 5000, "expiry");
+actions.UpdateWindow(4750, true);
+Check(actions.Press("h") && !actions.Press("bad") && actions.Pending=="h", "buffer");
+actions.UpdateWindow(5000,false);
+Check(actions.Pending==null && actions.Auto, "cancel");
+Check(chain.TryStart(5000, second) && chain.TryStart(7900,second) &&
+    chain.Stage(11000)==0 && chain.ApplyHit(second,out dmg) && dmg==360, "frozen started stage");
+
+sealed class Unit : CharacterState
+{
+    internal Unit(int hp, int atk, int def) : base(hp, atk, def) {}
+}

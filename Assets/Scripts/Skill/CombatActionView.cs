@@ -13,6 +13,13 @@ namespace TopXTop.Skill
     {
         /// <summary>스킬 목록만큼 복제할 버튼입니다.</summary>
         public Button SkillButton;
+        /// <summary>하단 장비 카드와 연결된 스킬 목록입니다.</summary>
+        public SkillInventoryView Inventory;
+        /// <summary>장비 카드의 스킬 인벤토리 진입 버튼입니다.</summary>
+        public Button OpenSkills;
+        SkillInventoryView window;
+        /// <summary>가운데 수동 네 칸과 독립된 왼쪽 자동 슬롯입니다.</summary>
+        public RectTransform AutoParent;
         /// <summary>스킬 버튼을 배치할 기존 가로 목록입니다.</summary>
         public RectTransform ButtonParent;
         /// <summary>자동 평타를 켜거나 끕니다.</summary>
@@ -41,12 +48,15 @@ namespace TopXTop.Skill
         private Tween trail;
         private CombatActionViewModel model;
         private Button[] buttons;
+        private int[] stages;
+        private SkillButtonView[] indicators;
+        internal SkillCatalogConfig Icons { private get; set; }
         private IDisposable subscription;
 
         internal void Bind(CombatActionViewModel next)
         {
             Unbind();
-            if (!SkillButton || !ButtonParent || !Auto || !Dash || !SkillButton.GetComponentInChildren<TMP_Text>(true))
+            if (!OpenSkills || !Inventory || !AutoParent || !SkillButton || !ButtonParent || !Auto || !Dash || !SkillButton.GetComponentInChildren<TMP_Text>(true))
             {
                 Debug.LogError("전투 버튼 프리팹·부모·자동·대시 참조를 확인하세요.", this);
                 return;
@@ -55,30 +65,72 @@ namespace TopXTop.Skill
             {
                 restRotation = autoIcon.localRotation;
             }
+            var template = SkillButton.GetComponent<SkillButtonView>();
+            if (!template || !template.icon || !template.pending || !template.shade || !Icons)
+            {
+                Debug.LogError("스킬 버튼 아이콘·예약·쿨타임 연결을 확인하세요.", this);
+                return;
+            }
             model = next;
-            buttons = new Button[model.Slots.Length];
+            indicators = new SkillButtonView[SkillLoadoutBrick.Size];
+            stages = new int[SkillLoadoutBrick.Size];
+            buttons = new Button[SkillLoadoutBrick.Size];
             for (int i = 0; i < buttons.Length; i++)
             {
-                string id = model.Slots[i].Id;
-                var button = Instantiate(SkillButton, ButtonParent, false);
+                int slot = i;
+                var button = Instantiate(SkillButton, slot == 0 ? AutoParent : ButtonParent, false);
                 buttons[i] = button;
+                indicators[i] = button.GetComponent<SkillButtonView>();
+
                 button.gameObject.SetActive(true);
                 button.transform.SetSiblingIndex(i);
-                button.onClick.AddListener(() => model.Press(id));
+                button.onClick.AddListener(() => model.Press(model.At(slot)));
             }
+            window = Instantiate(Inventory, ButtonParent.GetComponentInParent<Canvas>(true).rootCanvas.transform, false);
+            window.Bind(model, Icons, SkillButton, OpenSkills);
             Auto.onClick.AddListener(model.ToggleAuto);
             Dash.onClick.AddListener(model.ToggleDash);
+            model.ClockAdvanced += RefreshCooldown;
+            RefreshCooldown();
             subscription = model.Changed.Subscribe(_ => Render());
             Render();
+        }
+
+        private void RefreshCooldown()
+        {
+            for (int i = 0; i < indicators.Length; i++)
+            {
+                if (indicators[i] && indicators[i].shade)
+                {
+                    int stage = model.Indicator(i);
+                    if (stage != stages[i])
+                    {
+                        stages[i] = stage;
+                        var caption = buttons[i].GetComponentInChildren<TMP_Text>();
+                        caption.text = $"{model.Name(model.At(i))} {stage}";
+                        caption.color = stage > 1 ? new Color(.5f, 1f, .65f) : Color.white;
+                    }
+                    indicators[i].shade.fillAmount = model.Remaining(i);
+                }
+            }
         }
 
         private void Render()
         {
             for (int i = 0; i < buttons.Length; i++)
             {
-                buttons[i].GetComponentInChildren<TMP_Text>().text =
-                    model.Slots[i].Name + (model.Pending == model.Slots[i].Id ? " [예약]" : "");
+                string id = model.At(i);
+                var indicator = indicators[i];
+                buttons[i].interactable = id != null;
+                indicator.icon.enabled = id != null;
+                indicator.icon.sprite = id == null ? null : Array.Find(Icons.Skills, skill => skill.SkillId == id).Icon;
+                indicator.pending.enabled = id != null && model.Pending == id;
+                var text = buttons[i].GetComponentInChildren<TMP_Text>();
+                text.text = model.Name(id);
+                text.color = Color.white;
+                stages[i] = 0;
             }
+            RefreshCooldown();
             Auto.GetComponentInChildren<TMP_Text>().text = model.Auto ? "자동 켜짐" : "자동 꺼짐";
             Dash.GetComponentInChildren<TMP_Text>().text = model.Dash ? "대시 켜짐" : "대시 꺼짐";
             RefreshEffects();
@@ -210,6 +262,12 @@ namespace TopXTop.Skill
             }
             StopRotation();
             StopTrail();
+            if (window)
+            {
+                window.Unbind();
+                Destroy(window.gameObject);
+            }
+            model.ClockAdvanced -= RefreshCooldown;
             subscription?.Dispose();
             if (Auto)
             {

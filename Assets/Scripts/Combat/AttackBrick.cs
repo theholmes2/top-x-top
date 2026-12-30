@@ -42,6 +42,13 @@ namespace TopXTop.Combat
             int powerPermille,
             out int appliedDamage)
         {
+            return TryStage(target, powerPermille, 1, false, out appliedDamage, out _);
+        }
+
+        internal bool TryStage(CharacterState target, int powerPermille, int hits, bool critical,
+            out int appliedDamage, out int perHit)
+        {
+            perHit = 0;
             appliedDamage = 0;
 
             if (powerPermille < 0)
@@ -57,12 +64,9 @@ namespace TopXTop.Combat
             // int 수치 두 개의 곱은 long에 들어갑니다. 양수 정수 나눗셈으로 소수점 이하는 버립니다.
             long scaledAttack = (long)attacker.Attack * powerPermille / PowerScale;
 
-            // 방어력을 뺀 뒤 0~int.MaxValue로 제한합니다. HP 상한도 int이므로 초과 피해는 사라집니다.
-            int damage = (int)Math.Min(
-                int.MaxValue,
-                Math.Max(0L, scaledAttack - target.Defense));
-
-            // 실제 감소량을 계산하기 위해 피해 적용 전 HP를 보관합니다.
+            // 방어는 매 타격에 적용하고 치명은 방어 후 두 배로 계산합니다.
+            perHit = (int)Math.Min(int.MaxValue, Math.Max(0L, scaledAttack - target.Defense) * (critical ? 2 : 1));
+            int damage = (int)Math.Min(int.MaxValue, (long)perHit * hits);
             int previousHp = target.CurrentHp;
             target.ChangeHp(-damage);
             appliedDamage = previousHp - target.CurrentHp;

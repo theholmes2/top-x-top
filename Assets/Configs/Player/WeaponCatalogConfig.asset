@@ -22,6 +22,7 @@ MonoBehaviour:
     ScaleTenths: 20
     GainTenths: 4
     FirstCost: 12
+    SellPrice: 3
   - Id: 1
     Name: "\uCD08\uAE09 \uAC80"
     Level: 3
@@ -30,6 +31,7 @@ MonoBehaviour:
     ScaleTenths: 25
     GainTenths: 5
     FirstCost: 24
+    SellPrice: 6
   - Id: 2
     Name: "\uC911\uAE09 \uAC80"
     Level: 6
@@ -38,6 +40,7 @@ MonoBehaviour:
     ScaleTenths: 30
     GainTenths: 6
     FirstCost: 48
+    SellPrice: 12
   - Id: 3
     Name: "\uACE0\uAE09 \uAC80"
     Level: 10
@@ -46,3 +49,12 @@ MonoBehaviour:
     ScaleTenths: 40
     GainTenths: 8
     FirstCost: 96
+    SellPrice: 24
+  Icons:
+  - {fileID: 1387715415, guid: 9841f9d103cfdb9489dea90ce52abf1a, type: 3}
+  - {fileID: 260150081, guid: 9841f9d103cfdb9489dea90ce52abf1a, type: 3}
+  - {fileID: -2066172120, guid: 9841f9d103cfdb9489dea90ce52abf1a, type: 3}
+  - {fileID: -1956710981, guid: 9841f9d103cfdb9489dea90ce52abf1a, type: 3}
+  Coin: {fileID: 1042472084, guid: 9841f9d103cfdb9489dea90ce52abf1a, type: 3}
+  Success: 6400000064000000640000005a00000050000000460000003c0000002d0000001e00000014000000
+  Down: 00000000000000000000000000000000000000000000000000000000010000000200000002000000

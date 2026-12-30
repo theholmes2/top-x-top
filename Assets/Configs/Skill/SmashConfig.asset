@@ -14,8 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Skill.SkillConfig
   skillId: smash
   displayName: "\uC2A4\uB9E4\uC2DC"
+  Icon: {fileID: 21300000, guid: 97bd7253a8794b041bf93b297c5a089f, type: 3}
   baseCooldownMs: 2500
   powerPermille: 2000
   CastRange: 0.4
   EffectRange: 0
   TargetType: 0
+  Steps:
+  - Power: 2000
+    Hits: 1
+    WindowMs: 3000
+    CritPercent: 0
+    Contact: 16
+    Layers:
+    - {fileID: 2800000, guid: 573902d03c89cb24989d15a591fc61e1, type: 3}
+    - {fileID: 2800000, guid: 8d785164933339e4bbd7314a1f437c45, type: 3}
+    - {fileID: 2800000, guid: 6abc8be08f7eb504390dc7a0e3b207f2, type: 3}

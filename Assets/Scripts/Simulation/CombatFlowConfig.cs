@@ -80,6 +80,23 @@ namespace TopXTop.Simulation
         /// <summary>모든 난이도가 공유하는 정기 스폰 간격 밀리초입니다.</summary>
         public int SpawnIntervalMs => spawnIntervalMs;
 
+        /// <summary>일반 적 한 마리 처치 시 100점 게이지에 더하는 점수입니다.</summary>
+        [Header("Fever"), Range(1, 100)] public int FeverGain = 16;
+        /// <summary>일반 전투에서 초당 줄어드는 점수입니다.</summary>
+        [Min(1)] public int FeverDrain = 8;
+        /// <summary>기존 생존 적을 포함해 한 명씩 베는 목표 수입니다.</summary>
+        [Range(1, 100)] public int FeverTargets = 18;
+        /// <summary>피버 진격 시 한 번의 베기로 이동할 월드 거리입니다.</summary>
+        [Range(.25f, 1.5f)] public float FeverSpacing = .58f;
+        /// <summary>연속 베기 사이의 밀리초입니다.</summary>
+        [Range(80, 1000)] public int FeverStrikeMs = 180;
+        /// <summary>헌터의 첫 타격부터 적의 첫 공격 적중까지 걸리는 밀리초입니다.</summary>
+        [Header("Fatigue"), Min(500)] public int FatigueGraceMs = 2000;
+        /// <summary>적의 공격에 한 번 맞을 때 누적되는 피로 점수입니다.</summary>
+        [Range(.1f, 100f)] public float FatiguePerHit = 3f;
+        /// <summary>피로도 100%일 때의 최대 공격 속도 감소 비율입니다.</summary>
+        [Range(0, .5f)] public float FatigueSlow = .15f;
+
 
         /// <summary>순수 생성자의 입력 계약으로 설정을 검증합니다.</summary>
         public void Validate()

@@ -19,3 +19,4 @@ MonoBehaviour:
     maxSpawnCount: 2
   - enemyId: 4
     maxSpawnCount: 1
+  landscape: {fileID: 2100000, guid: a54e5e43f0cb27a4f9315fe8d7c96554, type: 2}

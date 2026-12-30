@@ -26,6 +26,8 @@ namespace TopXTop.Player
         public int GainTenths;
         /// <summary>첫 강화의 골드 비용입니다.</summary>
         public int FirstCost;
+        /// <summary>강화비 환급을 더하기 전 한 자루의 판매가입니다.</summary>
+        [Min(1)] public int SellPrice;
     }
 
     /// <summary>시작 인벤토리에 지급할 검과 힘 환산 기준을 제공합니다.</summary>
@@ -36,5 +38,26 @@ namespace TopXTop.Player
         [Min(0)] public int ReferenceStrength = 3;
         /// <summary>종류별로 한 자루씩 지급하는 검의 정의입니다.</summary>
         public SwordDefinition[] Swords;
+
+        /// <summary>검 ID 순서로 연결한 공용 시트의 아이콘입니다.</summary>
+        public Sprite[] Icons;
+        /// <summary>검과 같은 텍스처에서 사용하는 드롭 금화입니다.</summary>
+        public Sprite Coin;
+
+        /// <summary>도전 단계 +1부터 +10까지의 성공 확률(%)입니다.</summary>
+        public int[] Success = {100,100,100,90,80,70,60,45,30,20};
+        /// <summary>같은 도전 단계에서 한 단계 하락할 확률(%)입니다.</summary>
+        public int[] Down = {0,0,0,0,0,0,0,1,2,2};
+
+        internal Sprite Icon(SwordId id) => Icons[(int)id];
+
+        internal void ValidateIcons()
+        {
+            if (!Coin || Icons == null || Icons.Length != Swords.Length ||
+                Array.Exists(Icons, icon => !icon || icon.texture != Coin.texture))
+            {
+                throw new InvalidOperationException("금화와 검 4종의 공용 아이콘 시트를 확인하세요.");
+            }
+        }
     }
 }

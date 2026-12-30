@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 422d44d72b1932444a5898322f632be5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1699082851111266242
+    second: HyperSlash_Front_0
+  - first:
+      213: 4925149926654542927
+    second: HyperSlash_Front_1
+  - first:
+      213: 2457873000735149066
+    second: HyperSlash_Front_2
+  - first:
+      213: -8337508178718006271
+    second: HyperSlash_Front_3
+  - first:
+      213: -3126275403716948022
+    second: HyperSlash_Front_4
+  - first:
+      213: 8355371107445359753
+    second: HyperSlash_Front_5
+  - first:
+      213: -6633429991884998799
+    second: HyperSlash_Front_6
+  - first:
+      213: 8934606281603268091
+    second: HyperSlash_Front_7
+  - first:
+      213: 2439279307473761752
+    second: HyperSlash_Front_8
+  - first:
+      213: 7791128325189019448
+    second: HyperSlash_Front_9
+  - first:
+      213: 6146151662222675021
+    second: HyperSlash_Front_10
+  - first:
+      213: -183713170547098851
+    second: HyperSlash_Front_11
+  - first:
+      213: 1669914936999349120
+    second: HyperSlash_Front_12
+  - first:
+      213: -1234693880733116185
+    second: HyperSlash_Front_13
+  - first:
+      213: -5864025608823501477
+    second: HyperSlash_Front_14
+  - first:
+      213: -2175812242376813909
+    second: HyperSlash_Front_15
+  - first:
+      213: 6359840394560367692
+    second: HyperSlash_Front_16
+  - first:
+      213: 2088876385875101970
+    second: HyperSlash_Front_17
+  - first:
+      213: 4065549904179834844
+    second: HyperSlash_Front_18
+  - first:
+      213: -571101820636104819
+    second: HyperSlash_Front_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HyperSlash_Front_0
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 309
+        width: 56
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e381e872625ab68e0800000000000000
+      internalID: -1699082851111266242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_1
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 311
+        width: 50
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4409c383c5a95440800000000000000
+      internalID: 4925149926654542927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_2
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 313
+        width: 46
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c87d7c87e1c1220800000000000000
+      internalID: 2457873000735149066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_3
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 315
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10469974c783b4c80800000000000000
+      internalID: -8337508178718006271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_4
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 308
+        width: 56
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf0963851d3d94d0800000000000000
+      internalID: -3126275403716948022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 211
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984c7d9e0cd34f370800000000000000
+      internalID: 8355371107445359753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_6
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 116
+        width: 48
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177b54b519251f3a0800000000000000
+      internalID: -6633429991884998799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_7
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 215
+        width: 44
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfdbfe653191efb70800000000000000
+      internalID: 8934606281603268091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_8
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 245
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d53fe53b9f0ad120800000000000000
+      internalID: 2439279307473761752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_9
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 115
+        width: 109
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837206ebee5af1c60800000000000000
+      internalID: 7791128325189019448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_10
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 116
+        width: 100
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c85728f548b4550800000000000000
+      internalID: 6146151662222675021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_11
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 243
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bbaf048d1537df0800000000000000
+      internalID: -183713170547098851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_12
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 116
+        width: 90
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b07f0a9cabc2710800000000000000
+      internalID: 1669914936999349120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_13
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 119
+        width: 82
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8dd88057c7ddee0800000000000000
+      internalID: -1234693880733116185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_14
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 245
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d084817cbce9ea0800000000000000
+      internalID: -5864025608823501477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_15
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 115
+        width: 72
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba21f232b46fdc1e0800000000000000
+      internalID: -2175812242376813909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_16
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 16
+        width: 64
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c63f99421b24850800000000000000
+      internalID: 6359840394560367692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_17
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 138
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21989cf610e2dfc10800000000000000
+      internalID: 2088876385875101970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_18
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 119
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf234ff81cbb6830800000000000000
+      internalID: 4065549904179834844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HyperSlash_Front_19
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 131
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87f7628be90318f0800000000000000
+      internalID: -571101820636104819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HyperSlash_Front_0: -1699082851111266242
+      HyperSlash_Front_1: 4925149926654542927
+      HyperSlash_Front_10: 6146151662222675021
+      HyperSlash_Front_11: -183713170547098851
+      HyperSlash_Front_12: 1669914936999349120
+      HyperSlash_Front_13: -1234693880733116185
+      HyperSlash_Front_14: -5864025608823501477
+      HyperSlash_Front_15: -2175812242376813909
+      HyperSlash_Front_16: 6359840394560367692
+      HyperSlash_Front_17: 2088876385875101970
+      HyperSlash_Front_18: 4065549904179834844
+      HyperSlash_Front_19: -571101820636104819
+      HyperSlash_Front_2: 2457873000735149066
+      HyperSlash_Front_3: -8337508178718006271
+      HyperSlash_Front_4: -3126275403716948022
+      HyperSlash_Front_5: 8355371107445359753
+      HyperSlash_Front_6: -6633429991884998799
+      HyperSlash_Front_7: 8934606281603268091
+      HyperSlash_Front_8: 2439279307473761752
+      HyperSlash_Front_9: 7791128325189019448
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

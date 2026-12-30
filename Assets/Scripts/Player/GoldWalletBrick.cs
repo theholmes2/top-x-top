@@ -38,7 +38,7 @@ namespace TopXTop.Player
         }
 
         /// <summary>확정된 골드를 더하고 잔액이 달라졌을 때 알립니다.</summary>
-        public void Credit(int amount)
+        public void Credit(long amount)
         {
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
             long next = Balance + Math.Min((long)amount, long.MaxValue - Balance);

@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4b8aaabe718dc245ba31ec5f6a02f35, type: 3}
   m_Name: CombatPresentationConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Simulation.CombatPresentationConfig
+  LootFall: 0.45
+  LootWait: 2.5
+  LootFly: 0.36
+  LootHeight: 65
+  LootSize: 32
   ghostLifetime: 0.2
   slashInterval: 0.025
   dashInterval: 0.055

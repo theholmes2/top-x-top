@@ -16,5 +16,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6072a026d0d790648a27b0c046a88985, type: 2}
   - {fileID: 11400000, guid: e6c7c222e747196478eb88383f380037, type: 2}
   - {fileID: 11400000, guid: 38f62ae350d68a64b8103a7c2677b3c6, type: 2}
+  - {fileID: 11400000, guid: a1ad9fb42a97ba548a7831d163de5fde, type: 2}
+  - {fileID: 11400000, guid: 0437d0dd709b8a848a8d7950cb77e560, type: 2}
+  - {fileID: 11400000, guid: 63c1f3c8e8f56c24687d7779a1c05fee, type: 2}
+  InitialSlots:
+  - basic_attack
+  - smash
+  - fire_slash
+  - blood_slash
+  - hyper_slash
   BufferMs: 250
   AutoIntervalMs: 1350

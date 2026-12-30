@@ -1,0 +1,77 @@
+using System;
+using TopXTop.Combat;
+using TopXTop.Difficulty;
+
+void Check(bool ok, string message)
+{
+    if (!ok)
+    {
+        throw new Exception(message);
+    }
+    Console.WriteLine("PASS " + message);
+}
+var loc = new LocationBrick();
+using var party = new PartyBrick(loc, new[] { (8000,61,1800,40,.52f,.6f), (11000,54,2500,39,.42f,.6f), (10000,50,2200,40,.30f,.6f) });
+void Move(LocationType to, int id = 0)
+{
+    Check(loc.Request(to,id), "request " + to);
+    loc.Apply();
+    loc.Finish();
+}
+void Set(int slot, int id)
+{
+    party.Select(slot);
+    party.Place(id);
+}
+Check(party.Slot(-1)==-1, "no selection");
+Move(LocationType.Home);
+loc.ChooseCity();
+Set(0,1);
+loc.ChooseCity();
+Check(party.Slot(0)==-1, "cancel");
+loc.ChooseCity();
+Move(LocationType.City,1);
+Check(!party.Advance(0,0,1f) && party.Active==-1,"solo");
+Move(LocationType.Home);
+loc.ChooseCity();
+Set(0,0);
+Move(LocationType.City,1);
+party.Advance(0,0,1f);
+Check(!party.Cast && !party.Advance(1999,2,3f),"no early cast");
+Check(!party.Advance(2000,2,null) && party.Cast && party.Center==2.6f,"fallback");
+Check(party.Active==0 && party.Advance(3050,9,null) && !party.Advance(3150,0,1f) && party.Frame==63,"empty impact consumed");
+Check(!party.Includes(1f) && party.Includes(2.08f) && party.Includes(3.12f),"symmetric boundary");
+Check(!party.Advance(4000,0,1f) && party.Active==-1 && party.Remaining(0,4000)==4000,"solo cooldown");
+Move(LocationType.Home);
+loc.ChooseCity();
+Check(party.Slot(0)==0,"session");
+Set(1,1);
+Set(0,1);
+Check(party.Slot(1)==0 && party.Slot(0)==1,"swap");
+Set(0,0);
+Move(LocationType.City,2);
+party.Advance(8000,0,1f);
+Check(party.Departure==2 && !party.Cast,"same member reset");
+Check(!party.Advance(10020,0,4f) && party.Center==4f,"skip to cast");
+Check(party.Advance(11050,0,1f) && !party.Advance(11051,0,1f),"one impact");
+Check(party.Center==4f && !party.Includes(1f) && party.Includes(4.4f),"left and entered");
+party.Advance(12000,0,1f);
+Check(party.Active==1 && party.Frame==0,"no gap");
+Check(party.Advance(14900,1,10f) && party.Center==10f && !party.Advance(14900,2,12f),"both crossed once");
+Move(LocationType.City,3);
+Check(party.Active==-1 && party.Slot(0)==0 && party.Slot(1)==1,"difficulty keeps members");
+Move(LocationType.Home);
+loc.ChooseCity();
+Set(2,2);
+Move(LocationType.City,1);
+Set(0,-1);
+for(int i=0;i<9;i++)
+{
+    party.Advance(30000+i*4000,0,1f);
+    Check(party.Active==i%3 && party.Frame==0,"rotation including skipped frames "+i);
+}
+party.Advance(64500,2,3f);
+party.Cancel();
+Check(!party.Cast && party.Center==0,"cancel resets center");
+Check(party.Active==-1 && !party.Advance(64501,0,null),"cancel no pending damage");
+

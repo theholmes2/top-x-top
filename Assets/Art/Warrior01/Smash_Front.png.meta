@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: 6abc8be08f7eb504390dc7a0e3b207f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 164578349961222920
+    second: Smash_Front_0
+  - first:
+      213: 3407147483960838221
+    second: Smash_Front_1
+  - first:
+      213: 762696581790576717
+    second: Smash_Front_2
+  - first:
+      213: 5642289291556042616
+    second: Smash_Front_3
+  - first:
+      213: -3631457620022552247
+    second: Smash_Front_4
+  - first:
+      213: 1150174642712434510
+    second: Smash_Front_5
+  - first:
+      213: 8107104647011134766
+    second: Smash_Front_6
+  - first:
+      213: 5345685232864825198
+    second: Smash_Front_7
+  - first:
+      213: 3108091984698714681
+    second: Smash_Front_8
+  - first:
+      213: -5649846957729024635
+    second: Smash_Front_9
+  - first:
+      213: -6241603683510860606
+    second: Smash_Front_10
+  - first:
+      213: 8987013652645352686
+    second: Smash_Front_11
+  - first:
+      213: -2004481011414789694
+    second: Smash_Front_12
+  - first:
+      213: 2917813289397395760
+    second: Smash_Front_13
+  - first:
+      213: -1819204942189037340
+    second: Smash_Front_14
+  - first:
+      213: 6789391096766712095
+    second: Smash_Front_15
+  - first:
+      213: -4798138149045266811
+    second: Smash_Front_16
+  - first:
+      213: -8938692635945848842
+    second: Smash_Front_17
+  - first:
+      213: 4283752422876720599
+    second: Smash_Front_18
+  - first:
+      213: -8601548046617044421
+    second: Smash_Front_19
+  - first:
+      213: -9076431674752467888
+    second: Smash_Front_20
+  - first:
+      213: -1689193248680210358
+    second: Smash_Front_21
+  - first:
+      213: 3739890996368797645
+    second: Smash_Front_22
+  - first:
+      213: 8838940803913012771
+    second: Smash_Front_23
+  - first:
+      213: 8006565495102879614
+    second: Smash_Front_24
+  - first:
+      213: -6516067645149323232
+    second: Smash_Front_25
+  - first:
+      213: -3800997499984080273
+    second: Smash_Front_26
+  - first:
+      213: -4072154555969378162
+    second: Smash_Front_27
+  - first:
+      213: -180904823361457338
+    second: Smash_Front_28
+  - first:
+      213: 6688417061486003554
+    second: Smash_Front_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Smash_Front_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 123
+        width: 60
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b98272323b84200800000000000000
+      internalID: 164578349961222920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_1
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 120
+        width: 64
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d480ad6b59e984f20800000000000000
+      internalID: 3407147483960838221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_2
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 116
+        width: 67
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40380d0084a59a00800000000000000
+      internalID: 762696581790576717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_3
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 223
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877303f67307d4e40800000000000000
+      internalID: 5642289291556042616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_4
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 119
+        width: 70
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9499bade8887a9dc0800000000000000
+      internalID: -3631457620022552247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_5
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 230
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4759806ebd36ff00800000000000000
+      internalID: 1150174642712434510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_6
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 226
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d640229b8328070800000000000000
+      internalID: 8107104647011134766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_7
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 222
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f85f98560bf2a40800000000000000
+      internalID: 5345685232864825198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_8
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 115
+        width: 54
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93aa4355139222b20800000000000000
+      internalID: 3108091984698714681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_9
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 228
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5857d394026b791b0800000000000000
+      internalID: -5649846957729024635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_10
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 231
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4c09fe48e5169a0800000000000000
+      internalID: -6241603683510860606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_11
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 234
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee413854d4948bc70800000000000000
+      internalID: 8987013652645352686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_12
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 232
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c11b9be327ae24e0800000000000000
+      internalID: -2004481011414789694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_13
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 228
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031227b3ab72e7820800000000000000
+      internalID: 2917813289397395760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_14
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 223
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8ff2f5eb2e0c6e0800000000000000
+      internalID: -1819204942189037340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_15
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 225
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19caf31b33c83e50800000000000000
+      internalID: 6789391096766712095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_16
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58618ea66c6996db0800000000000000
+      internalID: -4798138149045266811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_17
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 229
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff2c06286263f380800000000000000
+      internalID: -8938692635945848842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_18
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 236
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd294fd122f27b30800000000000000
+      internalID: 4283752422876720599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_19
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 234
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a9fe2ef9921a880800000000000000
+      internalID: -8601548046617044421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_20
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 231
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c76461b790a0280800000000000000
+      internalID: -9076431674752467888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_21
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 116
+        width: 14
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a409d67a0b7ce88e0800000000000000
+      internalID: -1689193248680210358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_22
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 226
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf6e31eb03c6e330800000000000000
+      internalID: 3739890996368797645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_23
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 233
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326d0f794d93aaa70800000000000000
+      internalID: 8838940803913012771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_24
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 236
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77b18ea5e80d1f60800000000000000
+      internalID: 8006565495102879614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_25
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 228
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020657610074295a0800000000000000
+      internalID: -6516067645149323232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_26
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 239
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f621d4d89e4204bc0800000000000000
+      internalID: -3800997499984080273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_27
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 233
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88e4fca10dcc77c0800000000000000
+      internalID: -4072154555969378162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_28
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 226
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643b269850c4d7df0800000000000000
+      internalID: -180904823361457338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smash_Front_29
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 225
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265098371e702dc50800000000000000
+      internalID: 6688417061486003554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Smash_Front_0: 164578349961222920
+      Smash_Front_1: 3407147483960838221
+      Smash_Front_10: -6241603683510860606
+      Smash_Front_11: 8987013652645352686
+      Smash_Front_12: -2004481011414789694
+      Smash_Front_13: 2917813289397395760
+      Smash_Front_14: -1819204942189037340
+      Smash_Front_15: 6789391096766712095
+      Smash_Front_16: -4798138149045266811
+      Smash_Front_17: -8938692635945848842
+      Smash_Front_18: 4283752422876720599
+      Smash_Front_19: -8601548046617044421
+      Smash_Front_2: 762696581790576717
+      Smash_Front_20: -9076431674752467888
+      Smash_Front_21: -1689193248680210358
+      Smash_Front_22: 3739890996368797645
+      Smash_Front_23: 8838940803913012771
+      Smash_Front_24: 8006565495102879614
+      Smash_Front_25: -6516067645149323232
+      Smash_Front_26: -3800997499984080273
+      Smash_Front_27: -4072154555969378162
+      Smash_Front_28: -180904823361457338
+      Smash_Front_29: 6688417061486003554
+      Smash_Front_3: 5642289291556042616
+      Smash_Front_4: -3631457620022552247
+      Smash_Front_5: 1150174642712434510
+      Smash_Front_6: 8107104647011134766
+      Smash_Front_7: 5345685232864825198
+      Smash_Front_8: 3108091984698714681
+      Smash_Front_9: -5649846957729024635
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

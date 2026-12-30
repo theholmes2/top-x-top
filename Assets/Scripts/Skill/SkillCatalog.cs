@@ -21,6 +21,9 @@ namespace TopXTop.Skill
         public TargetType TargetType { get; }
         public SkillUseBrick Use { get; }
 
+        /// <summary>연계 버튼만 다음 단계 번호를 표시하고 단일 단계는 0으로 숨깁니다.</summary>
+        internal int Indicator(long now) => Use.Count > 1 ? Use.Stage(now) + 1 : 0;
+
         /// <summary>단일은 주 대상, 전방은 시전자 앞, 대상 중심은 중심 양쪽까지 검사합니다. 효과 대상이면 true, 제외하면 false입니다.</summary>
         internal bool Includes(bool primary, float origin, float center, float position)
         {

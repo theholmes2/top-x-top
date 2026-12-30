@@ -16,46 +16,71 @@ namespace TopXTop.Skill
         /// <summary>실제 동작을 시작한 시각부터 다음 시작까지의 최소 간격입니다. 단위는 밀리초입니다.</summary>
         private readonly int cooldownMs;
 
-        /// <summary>SO에서 읽어 전달한 위력 천분율입니다. 1000은 1배입니다.</summary>
-        private readonly int powerPermille;
-
-        /// <summary>다음 사용 가능 시각입니다. 요청과 같은 기준의 밀리초이며 최초 값은 0입니다.</summary>
+        /// <summary>현재 헌터만 사용하는 단계별 타격 설정입니다.</summary>
+        readonly SkillStage[] stages;
+        readonly Random random = new Random();
+        int next;
+        long expires;
+        internal int Active { get; private set; }
+        internal bool Critical { get; private set; }
+        internal int Hits => stages[Active].Hits;
+        internal int Count => stages.Length;
+        internal SkillStage Definition(int index) => stages[index];
+        internal int Stage(long at) => at < expires ? next : 0;
+        internal long Ready(long at) => Stage(at) == 0 ? NextUseAtMs : 0;
+        internal void ResetChain() => next = 0;
         public long NextUseAtMs { get; private set; }
 
-        /// <summary>스킬별 고정 수치와 공격 효과를 받습니다. 같은 SO도 실행 객체는 별개입니다.</summary>
-        /// <param name="attack">현재 공격자 상태를 읽는 1회 공격 효과입니다.</param>
-        /// <param name="cooldownMs">1부터 int.MaxValue까지의 쿨타임 밀리초입니다.</param>
-        /// <param name="powerPermille">0부터 int.MaxValue까지의 위력 천분율입니다.</param>
-        public SkillUseBrick(
-            AttackBrick attack,
-            int cooldownMs,
-            int powerPermille)
+        /// <summary>단타도 한 단계로 구성합니다.</summary>
+        public SkillUseBrick(AttackBrick attack, int cooldownMs, int powerPermille)
+            : this(attack, cooldownMs, new SkillStage(powerPermille, 1, 3000, 0))
         {
-            if (cooldownMs < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(cooldownMs));
-            }
+        }
 
-            if (powerPermille < 0)
+        /// <summary>시전자 한 명의 연계 시계와 독립적인 단계 정의를 보관합니다.</summary>
+        public SkillUseBrick(AttackBrick attack, int cooldownMs, params SkillStage[] stages)
+        {
+            if (cooldownMs < 1 || stages == null || stages.Length < 1 ||
+                Array.Exists(stages, step => step.Hits < 1))
             {
-                throw new ArgumentOutOfRangeException(nameof(powerPermille));
+                throw new ArgumentException("스킬 단계 또는 쿨타임 오류");
             }
-
             this.attack = attack ?? throw new ArgumentNullException(nameof(attack));
             this.cooldownMs = cooldownMs;
-            this.powerPermille = powerPermille;
+            this.stages = (SkillStage[])stages.Clone();
         }
 
         internal int CooldownMs => cooldownMs;
+        internal float LastSpeed { get; private set; } = 1f;
+        internal long LastInterval => (long)Math.Ceiling(cooldownMs / (double)LastSpeed);
 
-        /// <summary>시작 조건을 충족하면 다음 사용 시각을 갱신하고 true, 실패하면 기존 시각을 유지하고 false를 반환합니다.</summary>
-        internal bool TryStart(long nowMs, CharacterState target)
+        /// <summary>실제 시작 시 단계를 고정하고 첫 단계만 쿨을 소비합니다. 실패 시 기존 상태를 유지합니다.</summary>
+        internal bool TryStart(long nowMs, CharacterState target, float speed = 1f)
         {
             if (!CanUse(nowMs, target))
             {
                 return false;
             }
-            NextUseAtMs = nowMs + cooldownMs;
+            if (!(speed > 0 && speed <= 1))
+            {
+                return false;
+            }
+            long interval = (long)Math.Ceiling(cooldownMs / (double)speed);
+            int index = Stage(nowMs);
+            if (index == 0 && nowMs > long.MaxValue - interval)
+            {
+                return false;
+            }
+            if (index == 0)
+            {
+                LastSpeed = speed;
+                NextUseAtMs = nowMs + interval;
+            }
+            Active = index;
+            var step = stages[index];
+            Critical = step.CritPercent > 0 && random.Next(100) < step.CritPercent;
+            next = (index + 1) % stages.Length;
+            expires = AttackTimingBrick.AddTime(nowMs, step.WindowMs);
             return true;
         }
 
@@ -65,13 +90,18 @@ namespace TopXTop.Skill
         /// <summary>시작한 스킬의 피해를 한 대상에 적용하면 0 피해도 true, 대상이 유효하지 않으면 false입니다. 쿨타임은 다시 소비하지 않습니다.</summary>
         internal bool ApplyHit(CharacterState target, out int damage)
         {
-            return attack.TryAttack(target, powerPermille, out damage);
+            return ApplyHit(target, out damage, out _);
         }
 
-        /// <summary>예정 시작 시각에 쿨타임이 끝났고 다음 시각을 표현할 수 있으며 대상이 유효하면 true, 하나라도 실패하면 false입니다. 상태는 변경하지 않습니다.</summary>
+        internal bool ApplyHit(CharacterState target, out int damage, out int perHit)
+        {
+            return attack.TryStage(target, stages[Active].Power, Hits, Critical, out damage, out perHit);
+        }
+
+        /// <summary>유효한 대상에 연계가 가능하거나 첫 단계 쿨이 끝났으면 true입니다. 검사만으로 연계를 소비하지 않습니다.</summary>
         public bool CanUse(long atMs, CharacterState target)
         {
-            return atMs >= NextUseAtMs && atMs <= long.MaxValue - cooldownMs && attack.CanAttack(target);
+            return atMs >= Ready(atMs) && (Stage(atMs) != 0 || atMs <= long.MaxValue - cooldownMs) && attack.CanAttack(target);
         }
 
         /// <summary>피해량이 필요 없는 호출자에게 스킬 실행 성공 여부를 제공합니다.</summary>

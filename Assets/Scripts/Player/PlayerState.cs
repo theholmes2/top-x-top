@@ -21,12 +21,12 @@ namespace TopXTop.Player
         private long AttackAtStrength(long strength)
         {
             long invested = strength - startingStrength;
-            if (Weapons == null)
+            if (Weapons == null || !Weapons.Equipped.HasValue)
             {
                 return base.Attack + invested * attackGain;
             }
-            var equipped = Weapons.Equipped;
-            return Weapons.Attack(equipped, Weapons.Rank(equipped), invested);
+            var equipped = Weapons.Equipped.Value;
+            return Weapons.Attack(equipped.Id, equipped.Rank, invested);
         }
 
         /// <summary>현재 힘입니다. 범위는 0부터 int.MaxValue까지입니다.</summary>

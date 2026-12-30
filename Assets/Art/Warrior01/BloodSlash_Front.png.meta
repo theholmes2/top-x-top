@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 4647fb92e3b07d74d9d59b7955ad04f6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8167011804786096422
+    second: BloodSlash_Front_0
+  - first:
+      213: -2379151689582275447
+    second: BloodSlash_Front_1
+  - first:
+      213: 4156061465891870298
+    second: BloodSlash_Front_2
+  - first:
+      213: 3814518870093691261
+    second: BloodSlash_Front_3
+  - first:
+      213: -4018324652772253115
+    second: BloodSlash_Front_4
+  - first:
+      213: -6821494556698578088
+    second: BloodSlash_Front_5
+  - first:
+      213: 7018290439143275602
+    second: BloodSlash_Front_6
+  - first:
+      213: -145100196000752210
+    second: BloodSlash_Front_7
+  - first:
+      213: 2375767814852030678
+    second: BloodSlash_Front_8
+  - first:
+      213: 3919529141864329729
+    second: BloodSlash_Front_9
+  - first:
+      213: 1648651232372011805
+    second: BloodSlash_Front_10
+  - first:
+      213: 4687706369196431416
+    second: BloodSlash_Front_11
+  - first:
+      213: -3940191657195130217
+    second: BloodSlash_Front_12
+  - first:
+      213: 981024251886573658
+    second: BloodSlash_Front_13
+  - first:
+      213: -5959935005225130927
+    second: BloodSlash_Front_14
+  - first:
+      213: -8940938902229730705
+    second: BloodSlash_Front_15
+  - first:
+      213: -2986350607597942736
+    second: BloodSlash_Front_16
+  - first:
+      213: 9097006497037305368
+    second: BloodSlash_Front_17
+  - first:
+      213: -655685342586917193
+    second: BloodSlash_Front_18
+  - first:
+      213: 4389262236715938308
+    second: BloodSlash_Front_19
+  - first:
+      213: -111454180578790867
+    second: BloodSlash_Front_20
+  - first:
+      213: -5654052136668339093
+    second: BloodSlash_Front_21
+  - first:
+      213: -4955439252380521047
+    second: BloodSlash_Front_22
+  - first:
+      213: 4092902234747759408
+    second: BloodSlash_Front_23
+  - first:
+      213: -5357129395811835128
+    second: BloodSlash_Front_24
+  - first:
+      213: -7730399947235116717
+    second: BloodSlash_Front_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BloodSlash_Front_0
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 312
+        width: 72
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad68d43c802f8ae80800000000000000
+      internalID: -8167011804786096422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_1
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 313
+        width: 68
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9849da3c42e8bfed0800000000000000
+      internalID: -2379151689582275447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_2
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 215
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a569c2b22eb4da930800000000000000
+      internalID: 4156061465891870298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_3
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 217
+        width: 58
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7975f0c3b4efe430800000000000000
+      internalID: 3814518870093691261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 115
+        width: 53
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542a05fa40b0c38c0800000000000000
+      internalID: -4018324652772253115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_5
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 224
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85378bea7de2551a0800000000000000
+      internalID: -6821494556698578088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_6
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 116
+        width: 47
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25cb7ab48f9f56160800000000000000
+      internalID: 7018290439143275602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_7
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 227
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead1988f3208cfdf0800000000000000
+      internalID: -145100196000752210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_8
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 216
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0bf018d3c68f020800000000000000
+      internalID: 2375767814852030678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_9
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 218
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1027d9becf6f46630800000000000000
+      internalID: 3919529141864329729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 226
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d133b089f8f21e610800000000000000
+      internalID: 1648651232372011805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_11
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 230
+        width: 21
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8381a433b141e0140800000000000000
+      internalID: 4687706369196431416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_12
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 214
+        width: 51
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7923de55090a159c0800000000000000
+      internalID: -3940191657195130217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_13
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 217
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a581eb10c5c4d9d00800000000000000
+      internalID: 981024251886573658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_14
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 232
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154e32990be0a4da0800000000000000
+      internalID: -5959935005225130927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_15
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 212
+        width: 50
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a302680776be380800000000000000
+      internalID: -8940938902229730705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_16
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 215
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0384a5bd1f95e86d0800000000000000
+      internalID: -2986350607597942736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_17
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 231
+        width: 19
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8164457063f0f3e70800000000000000
+      internalID: 9097006497037305368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_18
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 235
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be2da6a7a986e6f0800000000000000
+      internalID: -655685342586917193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_19
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 220
+        width: 41
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4027d7dbfbac9ec30800000000000000
+      internalID: 4389262236715938308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 214
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d227ed56309047ef0800000000000000
+      internalID: -111454180578790867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_21
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 233
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b646854c985c881b0800000000000000
+      internalID: -5654052136668339093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_22
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 116
+        width: 63
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ade4d7414eba3bb0800000000000000
+      internalID: -4955439252380521047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_23
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 115
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bea8ab5e8ecc830800000000000000
+      internalID: 4092902234747759408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_24
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 119
+        width: 49
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80325d2a237a7a5b0800000000000000
+      internalID: -5357129395811835128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BloodSlash_Front_25
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 114
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3593a55943a18b490800000000000000
+      internalID: -7730399947235116717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BloodSlash_Front_0: -8167011804786096422
+      BloodSlash_Front_1: -2379151689582275447
+      BloodSlash_Front_10: 1648651232372011805
+      BloodSlash_Front_11: 4687706369196431416
+      BloodSlash_Front_12: -3940191657195130217
+      BloodSlash_Front_13: 981024251886573658
+      BloodSlash_Front_14: -5959935005225130927
+      BloodSlash_Front_15: -8940938902229730705
+      BloodSlash_Front_16: -2986350607597942736
+      BloodSlash_Front_17: 9097006497037305368
+      BloodSlash_Front_18: -655685342586917193
+      BloodSlash_Front_19: 4389262236715938308
+      BloodSlash_Front_2: 4156061465891870298
+      BloodSlash_Front_20: -111454180578790867
+      BloodSlash_Front_21: -5654052136668339093
+      BloodSlash_Front_22: -4955439252380521047
+      BloodSlash_Front_23: 4092902234747759408
+      BloodSlash_Front_24: -5357129395811835128
+      BloodSlash_Front_25: -7730399947235116717
+      BloodSlash_Front_3: 3814518870093691261
+      BloodSlash_Front_4: -4018324652772253115
+      BloodSlash_Front_5: -6821494556698578088
+      BloodSlash_Front_6: 7018290439143275602
+      BloodSlash_Front_7: -145100196000752210
+      BloodSlash_Front_8: 2375767814852030678
+      BloodSlash_Front_9: 3919529141864329729
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

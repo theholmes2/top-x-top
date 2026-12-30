@@ -86,6 +86,35 @@ namespace TopXTop.Player
             return true;
         }
 
+        internal ProgressSnapshot Capture(long balance)
+        {
+            return new ProgressSnapshot
+            {
+                schema = 1, level = Level, xp = Xp, stats = StatPoints, skills = SkillPoints,
+                invested = player.InvestedStrength, gold = balance
+            };
+        }
+
+        internal void Restore(ProgressSnapshot data, WeaponInventoryBrick bag, GoldWalletBrick wallet)
+        {
+            if (data.schema != 1 || data.level < 1 || data.level > maxLevel || data.gold < 0 ||
+                data.xp < 0 || (data.level == maxLevel ? data.xp != 0 : data.xp >= baseXp + (long)(data.level - 1) * xpStep) ||
+                data.stats < 0 || data.invested < 0 || data.invested > maxStrength - Strength ||
+                data.stats + (long)data.invested != (data.level - 1) * statGrant ||
+                data.skills != (data.level - 1) * skillGrant || data.weapons == null)
+            {
+                throw new ArgumentException("진행도 형식 또는 성장 규칙 불일치");
+            }
+            bag.Import(data, Strength + data.invested);
+            Level = data.level;
+            Xp = data.xp;
+            StatPoints = data.stats;
+            SkillPoints = data.skills;
+            player.ChangeStrength(data.invested);
+            wallet.Credit(data.gold);
+            NotifyChanged();
+        }
+
         private void NotifyChanged()
         {
             if (Changed == null)

@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 8858bcc248c0ef443b3e54f1002d5ba5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5065763651549749173
+    second: Archer_Back_0
+  - first:
+      213: -717134130067285422
+    second: Archer_Back_1
+  - first:
+      213: 840527572637549238
+    second: Archer_Back_2
+  - first:
+      213: -6131411060622600757
+    second: Archer_Back_3
+  - first:
+      213: 7081441208667960996
+    second: Archer_Back_4
+  - first:
+      213: 1361778726377622458
+    second: Archer_Back_5
+  - first:
+      213: -3787493968522356833
+    second: Archer_Back_6
+  - first:
+      213: -7313609295839422786
+    second: Archer_Back_7
+  - first:
+      213: 2426412357395650086
+    second: Archer_Back_8
+  - first:
+      213: -7280005319372641536
+    second: Archer_Back_9
+  - first:
+      213: 5573289339541975464
+    second: Archer_Back_10
+  - first:
+      213: -2348113588094180980
+    second: Archer_Back_11
+  - first:
+      213: -7253391472313098878
+    second: Archer_Back_12
+  - first:
+      213: 6118110323553551563
+    second: Archer_Back_13
+  - first:
+      213: -5330870031350404014
+    second: Archer_Back_14
+  - first:
+      213: 676812442603303276
+    second: Archer_Back_15
+  - first:
+      213: -7594348330395173481
+    second: Archer_Back_16
+  - first:
+      213: 7407494168693346432
+    second: Archer_Back_17
+  - first:
+      213: -8351222960090797620
+    second: Archer_Back_18
+  - first:
+      213: 4128714838991515112
+    second: Archer_Back_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Archer_Back_0
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 723
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40aa496ccac2b9b0800000000000000
+      internalID: -5065763651549749173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_1
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 717
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ad709ee4a3c06f0800000000000000
+      internalID: -717134130067285422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_2
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 716
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b28bfebf572aab00800000000000000
+      internalID: 840527572637549238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_3
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 715
+        width: 49
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc550bf302ad8eaa0800000000000000
+      internalID: -6131411060622600757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_4
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 715
+        width: 49
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6777c9245564260800000000000000
+      internalID: 7081441208667960996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_5
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 715
+        width: 54
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb0c60698206e210800000000000000
+      internalID: 1361778726377622458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_6
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 715
+        width: 54
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f975a497d4e107bc0800000000000000
+      internalID: -3787493968522356833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_7
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 715
+        width: 50
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb61f773817d08a90800000000000000
+      internalID: -7313609295839422786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_8
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 133
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6269f21fe295ca120800000000000000
+      internalID: 2426412357395650086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_9
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 129
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00be6dfabb938fa90800000000000000
+      internalID: -7280005319372641536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_10
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 125
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1fed1302d485d40800000000000000
+      internalID: 5573289339541975464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_11
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 121
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81e069e123d96fd0800000000000000
+      internalID: -2348113588094180980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_12
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 124
+        width: 52
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d1ee3d2e6c65b90800000000000000
+      internalID: -7253391472313098878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_13
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 124
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc44f049ce4e7e450800000000000000
+      internalID: 6118110323553551563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_14
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 117
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c659d53f1f406b0800000000000000
+      internalID: -5330870031350404014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c613fe4a455846900800000000000000
+      internalID: 676812442603303276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79df63a1e647b9690800000000000000
+      internalID: -7594348330395173481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_17
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 58
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0809eb823b4bcc660800000000000000
+      internalID: 7407494168693346432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_18
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 50
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9a3b7e6fe7a1c80800000000000000
+      internalID: -8351222960090797620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Back_19
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 42
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed29fc65442c4930800000000000000
+      internalID: 4128714838991515112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Archer_Back_0: -5065763651549749173
+      Archer_Back_1: -717134130067285422
+      Archer_Back_10: 5573289339541975464
+      Archer_Back_11: -2348113588094180980
+      Archer_Back_12: -7253391472313098878
+      Archer_Back_13: 6118110323553551563
+      Archer_Back_14: -5330870031350404014
+      Archer_Back_15: 676812442603303276
+      Archer_Back_16: -7594348330395173481
+      Archer_Back_17: 7407494168693346432
+      Archer_Back_18: -8351222960090797620
+      Archer_Back_19: 4128714838991515112
+      Archer_Back_2: 840527572637549238
+      Archer_Back_3: -6131411060622600757
+      Archer_Back_4: 7081441208667960996
+      Archer_Back_5: 1361778726377622458
+      Archer_Back_6: -3787493968522356833
+      Archer_Back_7: -7313609295839422786
+      Archer_Back_8: 2426412357395650086
+      Archer_Back_9: -7280005319372641536
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

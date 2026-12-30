@@ -11,6 +11,37 @@ namespace TopXTop.Enemy
         [SerializeField]
         private RectTransform fill;
 
+        /// <summary>피격 전 체력을 잠시 남기는 뒤쪽 채움입니다.</summary>
+        [SerializeField] private RectTransform delayedFill;
+        /// <summary>두 바가 맞닿은 뒤 첫 피해에만 적용하는 대기 시간입니다.</summary>
+        [SerializeField, Min(0)] private float delaySeconds = .2f;
+        /// <summary>초당 따라잡는 최대 체력 비율입니다.</summary>
+        [SerializeField, Min(.01f)] private float recoveryRate = 1.5f;
+        private float remainingDelay;
+        private float target;
+        private float shown;
+        private bool initialized;
+
+        internal void Advance(float seconds)
+        {
+            if (!initialized || presentationFailed || shown <= target || target <= 0)
+            {
+                return;
+            }
+
+            try
+            {
+                float wait = Mathf.Min(seconds, remainingDelay);
+                remainingDelay -= wait;
+                shown = Mathf.MoveTowards(shown, target, recoveryRate * (seconds - wait));
+                delayedFill.anchorMax = new Vector2(shown, 1);
+            }
+            catch (Exception error)
+            {
+                DisablePresentation(error);
+            }
+        }
+
         /// <summary>전용 체력바 루트의 투명도입니다.</summary>
         [SerializeField]
         private CanvasGroup opacity;
@@ -31,7 +62,8 @@ namespace TopXTop.Enemy
         /// <summary>체력바가 전용 자식 루트에 연결되어 있는지 검사합니다.</summary>
         public void ValidateReferences()
         {
-            if (fill == null || opacity == null || displayCanvas == null ||
+            if (!delayedFill || delayedFill == fill || !delayedFill.IsChildOf(transform) ||
+                fill == null || opacity == null || displayCanvas == null ||
                 opacity.gameObject != gameObject || displayCanvas.gameObject != gameObject ||
                 fill == transform || !fill.IsChildOf(transform))
             {
@@ -162,7 +194,20 @@ namespace TopXTop.Enemy
             try
             {
                 ValidateReferences();
-                fill.anchorMax = new Vector2((float)value.Current / value.Max, 1f);
+                float next = (float)value.Current / value.Max;
+                if (!initialized || next >= shown || next <= 0)
+                {
+                    initialized = true;
+                    shown = next;
+                    remainingDelay = 0;
+                    delayedFill.anchorMax = new Vector2(next, 1);
+                }
+                else if (shown == target)
+                {
+                    remainingDelay = delaySeconds;
+                }
+                target = next;
+                fill.anchorMax = new Vector2(next, 1);
                 gameObject.SetActive(value.Current > 0);
             }
             catch (Exception error)
@@ -174,6 +219,8 @@ namespace TopXTop.Enemy
         /// <summary>한 정리 작업의 예외가 나머지 구독 해제를 막지 않게 합니다.</summary>
         private void ReleaseBindings()
         {
+            initialized = false;
+            remainingDelay = 0;
             IDisposable previousSubscription = subscription;
             EnemyHealthViewModel previousModel = viewModel;
             subscription = null;

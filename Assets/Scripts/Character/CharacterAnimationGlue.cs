@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TopXTop.Character
 {
     /// <summary>확정된 전투 결과에 따라 SpriteRenderer를 구동하는 Animator에 재생을 요청합니다.</summary>
-    public sealed class CharacterAnimationGlue : MonoBehaviour
+    public sealed partial class CharacterAnimationGlue : MonoBehaviour
     {
         /// <summary>Inspector에서 Controller와 연결한 Animator입니다.</summary>
         [SerializeField]
@@ -97,6 +97,7 @@ namespace TopXTop.Character
 
         internal void FinishRecovery(bool moving)
         {
+            EndSkill();
             SetMoving(moving);
             if (PlayFromStart(moving ? RunState : IdleState))
             {
@@ -161,6 +162,15 @@ namespace TopXTop.Character
             }
         }
 
+        /// <summary>적의 공격 동작만 재생하고 헌터의 체력과 행동에는 관여하지 않습니다.</summary>
+        internal void ShowSwing()
+        {
+            if (PlayFromStart(AttackState))
+            {
+                animator.Update(0f);
+            }
+        }
+
         /// <summary>설정한 시작 위치의 피격 프레임을 즉시 표시합니다.</summary>
         public void PlayHurt()
         {
@@ -173,6 +183,7 @@ namespace TopXTop.Character
         /// <summary>활성화 직후 Idle 첫 프레임을 표시합니다.</summary>
         public void ResetToIdle()
         {
+            EndSkill();
             if (PlayFromStart(IdleState))
             {
                 animator.Update(0f);

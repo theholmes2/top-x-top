@@ -1,0 +1,7 @@
+SkillConfig uses basic-attack, smash and fire-slash. Original PNGs by Lorc. No source image changes. bag-destination remains unused.
+License for all icons: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+basic-attack.png | lorc | https://game-icons.net/1x1/lorc/sword-clash.html
+smash.png | lorc | https://game-icons.net/1x1/lorc/hammer-drop.html
+fire-slash.png | lorc | https://game-icons.net/1x1/lorc/fire-wave.html
+bag-destination.png | delapouite | https://game-icons.net/1x1/delapouite/backpack.html
