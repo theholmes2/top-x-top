@@ -12,43 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc90d0d04ad8bb247ad82ccef92cd1a5, type: 3}
   m_Name: PartyConfig
   m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Combat.PartyConfig
-  Members:
-  - Name: "\uAD81\uC218"
-    Skill: "\uD654\uC0B4\uBE44"
-    CooldownMs: 8000
-    Contact: 61
-    Cast: 40
-    FadeMs: 200
-    Radius: 0.52
-    FallbackDistance: 0.6
-    Power: 1800
-    Layers:
-    - {fileID: 2800000, guid: 8858bcc248c0ef443b3e54f1002d5ba5, type: 3}
-    - {fileID: 2800000, guid: dbe5357acf7718a4dadcb336f9527bbe, type: 3}
-    - {fileID: 2800000, guid: 275ebe0f3e87710498c003f5e3bb4284, type: 3}
-  - Name: "\uB9C8\uBC95\uC0AC"
-    Skill: "\uBA54\uD14C\uC624"
-    CooldownMs: 11000
-    Contact: 54
-    Cast: 39
-    FadeMs: 0
-    Radius: 0.42
-    FallbackDistance: 0.6
-    Power: 2500
-    Layers:
-    - {fileID: 2800000, guid: 8178d646e3f5cd34ab55b2b638920d34, type: 3}
-    - {fileID: 2800000, guid: 8114273818ffaf9489f9abd9e5787127, type: 3}
-    - {fileID: 2800000, guid: 7d73413d5b876bb43b895b74ed45411a, type: 3}
-  - Name: "\uC0AC\uC81C"
-    Skill: "\uCC9C\uC0C1\uC758 \uC2EC\uD310"
-    CooldownMs: 10000
-    Contact: 50
-    Cast: 40
-    FadeMs: 0
-    Radius: 0.3
-    FallbackDistance: 0.6
-    Power: 2200
-    Layers:
-    - {fileID: 2800000, guid: d580359368f3d5d40ba0798531e312c2, type: 3}
-    - {fileID: 2800000, guid: 22c3dc086e5b60b4ebfa701550a5f44a, type: 3}
-    - {fileID: 2800000, guid: 2246e4a6569f2024fa62e850d9c44f89, type: 3}
+  TestGems: 100000
+  DrawPrice: 100
+  DuplicatePieces: 10
+  StarCosts: 0a000000140000002800000050000000
+  PowerStepPercent: 20
+  Catalog: {fileID: 11400000, guid: 3e446dbe8150b16489a4ec3d868917c9, type: 2}
+  GradeWeights: 46000000190000000400000001000000
+  LegendaryAt: 100
+  TicketCost: 30
+  MaterialCost: 300
+  DimAlpha: 0.27
+  DimMs: 420

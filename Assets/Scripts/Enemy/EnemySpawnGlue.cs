@@ -322,6 +322,24 @@ namespace TopXTop.Enemy
         internal void CollectSupport(PartyBrick party, List<(EnemyGlue Enemy, EnemyState Lease)> results)
         {
             CollectLiving(results, null, 0, null, party);
+            if (!party.Single || results.Count < 2)
+            {
+                return;
+            }
+            // 일반 조력자는 고정된 착탄점에 가장 가까운 한 대여만 맞힙니다.
+            int nearest = 0;
+            float distance = float.MaxValue;
+            for (int i = 0; i < results.Count; i++)
+            {
+                float delta = UnityEngine.Mathf.Abs(results[i].Enemy.transform.position.x - party.Center);
+                if (delta < distance)
+                {
+                    nearest = i;
+                    distance = delta;
+                }
+            }
+            results[0] = results[nearest];
+            results.RemoveRange(1, results.Count - 1);
         }
 
         void CollectLiving(List<(EnemyGlue Enemy, EnemyState Lease)> results, EnemyGlue primary,

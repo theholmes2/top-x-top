@@ -12,6 +12,8 @@ namespace TopXTop.Simulation
     {
         readonly PartyBrick party;
         readonly PartyConfig config;
+        readonly IReadOnlyDictionary<int, CompanionConfig> definitions;
+        readonly UnityEngine.UI.Image dim;
         readonly CharacterAnimationGlue hunter;
         readonly Camera camera;
         readonly TMP_Text hud;
@@ -22,8 +24,13 @@ namespace TopXTop.Simulation
         Vector3 feet;
 
         /// <summary>헌터와 같은 픽셀 밀도의 표시 부품을 한 번만 준비합니다.</summary>
-        public SupportGlue(PartyBrick party, PartyConfig config, CharacterAnimationGlue hunter, Camera camera, TMP_Text hud)
+        public SupportGlue(PartyBrick party, PartyConfig config, CharacterAnimationGlue hunter,
+            Camera camera, TMP_Text hud, IReadOnlyDictionary<int, CompanionConfig> definitions,
+            UnityEngine.UI.Image dim)
         {
+            this.dim = dim;
+            dim.enabled = false;
+            this.definitions = definitions;
             this.party = party;
             this.config = config;
             this.hunter = hunter;
@@ -44,6 +51,7 @@ namespace TopXTop.Simulation
 
         internal void Hide()
         {
+            dim.enabled = false;
             if (!hud.enabled && party.Active < 0)
             {
                 return;
@@ -79,7 +87,7 @@ namespace TopXTop.Simulation
                         continue;
                     }
                     string status = last[i] == -1 ? "<color=#FFD483>출격</color>" : last[i] == 0 ? "준비" : $"{last[i]}초";
-                    text += $"{config.Members[member].Name} {status}    ";
+                    text += $"{definitions[member].Name} {status}    ";
                 }
                 hud.text = $"<mark=#100F0DDD>    {text}</mark>";
                 hud.enabled = text.Length > 0;
@@ -88,12 +96,23 @@ namespace TopXTop.Simulation
             {
                 part.enabled = false;
             }
+            dim.enabled = false;
             if (id < 0)
             {
                 return;
             }
             int frame = party.Frame;
-            var sheets = config.Members[id].Layers;
+            var memberConfig = definitions[id];
+            var sheets = memberConfig.Layers;
+            if (memberConfig.Grade == CompanionGrade.Legendary && party.Cast)
+            {
+                long age = party.Elapsed(now) - memberConfig.Cast * PartyBrick.FrameMs;
+                if (age < config.DimMs)
+                {
+                    dim.color = new Color(0, 0, 0, config.DimAlpha * (1 - age / (float)config.DimMs));
+                    dim.enabled = true;
+                }
+            }
             if (departure != party.Departure)
             {
                 departure = party.Departure;
@@ -102,9 +121,8 @@ namespace TopXTop.Simulation
                 feet.x = Mathf.Min(feet.x - .31f, Mathf.Max(feet.x - .45f, left));
             }
 
-            // 궁수 본체의 첫 불투명 픽셀은 1번 프레임에서 나타납니다.
-            int fadeMs = config.Members[id].FadeMs;
-            int firstPixel = id == 0 ? 1 : 0;
+            int fadeMs = memberConfig.FadeMs;
+            int firstPixel = memberConfig.FirstPixel;
             float alpha = fadeMs > 0
                 ? Mathf.SmoothStep(0, 1, (party.Elapsed(now) - firstPixel * PartyBrick.FrameMs) / (float)fadeMs)
                 : 1f;
@@ -114,54 +132,38 @@ namespace TopXTop.Simulation
             }
             Draw(3, sheets[1], frame, feet);
             Vector3 impact = new Vector3(party.Center - .82f, feet.y, feet.z);
-            DrawEffects(id, sheets[0], frame, 0, impact);
-            DrawEffects(id, sheets[2], frame, 4, impact);
+            DrawEffects(memberConfig, sheets[0], frame, 0, impact);
+            DrawEffects(memberConfig, sheets[2], frame, 4, impact);
         }
 
         // 시트 원점에서 발과 표적까지 82px입니다. 잘라낸 조각도 원래 셀 기준을 유지합니다.
-        void DrawEffects(int id, Texture2D sheet, int frame, int slot, Vector3 impact)
+        void DrawEffects(CompanionConfig member, Texture2D sheet, int frame, int slot, Vector3 impact)
         {
-            bool back = slot == 0;
-            if (id == 1 && frame >= 39 && frame <= 46)
+            foreach (var segment in member.Segments)
             {
-                // 마법진은 왼쪽 아래, 메테오는 위쪽, 착탄 예고는 오른쪽 아래입니다.
-                Draw(slot, sheet, frame, feet, 0, 0, 74, 60);
-                if (party.Cast)
+                if (segment.Front != (slot != 0) || frame < segment.Start || frame > segment.End)
                 {
-                    Draw(slot + 1, sheet, frame, impact, 0, 60, 160, 40);
-                    Draw(slot + 2, sheet, frame, impact, 74, 0, 86, 60);
+                    continue;
                 }
-                return;
-            }
-            bool split = id switch
-            {
-                0 => !back && frame >= 67,
-                1 => back ? frame == 68 || frame == 69 : frame == 67 || frame == 68,
-                _ => frame >= 40 && frame <= 66
-            };
-            if (split)
-            {
-                Draw(slot, sheet, frame, feet, 0, 0, 76, 100);
-                if (party.Cast)
+                int w = segment.FixedSize.x;
+                int h = segment.FixedSize.y;
+                if (w > 0 && h > 0)
                 {
-                    Draw(slot + 1, sheet, frame, impact, 76, 0, 84, 100);
+                    Draw(slot, sheet, frame, feet, 0, 0, w, h);
                 }
-                return;
-            }
-            if (id == 0 && !back && frame >= 40)
-            {
-                if (party.Cast)
+                if (!party.Cast)
                 {
-                    // 화살은 발사대에서 시작해 공백 프레임 전에 고정 표적 좌표계로 넘어갑니다.
-                    Draw(slot, sheet, frame, Vector3.Lerp(feet, impact, Mathf.InverseLerp(40, 49, frame)));
+                    return;
                 }
-                return;
-            }
-            if (id == 1 && frame >= 47 && frame <= (back ? 67 : 66))
-            {
-                if (party.Cast)
+                var anchor = segment.Travel == 0 ? impact :
+                    Vector3.Lerp(feet, impact, (frame - segment.Start) / (float)segment.Travel);
+                if (h < 100)
                 {
-                    Draw(slot, sheet, frame, impact);
+                    Draw(slot + 1, sheet, frame, anchor, 0, h, 160, 100 - h);
+                }
+                if (w < 160 && h > 0)
+                {
+                    Draw(slot + 2, sheet, frame, anchor, w, 0, 160 - w, h);
                 }
                 return;
             }
@@ -193,6 +195,10 @@ namespace TopXTop.Simulation
                 {
                     UnityEngine.Object.Destroy(part.gameObject);
                 }
+            }
+            if (dim)
+            {
+                dim.enabled = false;
             }
             foreach (var sprite in cache.Values)
             {

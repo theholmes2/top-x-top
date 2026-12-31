@@ -19,6 +19,7 @@ namespace TopXTop.Skill
         /// <summary>현재 헌터만 사용하는 단계별 타격 설정입니다.</summary>
         readonly SkillStage[] stages;
         readonly Random random = new Random();
+        int activePower;
         int next;
         long expires;
         internal int Active { get; private set; }
@@ -55,7 +56,8 @@ namespace TopXTop.Skill
         internal long LastInterval => (long)Math.Ceiling(cooldownMs / (double)LastSpeed);
 
         /// <summary>실제 시작 시 단계를 고정하고 첫 단계만 쿨을 소비합니다. 실패 시 기존 상태를 유지합니다.</summary>
-        internal bool TryStart(long nowMs, CharacterState target, float speed = 1f)
+        internal bool TryStart(long nowMs, CharacterState target, float speed = 1f,
+            int extraCrit = 0, int extraDamage = 0)
         {
             if (!CanUse(nowMs, target))
             {
@@ -78,7 +80,9 @@ namespace TopXTop.Skill
             }
             Active = index;
             var step = stages[index];
-            Critical = step.CritPercent > 0 && random.Next(100) < step.CritPercent;
+            int chance = Math.Min(100, step.CritPercent + extraCrit);
+            Critical = chance > 0 && random.Next(100) < chance;
+            activePower = (int)Math.Min(int.MaxValue, (long)step.Power * (100 + extraDamage) / 100);
             next = (index + 1) % stages.Length;
             expires = AttackTimingBrick.AddTime(nowMs, step.WindowMs);
             return true;
@@ -95,7 +99,7 @@ namespace TopXTop.Skill
 
         internal bool ApplyHit(CharacterState target, out int damage, out int perHit)
         {
-            return attack.TryStage(target, stages[Active].Power, Hits, Critical, out damage, out perHit);
+            return attack.TryStage(target, activePower, Hits, Critical, out damage, out perHit);
         }
 
         /// <summary>유효한 대상에 연계가 가능하거나 첫 단계 쿨이 끝났으면 true입니다. 검사만으로 연계를 소비하지 않습니다.</summary>

@@ -1,0 +1,2795 @@
+fileFormatVersion: 2
+guid: a05bc63a998f64d4ba0afcfad709f9dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3889970956170944154
+    second: Mage_Hero_Front_0
+  - first:
+      213: -5352162855476111740
+    second: Mage_Hero_Front_1
+  - first:
+      213: 883257874738267771
+    second: Mage_Hero_Front_2
+  - first:
+      213: -8966204482407309028
+    second: Mage_Hero_Front_3
+  - first:
+      213: -7373005312773488336
+    second: Mage_Hero_Front_4
+  - first:
+      213: 2827705048636428593
+    second: Mage_Hero_Front_5
+  - first:
+      213: 371553404961222713
+    second: Mage_Hero_Front_6
+  - first:
+      213: 5706814227986017819
+    second: Mage_Hero_Front_7
+  - first:
+      213: -4993841705885997428
+    second: Mage_Hero_Front_8
+  - first:
+      213: 5127954928442272804
+    second: Mage_Hero_Front_9
+  - first:
+      213: 55926242862763511
+    second: Mage_Hero_Front_10
+  - first:
+      213: 7475078055694745618
+    second: Mage_Hero_Front_11
+  - first:
+      213: -7765332115001431563
+    second: Mage_Hero_Front_12
+  - first:
+      213: 8121203113726327695
+    second: Mage_Hero_Front_13
+  - first:
+      213: -3145929658385618624
+    second: Mage_Hero_Front_14
+  - first:
+      213: 4276218529766391207
+    second: Mage_Hero_Front_15
+  - first:
+      213: -2948257505386809836
+    second: Mage_Hero_Front_16
+  - first:
+      213: -5648829710966870204
+    second: Mage_Hero_Front_17
+  - first:
+      213: 4703583612162276175
+    second: Mage_Hero_Front_18
+  - first:
+      213: 316848256233847259
+    second: Mage_Hero_Front_19
+  - first:
+      213: 1809646708929740181
+    second: Mage_Hero_Front_20
+  - first:
+      213: -7170979101006789154
+    second: Mage_Hero_Front_21
+  - first:
+      213: -6879147501186314450
+    second: Mage_Hero_Front_22
+  - first:
+      213: 3915058094482682264
+    second: Mage_Hero_Front_23
+  - first:
+      213: -2549487062974868447
+    second: Mage_Hero_Front_24
+  - first:
+      213: 8605262568514266757
+    second: Mage_Hero_Front_25
+  - first:
+      213: 3960484999365049652
+    second: Mage_Hero_Front_26
+  - first:
+      213: -4032435092958123855
+    second: Mage_Hero_Front_27
+  - first:
+      213: 1390725995916474481
+    second: Mage_Hero_Front_28
+  - first:
+      213: -2747149210898615340
+    second: Mage_Hero_Front_29
+  - first:
+      213: -4046406227358447222
+    second: Mage_Hero_Front_30
+  - first:
+      213: 8522505240601741254
+    second: Mage_Hero_Front_31
+  - first:
+      213: -4801097692203411449
+    second: Mage_Hero_Front_32
+  - first:
+      213: -6761747150340137409
+    second: Mage_Hero_Front_33
+  - first:
+      213: -289066740094134496
+    second: Mage_Hero_Front_34
+  - first:
+      213: -2012077358419202257
+    second: Mage_Hero_Front_35
+  - first:
+      213: -8159229502649209261
+    second: Mage_Hero_Front_36
+  - first:
+      213: 1788525034340470756
+    second: Mage_Hero_Front_37
+  - first:
+      213: -7895179486152844119
+    second: Mage_Hero_Front_38
+  - first:
+      213: -1399171041631232175
+    second: Mage_Hero_Front_39
+  - first:
+      213: 3781488315967702996
+    second: Mage_Hero_Front_40
+  - first:
+      213: -7886949813021060351
+    second: Mage_Hero_Front_41
+  - first:
+      213: -144769058376366694
+    second: Mage_Hero_Front_42
+  - first:
+      213: 6509757491638565995
+    second: Mage_Hero_Front_43
+  - first:
+      213: 6632453669486388649
+    second: Mage_Hero_Front_44
+  - first:
+      213: 5521135915324498116
+    second: Mage_Hero_Front_45
+  - first:
+      213: -2764915071715183953
+    second: Mage_Hero_Front_46
+  - first:
+      213: 7611665840736247948
+    second: Mage_Hero_Front_47
+  - first:
+      213: 3583313459385232389
+    second: Mage_Hero_Front_48
+  - first:
+      213: 154649719480666019
+    second: Mage_Hero_Front_49
+  - first:
+      213: 4402026603514830342
+    second: Mage_Hero_Front_50
+  - first:
+      213: 7991015150133866426
+    second: Mage_Hero_Front_51
+  - first:
+      213: 1489884867841332035
+    second: Mage_Hero_Front_52
+  - first:
+      213: 3827397949076285736
+    second: Mage_Hero_Front_53
+  - first:
+      213: -7732089742130109855
+    second: Mage_Hero_Front_54
+  - first:
+      213: 8304346632140831192
+    second: Mage_Hero_Front_55
+  - first:
+      213: 5402138772108485625
+    second: Mage_Hero_Front_56
+  - first:
+      213: 8384764994519346932
+    second: Mage_Hero_Front_57
+  - first:
+      213: -4473889342457555560
+    second: Mage_Hero_Front_58
+  - first:
+      213: 7821983406161392642
+    second: Mage_Hero_Front_59
+  - first:
+      213: -1064325919133793054
+    second: Mage_Hero_Front_60
+  - first:
+      213: -4070512902655089373
+    second: Mage_Hero_Front_61
+  - first:
+      213: 3933852202056614097
+    second: Mage_Hero_Front_62
+  - first:
+      213: 2895343042261234431
+    second: Mage_Hero_Front_63
+  - first:
+      213: 4978949174722557480
+    second: Mage_Hero_Front_64
+  - first:
+      213: 4357317978532610640
+    second: Mage_Hero_Front_65
+  - first:
+      213: -7791468831935521671
+    second: Mage_Hero_Front_66
+  - first:
+      213: 6188339521638745687
+    second: Mage_Hero_Front_67
+  - first:
+      213: 3716791292560904213
+    second: Mage_Hero_Front_68
+  - first:
+      213: -1651020478958811298
+    second: Mage_Hero_Front_69
+  - first:
+      213: 1557543869186943455
+    second: Mage_Hero_Front_70
+  - first:
+      213: 7854667828516009052
+    second: Mage_Hero_Front_71
+  - first:
+      213: -6791941273875080543
+    second: Mage_Hero_Front_72
+  - first:
+      213: 7940511042526063651
+    second: Mage_Hero_Front_73
+  - first:
+      213: -7265123889483724569
+    second: Mage_Hero_Front_74
+  - first:
+      213: -7749861102165445523
+    second: Mage_Hero_Front_75
+  - first:
+      213: 7636099771545829996
+    second: Mage_Hero_Front_76
+  - first:
+      213: -8121282145367933872
+    second: Mage_Hero_Front_77
+  - first:
+      213: -7928307638584637506
+    second: Mage_Hero_Front_78
+  - first:
+      213: 7144941911588463201
+    second: Mage_Hero_Front_79
+  - first:
+      213: -8253322666498348498
+    second: Mage_Hero_Front_80
+  - first:
+      213: -815624309364166833
+    second: Mage_Hero_Front_81
+  - first:
+      213: 3207089202297317016
+    second: Mage_Hero_Front_82
+  - first:
+      213: -5455856173529244140
+    second: Mage_Hero_Front_83
+  - first:
+      213: -6756963786775465376
+    second: Mage_Hero_Front_84
+  - first:
+      213: 306897811954755460
+    second: Mage_Hero_Front_85
+  - first:
+      213: -5878666644842381027
+    second: Mage_Hero_Front_86
+  - first:
+      213: -2374219740494513005
+    second: Mage_Hero_Front_87
+  - first:
+      213: 4057912454061179638
+    second: Mage_Hero_Front_88
+  - first:
+      213: 3926428135657135438
+    second: Mage_Hero_Front_89
+  - first:
+      213: 2029261808563906436
+    second: Mage_Hero_Front_90
+  - first:
+      213: -4088260510879116712
+    second: Mage_Hero_Front_91
+  - first:
+      213: -1891358792292649337
+    second: Mage_Hero_Front_92
+  - first:
+      213: -6578251556123658936
+    second: Mage_Hero_Front_93
+  - first:
+      213: 1661528711030351683
+    second: Mage_Hero_Front_94
+  - first:
+      213: 4218416606552013106
+    second: Mage_Hero_Front_95
+  - first:
+      213: 7309186349422501946
+    second: Mage_Hero_Front_96
+  - first:
+      213: -719055123200916813
+    second: Mage_Hero_Front_97
+  - first:
+      213: -3942047546231429384
+    second: Mage_Hero_Front_98
+  - first:
+      213: -106085850813811213
+    second: Mage_Hero_Front_99
+  - first:
+      213: 7276225827903311919
+    second: Mage_Hero_Front_100
+  - first:
+      213: -1325352537050780167
+    second: Mage_Hero_Front_101
+  - first:
+      213: -7005642206063504851
+    second: Mage_Hero_Front_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mage_Hero_Front_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 518
+        width: 42
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ed72589f3fbf530800000000000000
+      internalID: 3889970956170944154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_1
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 516
+        width: 42
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4865e4b6d3c49b5b0800000000000000
+      internalID: -5352162855476111740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_2
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 397
+        width: 63
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7647dc7b56f14c00800000000000000
+      internalID: 883257874738267771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_3
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 518
+        width: 42
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11e89a3784a19380800000000000000
+      internalID: -8966204482407309028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_4
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 618
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031811d5bb2dda990800000000000000
+      internalID: -7373005312773488336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_5
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 709
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1319d8982c60e3720800000000000000
+      internalID: 2827705048636428593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_6
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 616
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930fccd6ad5082500800000000000000
+      internalID: 371553404961222713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_7
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 711
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e604aed4da23f40800000000000000
+      internalID: 5706814227986017819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_8
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 617
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8662205d6f42bab0800000000000000
+      internalID: -4993841705885997428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_9
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 618
+        width: 42
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ce30e96d72a2740800000000000000
+      internalID: 5127954928442272804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_10
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 539
+        width: 42
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd057f1f90b6c000800000000000000
+      internalID: 55926242862763511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_11
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 617
+        width: 42
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210c00213efccb760800000000000000
+      internalID: 7475078055694745618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_12
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 538
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9286a759ffb3490800000000000000
+      internalID: -7765332115001431563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_13
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 537
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b3476343f44b070800000000000000
+      internalID: 8121203113726327695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_14
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 536
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0492f8fb4a96754d0800000000000000
+      internalID: -3145929658385618624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_15
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 497
+        width: 35
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad3ba0b81e285b30800000000000000
+      internalID: 4276218529766391207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_16
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 397
+        width: 36
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4163a0d5b6fa517d0800000000000000
+      internalID: -2948257505386809836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 397
+        width: 37
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fa5218e435b91b0800000000000000
+      internalID: -5648829710966870204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_18
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 438
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4bf746ef5c764140800000000000000
+      internalID: 4703583612162276175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_19
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 437
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd935807fcba56400800000000000000
+      internalID: 316848256233847259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 436
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d36b608182d1910800000000000000
+      internalID: 1809646708929740181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_21
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 382
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed58db840809b7c90800000000000000
+      internalID: -7170979101006789154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_22
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 438
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f06428bcb5880a0800000000000000
+      internalID: -6879147501186314450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_23
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 437
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89178a41894155630800000000000000
+      internalID: 3915058094482682264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_24
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 436
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124dde326076e9cd0800000000000000
+      internalID: -2549487062974868447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_25
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 395
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5862243a6b80c6770800000000000000
+      internalID: 8605262568514266757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_26
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 339
+        width: 33
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43dba659f1876f630800000000000000
+      internalID: 3960484999365049652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_27
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 387
+        width: 82
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b86960d5a9e908c0800000000000000
+      internalID: -4032435092958123855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_28
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 387
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b086cce9dc4310800000000000000
+      internalID: 1390725995916474481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_29
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 375
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3b463095a20e9d0800000000000000
+      internalID: -2747149210898615340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_30
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 378
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a890f5999f648d7c0800000000000000
+      internalID: -4046406227358447222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_31
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 368
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7c876bc55064670800000000000000
+      internalID: 8522505240601741254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_32
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 369
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708944416131f5db0800000000000000
+      internalID: -4801097692203411449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_33
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 360
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e57f2cac27922a0800000000000000
+      internalID: -6761747150340137409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_34
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 360
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0271f48d4570dfbf0800000000000000
+      internalID: -289066740094134496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_35
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 251
+        width: 58
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f21de8d4aa314e0800000000000000
+      internalID: -2012077358419202257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_36
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 338
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ee4bd2ff794ce80800000000000000
+      internalID: -8159229502649209261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_37
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 337
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4efc1cfea0e12d810800000000000000
+      internalID: 1788525034340470756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_38
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 336
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac98e97610be6290800000000000000
+      internalID: -7895179486152844119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_39
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 338
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f9e8bc955259ce0800000000000000
+      internalID: -1399171041631232175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_40
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 337
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d78b83969b8a7430800000000000000
+      internalID: 3781488315967702996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_41
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 251
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103db819eeceb8290800000000000000
+      internalID: -7886949813021060351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_42
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 242
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a954205fe4dadfdf0800000000000000
+      internalID: -144769058376366694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_43
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 242
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6cfd0fc2fd475a50800000000000000
+      internalID: 6509757491638565995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_44
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 233
+        width: 46
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5e8fed8753b0c50800000000000000
+      internalID: 6632453669486388649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_45
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 233
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0619ddcd30f9c40800000000000000
+      internalID: 5521135915324498116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_46
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 223
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2fa44346c01a9d0800000000000000
+      internalID: -2764915071715183953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_47
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 224
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c802f0af0c112a960800000000000000
+      internalID: 7611665840736247948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_48
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 212
+        width: 71
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c68892b9c7ab130800000000000000
+      internalID: 3583313459385232389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_49
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 215
+        width: 66
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7424ab91d652200800000000000000
+      internalID: 154649719480666019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_50
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 215
+        width: 66
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e125a7fd3271d30800000000000000
+      internalID: 4402026603514830342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_51
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 213
+        width: 65
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf6e7ad0f9c5ee60800000000000000
+      internalID: 7991015150133866426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_52
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 211
+        width: 69
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34399efb4622da410800000000000000
+      internalID: 1489884867841332035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_53
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 118
+        width: 141
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82920c00826ad1530800000000000000
+      internalID: 3827397949076285736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_54
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 141
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162a4ec885912b490800000000000000
+      internalID: -7732089742130109855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_55
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 146
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9377c7347fe3370800000000000000
+      internalID: 8304346632140831192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_56
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 151
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f324ea679048fa40800000000000000
+      internalID: 5402138772108485625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_57
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 157
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fea47f865bac5470800000000000000
+      internalID: 8384764994519346932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_58
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 147
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8955962c85d89e1c0800000000000000
+      internalID: -4473889342457555560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_59
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 154
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204ff3b17744d8c60800000000000000
+      internalID: 7821983406161392642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_60
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 16
+        width: 144
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e40ac03731ca31f0800000000000000
+      internalID: -1064325919133793054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_61
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 108
+        width: 83
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325699fd412a287c0800000000000000
+      internalID: -4070512902655089373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_62
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 137
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0097e3cb9d79630800000000000000
+      internalID: 3933852202056614097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_63
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 108
+        width: 79
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff231e028235e2820800000000000000
+      internalID: 2895343042261234431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_64
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 139
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826ff0215e7c81540800000000000000
+      internalID: 4978949174722557480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_65
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 132
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0520cdb8d9d487c30800000000000000
+      internalID: 4357317978532610640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_66
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 140
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c94f9d0642fd390800000000000000
+      internalID: -7791468831935521671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_67
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 133
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756c9c8f10661e550800000000000000
+      internalID: 6188339521638745687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_68
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 139
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5109b59fcf1b49330800000000000000
+      internalID: 3716791292560904213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_69
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 108
+        width: 79
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57c3c23f956619e0800000000000000
+      internalID: -1651020478958811298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_70
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 143
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9a9f495e18d9510800000000000000
+      internalID: 1557543869186943455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_71
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 133
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54b26336c2610d60800000000000000
+      internalID: 7854667828516009052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_72
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 128
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa9c5b856d2eb1a0800000000000000
+      internalID: -6791941273875080543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_73
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 135
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c25d8f8bc523e60800000000000000
+      internalID: 7940511042526063651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_74
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 142
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e84e1690581d2b90800000000000000
+      internalID: -7265123889483724569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_75
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 126
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64bfca5366f27490800000000000000
+      internalID: -7749861102165445523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_76
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 108
+        width: 79
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c624e60d840e8f960800000000000000
+      internalID: 7636099771545829996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_77
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 147
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c3f9ccae86b4f80800000000000000
+      internalID: -8121282145367933872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_78
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 139
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7852c653ef8f190800000000000000
+      internalID: -7928307638584637506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_79
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 130
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162e70520dee72360800000000000000
+      internalID: 7144941911588463201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_80
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 138
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2aafa643ce467d80800000000000000
+      internalID: -8253322666498348498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_81
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 145
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fec2213025ea4f0800000000000000
+      internalID: -815624309364166833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_82
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 133
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8962ce933aed18c20800000000000000
+      internalID: 3207089202297317016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_83
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eda2f67b7e844b0800000000000000
+      internalID: -5455856173529244140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_84
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 113
+        width: 71
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062f1116c317a32a0800000000000000
+      internalID: -6756963786775465376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_85
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 142
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48768e71fe1524400800000000000000
+      internalID: 306897811954755460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_86
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 132
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d118b3145d7ca6ea0800000000000000
+      internalID: -5878666644842381027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_87
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 125
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cba15a9b31d0fd0800000000000000
+      internalID: -2374219740494513005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_88
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 140
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f243f190e9905830800000000000000
+      internalID: 4057912454061179638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_89
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 145
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d51f516997d7630800000000000000
+      internalID: 3926428135657135438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_90
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 133
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487e7b70dd2692c10800000000000000
+      internalID: 2029261808563906436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_91
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 118
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8521bc3d9b49347c0800000000000000
+      internalID: -4088260510879116712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_92
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 118
+        width: 84
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786b592033b80c5e0800000000000000
+      internalID: -1891358792292649337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_93
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 135
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845b612101b55b4a0800000000000000
+      internalID: -6578251556123658936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_94
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 115
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347a31d3f8fee0710800000000000000
+      internalID: 1661528711030351683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_95
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 117
+        width: 123
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2393424bd83da8a30800000000000000
+      internalID: 4218416606552013106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_96
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 17
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30667252427f6560800000000000000
+      internalID: 7309186349422501946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_97
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 18
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b24fa7dc276506f0800000000000000
+      internalID: -719055123200916813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_98
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 17
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6ec2f74a80b49c0800000000000000
+      internalID: -3942047546231429384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_99
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 18
+        width: 42
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f53c821b7b178ef0800000000000000
+      internalID: -106085850813811213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_100
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 16
+        width: 42
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2013b1e6d85af460800000000000000
+      internalID: 7276225827903311919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_101
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 14
+        width: 42
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdeceab3e66b9de0800000000000000
+      internalID: -1325352537050780167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Hero_Front_102
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 9
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22d914f785f6ce90800000000000000
+      internalID: -7005642206063504851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mage_Hero_Front_0: 3889970956170944154
+      Mage_Hero_Front_1: -5352162855476111740
+      Mage_Hero_Front_10: 55926242862763511
+      Mage_Hero_Front_100: 7276225827903311919
+      Mage_Hero_Front_101: -1325352537050780167
+      Mage_Hero_Front_102: -7005642206063504851
+      Mage_Hero_Front_11: 7475078055694745618
+      Mage_Hero_Front_12: -7765332115001431563
+      Mage_Hero_Front_13: 8121203113726327695
+      Mage_Hero_Front_14: -3145929658385618624
+      Mage_Hero_Front_15: 4276218529766391207
+      Mage_Hero_Front_16: -2948257505386809836
+      Mage_Hero_Front_17: -5648829710966870204
+      Mage_Hero_Front_18: 4703583612162276175
+      Mage_Hero_Front_19: 316848256233847259
+      Mage_Hero_Front_2: 883257874738267771
+      Mage_Hero_Front_20: 1809646708929740181
+      Mage_Hero_Front_21: -7170979101006789154
+      Mage_Hero_Front_22: -6879147501186314450
+      Mage_Hero_Front_23: 3915058094482682264
+      Mage_Hero_Front_24: -2549487062974868447
+      Mage_Hero_Front_25: 8605262568514266757
+      Mage_Hero_Front_26: 3960484999365049652
+      Mage_Hero_Front_27: -4032435092958123855
+      Mage_Hero_Front_28: 1390725995916474481
+      Mage_Hero_Front_29: -2747149210898615340
+      Mage_Hero_Front_3: -8966204482407309028
+      Mage_Hero_Front_30: -4046406227358447222
+      Mage_Hero_Front_31: 8522505240601741254
+      Mage_Hero_Front_32: -4801097692203411449
+      Mage_Hero_Front_33: -6761747150340137409
+      Mage_Hero_Front_34: -289066740094134496
+      Mage_Hero_Front_35: -2012077358419202257
+      Mage_Hero_Front_36: -8159229502649209261
+      Mage_Hero_Front_37: 1788525034340470756
+      Mage_Hero_Front_38: -7895179486152844119
+      Mage_Hero_Front_39: -1399171041631232175
+      Mage_Hero_Front_4: -7373005312773488336
+      Mage_Hero_Front_40: 3781488315967702996
+      Mage_Hero_Front_41: -7886949813021060351
+      Mage_Hero_Front_42: -144769058376366694
+      Mage_Hero_Front_43: 6509757491638565995
+      Mage_Hero_Front_44: 6632453669486388649
+      Mage_Hero_Front_45: 5521135915324498116
+      Mage_Hero_Front_46: -2764915071715183953
+      Mage_Hero_Front_47: 7611665840736247948
+      Mage_Hero_Front_48: 3583313459385232389
+      Mage_Hero_Front_49: 154649719480666019
+      Mage_Hero_Front_5: 2827705048636428593
+      Mage_Hero_Front_50: 4402026603514830342
+      Mage_Hero_Front_51: 7991015150133866426
+      Mage_Hero_Front_52: 1489884867841332035
+      Mage_Hero_Front_53: 3827397949076285736
+      Mage_Hero_Front_54: -7732089742130109855
+      Mage_Hero_Front_55: 8304346632140831192
+      Mage_Hero_Front_56: 5402138772108485625
+      Mage_Hero_Front_57: 8384764994519346932
+      Mage_Hero_Front_58: -4473889342457555560
+      Mage_Hero_Front_59: 7821983406161392642
+      Mage_Hero_Front_6: 371553404961222713
+      Mage_Hero_Front_60: -1064325919133793054
+      Mage_Hero_Front_61: -4070512902655089373
+      Mage_Hero_Front_62: 3933852202056614097
+      Mage_Hero_Front_63: 2895343042261234431
+      Mage_Hero_Front_64: 4978949174722557480
+      Mage_Hero_Front_65: 4357317978532610640
+      Mage_Hero_Front_66: -7791468831935521671
+      Mage_Hero_Front_67: 6188339521638745687
+      Mage_Hero_Front_68: 3716791292560904213
+      Mage_Hero_Front_69: -1651020478958811298
+      Mage_Hero_Front_7: 5706814227986017819
+      Mage_Hero_Front_70: 1557543869186943455
+      Mage_Hero_Front_71: 7854667828516009052
+      Mage_Hero_Front_72: -6791941273875080543
+      Mage_Hero_Front_73: 7940511042526063651
+      Mage_Hero_Front_74: -7265123889483724569
+      Mage_Hero_Front_75: -7749861102165445523
+      Mage_Hero_Front_76: 7636099771545829996
+      Mage_Hero_Front_77: -8121282145367933872
+      Mage_Hero_Front_78: -7928307638584637506
+      Mage_Hero_Front_79: 7144941911588463201
+      Mage_Hero_Front_8: -4993841705885997428
+      Mage_Hero_Front_80: -8253322666498348498
+      Mage_Hero_Front_81: -815624309364166833
+      Mage_Hero_Front_82: 3207089202297317016
+      Mage_Hero_Front_83: -5455856173529244140
+      Mage_Hero_Front_84: -6756963786775465376
+      Mage_Hero_Front_85: 306897811954755460
+      Mage_Hero_Front_86: -5878666644842381027
+      Mage_Hero_Front_87: -2374219740494513005
+      Mage_Hero_Front_88: 4057912454061179638
+      Mage_Hero_Front_89: 3926428135657135438
+      Mage_Hero_Front_9: 5127954928442272804
+      Mage_Hero_Front_90: 2029261808563906436
+      Mage_Hero_Front_91: -4088260510879116712
+      Mage_Hero_Front_92: -1891358792292649337
+      Mage_Hero_Front_93: -6578251556123658936
+      Mage_Hero_Front_94: 1661528711030351683
+      Mage_Hero_Front_95: 4218416606552013106
+      Mage_Hero_Front_96: 7309186349422501946
+      Mage_Hero_Front_97: -719055123200916813
+      Mage_Hero_Front_98: -3942047546231429384
+      Mage_Hero_Front_99: -106085850813811213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

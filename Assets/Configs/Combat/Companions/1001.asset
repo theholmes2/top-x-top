@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ca5a333075f3cb43bba44aa179dc1dd, type: 3}
+  m_Name: 1001
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Combat.CompanionConfig
+  Id: 1001
+  Name: "\uC232\uC9C0\uAE30"
+  Grade: 0
+  Effect: 0
+  BaseBonus: 4
+  BonusStep: 1
+  Skill: "\uC18D\uC0AC"
+  CooldownMs: 8000
+  Contact: 61
+  Cast: 40
+  FadeMs: 200
+  Radius: 0.52
+  FallbackDistance: 0.6
+  Power: 1530
+  Layers:
+  - {fileID: 2800000, guid: 3e128aaf360f5134e901ca686ef025c8, type: 3}
+  - {fileID: 2800000, guid: d58baef5425f17042a3df012748044df, type: 3}
+  - {fileID: 2800000, guid: 84a0869ba68170f43ad7b252928ec976, type: 3}
+  PortraitFrame: 16
+  FirstPixel: 1
+  Segments:
+  - Front: 1
+    Start: 40
+    End: 66
+    FixedSize: {x: 0, y: 0}
+    Travel: 9
+  - Front: 1
+    Start: 67
+    End: 79
+    FixedSize: {x: 76, y: 100}
+    Travel: 0

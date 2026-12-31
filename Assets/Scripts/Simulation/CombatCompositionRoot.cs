@@ -65,6 +65,8 @@ namespace TopXTop.Simulation
         private SkillCatalogConfig skillCatalog;
         /// <summary>조력자 시트와 공격 수치입니다.</summary>
         [SerializeField] private PartyConfig partyConfig;
+        /// <summary>집에서 열 수 있는 조력자 도감과 뽑기 화면입니다.</summary>
+        [SerializeField] private CompanionView companions;
         /// <summary>현재 출격과 재사용 대기를 표시합니다.</summary>
         [SerializeField] private TMPro.TMP_Text partyStatus;
         /// <summary>스킬 버튼과 시험용 자동·대시 스위치입니다.</summary>
@@ -299,19 +301,50 @@ namespace TopXTop.Simulation
             var entries = new List<SkillEntry>();
             var attack = new AttackBrick(player);
             builder.RegisterInstance(attack);
-            if (!partyConfig || !partyStatus || partyConfig.Members == null ||
-                Array.Exists(partyConfig.Members, m => m == null || m.FadeMs < 0 || m.Layers == null || m.Layers.Length != 3 ||
-                    Array.Exists(m.Layers, t => !t || t.width != 1600 || t.height != 800)))
+            if (!companions || !companions.Dim || !partyConfig || !partyStatus || !partyConfig.Catalog ||
+                partyConfig.Catalog.Entries == null || partyConfig.DimMs < 1 || !(partyConfig.DimAlpha >= 0 && partyConfig.DimAlpha <= .5f))
             {
-                throw new InvalidOperationException("조력자 시트와 전투 표시 연결을 확인하세요.");
+                throw new InvalidOperationException("조력자 목록과 감광, 전투 표시 연결을 확인하세요.");
             }
-            var party = new PartyBrick(location, Array.ConvertAll(partyConfig.Members,
-                m => (m.CooldownMs, m.Contact, m.Power, m.Cast, m.Radius, m.FallbackDistance)));
+            var members = partyConfig.Catalog.Entries;
+            var definitions = new Dictionary<int, CompanionConfig>();
+            foreach (var m in members)
+            {
+                if (!m || !definitions.TryAdd(m.Id, m) || string.IsNullOrWhiteSpace(m.Name) ||
+                    m.FadeMs < 0 || m.Layers == null || m.Layers.Length != 3 ||
+                    Array.Exists(m.Layers, t => !t || t.width != 1600 || t.height != 800) ||
+                    m.Segments == null || Array.Exists(m.Segments, segment =>
+                        segment.Start < 0 || segment.End >= PartyBrick.Frames || segment.End < segment.Start ||
+                        segment.Travel < 0 || (uint)segment.FixedSize.x > 160 || (uint)segment.FixedSize.y > 100))
+                {
+                    throw new InvalidOperationException($"조력자 {m}의 ID와 전투 시트를 확인하세요.");
+                }
+            }
+            ICompanionRoster roster = new CompanionRosterBrick(location,
+                Array.ConvertAll(members, m => (m.Id, m.Grade)),
+                partyConfig.TestGems, partyConfig.DrawPrice, partyConfig.DuplicatePieces,
+                partyConfig.StarCosts, new System.Random(), partyConfig.GradeWeights,
+                partyConfig.LegendaryAt, partyConfig.TicketCost, partyConfig.MaterialCost);
+            builder.RegisterInstance<ICompanionRoster>(roster);
+            var effects = Array.ConvertAll(members, m => (m.Effect, m.BaseBonus, m.BonusStep));
+            var party = new PartyBrick(location, roster, effects, partyConfig.PowerStepPercent,
+                Array.ConvertAll(members, m =>
+                    (m.CooldownMs, m.Contact, m.Power, m.Cast, m.Radius, m.FallbackDistance)));
+            builder.RegisterInstance<IReadOnlyDictionary<int, CompanionConfig>>(definitions);
             builder.RegisterInstance(party);
             builder.RegisterDisposeCallback(_ => party.Dispose());
-            builder.Register<PartyViewModel>(Lifetime.Scoped);
+            builder.Register(scope => new PartyViewModel(party, scope.Resolve<ICompanionRoster>()), Lifetime.Scoped);
+            builder.RegisterBuildCallback(scope => companions.Bind(scope.Resolve<PartyViewModel>(), definitions));
+            builder.RegisterDisposeCallback(_ =>
+            {
+                if (companions)
+                {
+                    companions.Unbind();
+                }
+            });
             builder.Register<SupportGlue>(Lifetime.Scoped)
                 .WithParameter(partyConfig)
+                .WithParameter(companions.Dim)
                 .WithParameter(playerAnimation)
                 .WithParameter(battleCamera.WorldCamera)
                 .WithParameter<TMPro.TMP_Text>(partyStatus);
@@ -502,7 +535,7 @@ namespace TopXTop.Simulation
                 scope.Resolve<DifficultySelectionViewModel>(),
                 byId,
                 catalogConfig,
-                weaponConfig, scope.Resolve<PartyViewModel>(), partyConfig));
+                weaponConfig, scope.Resolve<PartyViewModel>(), scope.Resolve<IReadOnlyDictionary<int, CompanionConfig>>()));
             builder.RegisterDisposeCallback(_ =>
             {
                 if (cityPopup)

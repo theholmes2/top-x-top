@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6a35381827daa47ade3ccc9aa9452b, type: 3}
+  m_Name: CompanionCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::TopXTop.Combat.CompanionCatalogConfig
+  Entries:
+  - {fileID: 11400000, guid: 3e187c77d519df748be112421a3cddff, type: 2}
+  - {fileID: 11400000, guid: e926fd112433fba49ab8138652c67ffd, type: 2}
+  - {fileID: 11400000, guid: d88c8acea42504e46bb7a54a383bc5b3, type: 2}
+  - {fileID: 11400000, guid: d83097e191fd5a946ae50476b4939797, type: 2}
+  - {fileID: 11400000, guid: 59f65946bba58524eb696ae4864e4f75, type: 2}
+  - {fileID: 11400000, guid: 1670ca66c511f9242a997429384bb39c, type: 2}
+  - {fileID: 11400000, guid: 5458152a7c7c25149be24a2f688ce017, type: 2}
+  - {fileID: 11400000, guid: 8b30b1734543aba479dbb6c3fdb0b371, type: 2}
+  - {fileID: 11400000, guid: 85aea0c01261a714d84ddf8e7c79f6dd, type: 2}
+  - {fileID: 11400000, guid: 7549dd761bd582e4a9735246cfd0a9f8, type: 2}
+  - {fileID: 11400000, guid: cc2fb920c4fbec2409c6764598470d4e, type: 2}
+  - {fileID: 11400000, guid: 934930865412de444b84b41498dc09eb, type: 2}

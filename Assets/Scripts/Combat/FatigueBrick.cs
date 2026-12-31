@@ -42,7 +42,7 @@ namespace TopXTop.Combat
         }
 
         /// <summary>동일한 적이 살아 있는 동안만 호출합니다. 프레임이 밀려도 한 번만 적중합니다.</summary>
-        internal AttackStep Advance(long now)
+        internal AttackStep Advance(long now, int reduction = 0)
         {
             if (nextHitAtMs < 0)
             {
@@ -50,7 +50,7 @@ namespace TopXTop.Combat
             }
             if (now >= nextHitAtMs)
             {
-                Points = Math.Min(100f, Points + gainPerHit);
+                Points = Math.Min(100f, Points + gainPerHit * ((100 - reduction) / 100f));
                 nextHitAtMs = AttackTimingBrick.AddTime(now, AttackIntervalMs);
                 swingStarted = false;
                 return AttackStep.Hit;

@@ -1,0 +1,2249 @@
+fileFormatVersion: 2
+guid: c9440d12962794945a0e142c0a59e645
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2780473996351527099
+    second: Archer_Hero_Front_0
+  - first:
+      213: 6424249735805282364
+    second: Archer_Hero_Front_1
+  - first:
+      213: -5515891269960408070
+    second: Archer_Hero_Front_2
+  - first:
+      213: -7421980775551858532
+    second: Archer_Hero_Front_3
+  - first:
+      213: -4582201982875287419
+    second: Archer_Hero_Front_4
+  - first:
+      213: -8885785544944769349
+    second: Archer_Hero_Front_5
+  - first:
+      213: -9091727372280631086
+    second: Archer_Hero_Front_6
+  - first:
+      213: -8759695368416718577
+    second: Archer_Hero_Front_7
+  - first:
+      213: 410744702378851637
+    second: Archer_Hero_Front_8
+  - first:
+      213: -4157386809004355996
+    second: Archer_Hero_Front_9
+  - first:
+      213: 5347219247830963070
+    second: Archer_Hero_Front_10
+  - first:
+      213: -3197918880789287633
+    second: Archer_Hero_Front_11
+  - first:
+      213: -7443568842878545247
+    second: Archer_Hero_Front_12
+  - first:
+      213: -4290593557558138693
+    second: Archer_Hero_Front_13
+  - first:
+      213: -6452034395232977571
+    second: Archer_Hero_Front_14
+  - first:
+      213: -7045459477121623254
+    second: Archer_Hero_Front_15
+  - first:
+      213: 4161434471137670327
+    second: Archer_Hero_Front_16
+  - first:
+      213: -5031655692589941159
+    second: Archer_Hero_Front_17
+  - first:
+      213: -2364146630677313434
+    second: Archer_Hero_Front_18
+  - first:
+      213: 6790860097438887619
+    second: Archer_Hero_Front_19
+  - first:
+      213: -285392886158089227
+    second: Archer_Hero_Front_20
+  - first:
+      213: -3523028660762656188
+    second: Archer_Hero_Front_21
+  - first:
+      213: -2910146082908305063
+    second: Archer_Hero_Front_22
+  - first:
+      213: 484203430053727254
+    second: Archer_Hero_Front_23
+  - first:
+      213: -1643109708055591614
+    second: Archer_Hero_Front_24
+  - first:
+      213: 51031355643671931
+    second: Archer_Hero_Front_25
+  - first:
+      213: 1197592537749028574
+    second: Archer_Hero_Front_26
+  - first:
+      213: 8154144109938346834
+    second: Archer_Hero_Front_27
+  - first:
+      213: -2037264836588387691
+    second: Archer_Hero_Front_28
+  - first:
+      213: -6351978397291182270
+    second: Archer_Hero_Front_29
+  - first:
+      213: 6342878535685405729
+    second: Archer_Hero_Front_30
+  - first:
+      213: 3183207489001285174
+    second: Archer_Hero_Front_31
+  - first:
+      213: -8400918531269916920
+    second: Archer_Hero_Front_32
+  - first:
+      213: -3284203843612693823
+    second: Archer_Hero_Front_33
+  - first:
+      213: -812130218679920136
+    second: Archer_Hero_Front_34
+  - first:
+      213: 5891956479220143068
+    second: Archer_Hero_Front_35
+  - first:
+      213: 241093830025321880
+    second: Archer_Hero_Front_36
+  - first:
+      213: 7973505653794864243
+    second: Archer_Hero_Front_37
+  - first:
+      213: -738875469391475334
+    second: Archer_Hero_Front_38
+  - first:
+      213: -5631604669201458713
+    second: Archer_Hero_Front_39
+  - first:
+      213: 9021722131399525319
+    second: Archer_Hero_Front_40
+  - first:
+      213: 5853137866755072466
+    second: Archer_Hero_Front_41
+  - first:
+      213: -6211059067198456840
+    second: Archer_Hero_Front_42
+  - first:
+      213: -935322244002817446
+    second: Archer_Hero_Front_43
+  - first:
+      213: 950664987908756321
+    second: Archer_Hero_Front_44
+  - first:
+      213: 8660613259554908910
+    second: Archer_Hero_Front_45
+  - first:
+      213: -5774107154710343367
+    second: Archer_Hero_Front_46
+  - first:
+      213: 7983035145423443082
+    second: Archer_Hero_Front_47
+  - first:
+      213: -3479776728946318059
+    second: Archer_Hero_Front_48
+  - first:
+      213: -3311908377344153118
+    second: Archer_Hero_Front_49
+  - first:
+      213: 1858815378568360415
+    second: Archer_Hero_Front_50
+  - first:
+      213: 6150419964876226555
+    second: Archer_Hero_Front_51
+  - first:
+      213: 993860809268680008
+    second: Archer_Hero_Front_52
+  - first:
+      213: 4416631985351709266
+    second: Archer_Hero_Front_53
+  - first:
+      213: 3891321321961908929
+    second: Archer_Hero_Front_54
+  - first:
+      213: 4737056713201111868
+    second: Archer_Hero_Front_55
+  - first:
+      213: -7517830611545010434
+    second: Archer_Hero_Front_56
+  - first:
+      213: 3970806015880644925
+    second: Archer_Hero_Front_57
+  - first:
+      213: 5296521598962723261
+    second: Archer_Hero_Front_58
+  - first:
+      213: 2282407724100942222
+    second: Archer_Hero_Front_59
+  - first:
+      213: 4803881090032369976
+    second: Archer_Hero_Front_60
+  - first:
+      213: 8348845677412504741
+    second: Archer_Hero_Front_61
+  - first:
+      213: 7372936539755536331
+    second: Archer_Hero_Front_62
+  - first:
+      213: -4932850305238018736
+    second: Archer_Hero_Front_63
+  - first:
+      213: 8034899041025973669
+    second: Archer_Hero_Front_64
+  - first:
+      213: -367928363246218514
+    second: Archer_Hero_Front_65
+  - first:
+      213: 697272888799051770
+    second: Archer_Hero_Front_66
+  - first:
+      213: 5345646161615913218
+    second: Archer_Hero_Front_67
+  - first:
+      213: -2265294758198979329
+    second: Archer_Hero_Front_68
+  - first:
+      213: 404164406543270490
+    second: Archer_Hero_Front_69
+  - first:
+      213: -3342657695339852786
+    second: Archer_Hero_Front_70
+  - first:
+      213: 5756374931998918216
+    second: Archer_Hero_Front_71
+  - first:
+      213: -6574995409877055978
+    second: Archer_Hero_Front_72
+  - first:
+      213: -5538974994970497825
+    second: Archer_Hero_Front_73
+  - first:
+      213: -7099745396685029440
+    second: Archer_Hero_Front_74
+  - first:
+      213: -6675953365730155070
+    second: Archer_Hero_Front_75
+  - first:
+      213: -315449120818325872
+    second: Archer_Hero_Front_76
+  - first:
+      213: -1143102385784477150
+    second: Archer_Hero_Front_77
+  - first:
+      213: -7919364882267913646
+    second: Archer_Hero_Front_78
+  - first:
+      213: 8677805652159096564
+    second: Archer_Hero_Front_79
+  - first:
+      213: -5286361088360376904
+    second: Archer_Hero_Front_80
+  - first:
+      213: -3183221108959570086
+    second: Archer_Hero_Front_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Archer_Hero_Front_0
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 437
+        width: 207
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb85ebb3e5a369620800000000000000
+      internalID: 2780473996351527099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_1
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 716
+        width: 173
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38221bf815872950800000000000000
+      internalID: 6424249735805282364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_2
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 443
+        width: 195
+        height: 278
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3e45a4d1e9373b0800000000000000
+      internalID: -5515891269960408070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_3
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 337
+        width: 29
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c980477dec3dff890800000000000000
+      internalID: -7421980775551858532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_4
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 434
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580c0a9f29fb860c0800000000000000
+      internalID: -4582201982875287419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_5
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 435
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6244330295fa480800000000000000
+      internalID: -8885785544944769349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_6
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 438
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0748cff12b3d180800000000000000
+      internalID: -9091727372280631086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_7
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 440
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0113e8297f4f6680800000000000000
+      internalID: -8759695368416718577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_8
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 441
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d3aae612243b500800000000000000
+      internalID: 410744702378851637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_9
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 442
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e866759befd46c0800000000000000
+      internalID: -4157386809004355996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_10
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 442
+        width: 31
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73981b3393253a40800000000000000
+      internalID: 5347219247830963070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_11
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 372
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d2a02a8b5be93d0800000000000000
+      internalID: -3197918880789287633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_12
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 379
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a21f0b339123b890800000000000000
+      internalID: -7443568842878545247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_13
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 386
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8ea2654efb474c0800000000000000
+      internalID: -4290593557558138693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_14
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 393
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d3981e6e4c576a0800000000000000
+      internalID: -6452034395232977571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_15
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 346
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b91ca1fef793e90800000000000000
+      internalID: -7045459477121623254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_16
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 351
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4f9307a9260c930800000000000000
+      internalID: 4161434471137670327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_17
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 358
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95eba137ec7fb2ab0800000000000000
+      internalID: -5031655692589941159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_18
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 365
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668ca894a2dd03fd0800000000000000
+      internalID: -2364146630677313434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_19
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 344
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce2833774bfd3e50800000000000000
+      internalID: 6790860097438887619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_20
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 295
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3af1f9ea41a0cf0800000000000000
+      internalID: -285392886158089227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 295
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442c8bd4910bb1fc0800000000000000
+      internalID: -3523028660762656188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_22
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 285
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95981c36e851d97d0800000000000000
+      internalID: -2910146082908305063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_23
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 285
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cc067447c38b600800000000000000
+      internalID: 484203430053727254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_24
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 288
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245c9541d608239e0800000000000000
+      internalID: -1643109708055591614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_25
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 292
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b753c816fbc45b000800000000000000
+      internalID: 51031355643671931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_26
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 275
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede70366114be9010800000000000000
+      internalID: 1197592537749028574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_27
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 275
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b08309dd6592170800000000000000
+      internalID: 8154144109938346834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_28
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 278
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59241cdcc6e2ab3e0800000000000000
+      internalID: -2037264836588387691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_29
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 265
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24701884d4d39d7a0800000000000000
+      internalID: -6351978397291182270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_30
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 286
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c7af41c6e660850800000000000000
+      internalID: 6342878535685405729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_31
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 288
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636e84c88560d2c20800000000000000
+      internalID: 3183207489001285174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_32
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 268
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80709a41b11f96b80800000000000000
+      internalID: -8400918531269916920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_33
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 255
+        width: 28
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca2e73310a2c62d0800000000000000
+      internalID: -3284203843612693823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_34
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 276
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f919347edbbab4f0800000000000000
+      internalID: -812130218679920136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_35
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 278
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd35aff633f64c150800000000000000
+      internalID: 5891956479220143068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_36
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 245
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d9230af89885300800000000000000
+      internalID: 241093830025321880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_37
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 266
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cf20d852597ae60800000000000000
+      internalID: 7973505653794864243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_38
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 268
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7dcba1ecacfeb5f0800000000000000
+      internalID: -738875469391475334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_39
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 235
+        width: 39
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9d0d0146588d1b0800000000000000
+      internalID: -5631604669201458713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_40
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 256
+        width: 36
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c34958ba78933d70800000000000000
+      internalID: 9021722131399525319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_41
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 258
+        width: 31
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1e259e0e58a3150800000000000000
+      internalID: 5853137866755072466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_42
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 242
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbbaac9fa2edc9a0800000000000000
+      internalID: -6211059067198456840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_43
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 246
+        width: 44
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ad0b7ef511503f0800000000000000
+      internalID: -935322244002817446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_44
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 225
+        width: 47
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163d3b805c0713d00800000000000000
+      internalID: 950664987908756321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_45
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 232
+        width: 45
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeaeec8afdda03870800000000000000
+      internalID: 8660613259554908910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_46
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 236
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931d274a2204edfa0800000000000000
+      internalID: -5774107154710343367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_47
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 215
+        width: 53
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a845c683b2079ce60800000000000000
+      internalID: 7983035145423443082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_48
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 265
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515eb7d608955bfc0800000000000000
+      internalID: -3479776728946318059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_49
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 255
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9e2c7c0ecb902d0800000000000000
+      internalID: -3311908377344153118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_50
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 258
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1b9960db6dbc910800000000000000
+      internalID: 1858815378568360415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_51
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 245
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfffae92f5eaa5550800000000000000
+      internalID: 6150419964876226555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_52
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 238
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84554ace327eacd00800000000000000
+      internalID: 993860809268680008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_53
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 235
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252548ee3670b4d30800000000000000
+      internalID: 4416631985351709266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_54
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 225
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca617e0020c00630800000000000000
+      internalID: 3891321321961908929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_55
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 228
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c335b3f8bf76db140800000000000000
+      internalID: 4737056713201111868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_56
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 215
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe4d45d3ec4ba790800000000000000
+      internalID: -7517830611545010434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_57
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 115
+        width: 46
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39cc8088032b1730800000000000000
+      internalID: 3970806015880644925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_58
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 126
+        width: 52
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db96b530556018940800000000000000
+      internalID: 5296521598962723261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_59
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 115
+        width: 54
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89f4ab7bbdbcaf10800000000000000
+      internalID: 2282407724100942222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_60
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 114
+        width: 47
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831889a3660daa240800000000000000
+      internalID: 4803881090032369976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_61
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 114
+        width: 56
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a45ab6d8ee0dd370800000000000000
+      internalID: 8348845677412504741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_62
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 113
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf50ab28bee15660800000000000000
+      internalID: 7372936539755536331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_63
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 118
+        width: 54
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0555c1268cefa8bb0800000000000000
+      internalID: -4932850305238018736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_64
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 114
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adda7a6b12b18f60800000000000000
+      internalID: 8034899041025973669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_65
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 113
+        width: 54
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee21bed5a1bd4eaf0800000000000000
+      internalID: -367928363246218514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_66
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 114
+        width: 53
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affb0608ff53da900800000000000000
+      internalID: 697272888799051770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_67
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 113
+        width: 62
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2010c0e8cdc8f2a40800000000000000
+      internalID: 5345646161615913218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_68
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 113
+        width: 51
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4def16b6e0090e0800000000000000
+      internalID: -2265294758198979329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_69
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 16
+        width: 102
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a524edae261eb9500800000000000000
+      internalID: 404164406543270490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_70
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 113
+        width: 78
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0cca87498e7c91d0800000000000000
+      internalID: -3342657695339852786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_71
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 113
+        width: 82
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84642c78080c2ef40800000000000000
+      internalID: 5756374931998918216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_72
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 116
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6164472b28ce0c4a0800000000000000
+      internalID: -6574995409877055978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_73
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 113
+        width: 75
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc230db69b9123b0800000000000000
+      internalID: -5538974994970497825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_74
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 116
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cfbfd28d23a87d90800000000000000
+      internalID: -7099745396685029440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_75
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 113
+        width: 75
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5a49ad8cf3a53a0800000000000000
+      internalID: -6675953365730155070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_76
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 116
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0961ae822bc4f9bf0800000000000000
+      internalID: -315449120818325872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_77
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 113
+        width: 80
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a2a61cf62e220f0800000000000000
+      internalID: -1143102385784477150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_78
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 13
+        width: 113
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252c7b12993c81290800000000000000
+      internalID: -7919364882267913646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_79
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 13
+        width: 114
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6e1de7342cd6870800000000000000
+      internalID: 8677805652159096564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_80
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b515d5399213a6b0800000000000000
+      internalID: -5286361088360376904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archer_Hero_Front_81
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 13
+        width: 187
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5790fe444de2d3d0800000000000000
+      internalID: -3183221108959570086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Archer_Hero_Front_0: 2780473996351527099
+      Archer_Hero_Front_1: 6424249735805282364
+      Archer_Hero_Front_10: 5347219247830963070
+      Archer_Hero_Front_11: -3197918880789287633
+      Archer_Hero_Front_12: -7443568842878545247
+      Archer_Hero_Front_13: -4290593557558138693
+      Archer_Hero_Front_14: -6452034395232977571
+      Archer_Hero_Front_15: -7045459477121623254
+      Archer_Hero_Front_16: 4161434471137670327
+      Archer_Hero_Front_17: -5031655692589941159
+      Archer_Hero_Front_18: -2364146630677313434
+      Archer_Hero_Front_19: 6790860097438887619
+      Archer_Hero_Front_2: -5515891269960408070
+      Archer_Hero_Front_20: -285392886158089227
+      Archer_Hero_Front_21: -3523028660762656188
+      Archer_Hero_Front_22: -2910146082908305063
+      Archer_Hero_Front_23: 484203430053727254
+      Archer_Hero_Front_24: -1643109708055591614
+      Archer_Hero_Front_25: 51031355643671931
+      Archer_Hero_Front_26: 1197592537749028574
+      Archer_Hero_Front_27: 8154144109938346834
+      Archer_Hero_Front_28: -2037264836588387691
+      Archer_Hero_Front_29: -6351978397291182270
+      Archer_Hero_Front_3: -7421980775551858532
+      Archer_Hero_Front_30: 6342878535685405729
+      Archer_Hero_Front_31: 3183207489001285174
+      Archer_Hero_Front_32: -8400918531269916920
+      Archer_Hero_Front_33: -3284203843612693823
+      Archer_Hero_Front_34: -812130218679920136
+      Archer_Hero_Front_35: 5891956479220143068
+      Archer_Hero_Front_36: 241093830025321880
+      Archer_Hero_Front_37: 7973505653794864243
+      Archer_Hero_Front_38: -738875469391475334
+      Archer_Hero_Front_39: -5631604669201458713
+      Archer_Hero_Front_4: -4582201982875287419
+      Archer_Hero_Front_40: 9021722131399525319
+      Archer_Hero_Front_41: 5853137866755072466
+      Archer_Hero_Front_42: -6211059067198456840
+      Archer_Hero_Front_43: -935322244002817446
+      Archer_Hero_Front_44: 950664987908756321
+      Archer_Hero_Front_45: 8660613259554908910
+      Archer_Hero_Front_46: -5774107154710343367
+      Archer_Hero_Front_47: 7983035145423443082
+      Archer_Hero_Front_48: -3479776728946318059
+      Archer_Hero_Front_49: -3311908377344153118
+      Archer_Hero_Front_5: -8885785544944769349
+      Archer_Hero_Front_50: 1858815378568360415
+      Archer_Hero_Front_51: 6150419964876226555
+      Archer_Hero_Front_52: 993860809268680008
+      Archer_Hero_Front_53: 4416631985351709266
+      Archer_Hero_Front_54: 3891321321961908929
+      Archer_Hero_Front_55: 4737056713201111868
+      Archer_Hero_Front_56: -7517830611545010434
+      Archer_Hero_Front_57: 3970806015880644925
+      Archer_Hero_Front_58: 5296521598962723261
+      Archer_Hero_Front_59: 2282407724100942222
+      Archer_Hero_Front_6: -9091727372280631086
+      Archer_Hero_Front_60: 4803881090032369976
+      Archer_Hero_Front_61: 8348845677412504741
+      Archer_Hero_Front_62: 7372936539755536331
+      Archer_Hero_Front_63: -4932850305238018736
+      Archer_Hero_Front_64: 8034899041025973669
+      Archer_Hero_Front_65: -367928363246218514
+      Archer_Hero_Front_66: 697272888799051770
+      Archer_Hero_Front_67: 5345646161615913218
+      Archer_Hero_Front_68: -2265294758198979329
+      Archer_Hero_Front_69: 404164406543270490
+      Archer_Hero_Front_7: -8759695368416718577
+      Archer_Hero_Front_70: -3342657695339852786
+      Archer_Hero_Front_71: 5756374931998918216
+      Archer_Hero_Front_72: -6574995409877055978
+      Archer_Hero_Front_73: -5538974994970497825
+      Archer_Hero_Front_74: -7099745396685029440
+      Archer_Hero_Front_75: -6675953365730155070
+      Archer_Hero_Front_76: -315449120818325872
+      Archer_Hero_Front_77: -1143102385784477150
+      Archer_Hero_Front_78: -7919364882267913646
+      Archer_Hero_Front_79: 8677805652159096564
+      Archer_Hero_Front_8: 410744702378851637
+      Archer_Hero_Front_80: -5286361088360376904
+      Archer_Hero_Front_81: -3183221108959570086
+      Archer_Hero_Front_9: -4157386809004355996
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2561 @@
+fileFormatVersion: 2
+guid: 0a7e132f7dbbd0c4fa88d13cc17ece3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3634263132477775100
+    second: Mage_Legendary_Back_0
+  - first:
+      213: -4018480900763237016
+    second: Mage_Legendary_Back_1
+  - first:
+      213: 2378554049687759657
+    second: Mage_Legendary_Back_2
+  - first:
+      213: -4271934163783359453
+    second: Mage_Legendary_Back_3
+  - first:
+      213: 5852840624520840160
+    second: Mage_Legendary_Back_4
+  - first:
+      213: -9190628384735613863
+    second: Mage_Legendary_Back_5
+  - first:
+      213: -8810328654022074139
+    second: Mage_Legendary_Back_6
+  - first:
+      213: 3581218016794030510
+    second: Mage_Legendary_Back_7
+  - first:
+      213: 4208776086640235694
+    second: Mage_Legendary_Back_8
+  - first:
+      213: 4279716613709462407
+    second: Mage_Legendary_Back_9
+  - first:
+      213: 4536657699773049318
+    second: Mage_Legendary_Back_10
+  - first:
+      213: 2734682791925785166
+    second: Mage_Legendary_Back_11
+  - first:
+      213: -2140915204892765317
+    second: Mage_Legendary_Back_12
+  - first:
+      213: 7968596701218194072
+    second: Mage_Legendary_Back_13
+  - first:
+      213: -1205413339335503321
+    second: Mage_Legendary_Back_14
+  - first:
+      213: 4627384489411856286
+    second: Mage_Legendary_Back_15
+  - first:
+      213: -3052170477244218103
+    second: Mage_Legendary_Back_16
+  - first:
+      213: 1890753001849543912
+    second: Mage_Legendary_Back_17
+  - first:
+      213: 1289972531982967467
+    second: Mage_Legendary_Back_18
+  - first:
+      213: -5494029899225289680
+    second: Mage_Legendary_Back_19
+  - first:
+      213: -3194336428598607830
+    second: Mage_Legendary_Back_20
+  - first:
+      213: 6063018722454677052
+    second: Mage_Legendary_Back_21
+  - first:
+      213: 5394680169668079296
+    second: Mage_Legendary_Back_22
+  - first:
+      213: 5518798194858401413
+    second: Mage_Legendary_Back_23
+  - first:
+      213: 7754973820514117610
+    second: Mage_Legendary_Back_24
+  - first:
+      213: 3887661228396485335
+    second: Mage_Legendary_Back_25
+  - first:
+      213: -2357009827826128386
+    second: Mage_Legendary_Back_26
+  - first:
+      213: 2813724747407909436
+    second: Mage_Legendary_Back_27
+  - first:
+      213: 7951897673809655071
+    second: Mage_Legendary_Back_28
+  - first:
+      213: 7664519996477286502
+    second: Mage_Legendary_Back_29
+  - first:
+      213: -3073877550840194098
+    second: Mage_Legendary_Back_30
+  - first:
+      213: -4079948284581429341
+    second: Mage_Legendary_Back_31
+  - first:
+      213: -1925934428242345288
+    second: Mage_Legendary_Back_32
+  - first:
+      213: -1290475103989179174
+    second: Mage_Legendary_Back_33
+  - first:
+      213: 3027994220957794105
+    second: Mage_Legendary_Back_34
+  - first:
+      213: 8074405031978464809
+    second: Mage_Legendary_Back_35
+  - first:
+      213: 6826264707760583216
+    second: Mage_Legendary_Back_36
+  - first:
+      213: -7365359220309960228
+    second: Mage_Legendary_Back_37
+  - first:
+      213: 2790579535714791558
+    second: Mage_Legendary_Back_38
+  - first:
+      213: 7062090800880937742
+    second: Mage_Legendary_Back_39
+  - first:
+      213: -2834438543032401385
+    second: Mage_Legendary_Back_40
+  - first:
+      213: -3715463062935181803
+    second: Mage_Legendary_Back_41
+  - first:
+      213: 6128389742889624801
+    second: Mage_Legendary_Back_42
+  - first:
+      213: 4530842553896292531
+    second: Mage_Legendary_Back_43
+  - first:
+      213: -4772973529601188024
+    second: Mage_Legendary_Back_44
+  - first:
+      213: 2918384909368148558
+    second: Mage_Legendary_Back_45
+  - first:
+      213: 4275293049228390411
+    second: Mage_Legendary_Back_46
+  - first:
+      213: 7363546875726706464
+    second: Mage_Legendary_Back_47
+  - first:
+      213: 5179648444454505320
+    second: Mage_Legendary_Back_48
+  - first:
+      213: 1643921747916175462
+    second: Mage_Legendary_Back_49
+  - first:
+      213: 727945515322456056
+    second: Mage_Legendary_Back_50
+  - first:
+      213: 7223715712929981779
+    second: Mage_Legendary_Back_51
+  - first:
+      213: -350749075005725549
+    second: Mage_Legendary_Back_52
+  - first:
+      213: -7284599229336562230
+    second: Mage_Legendary_Back_53
+  - first:
+      213: -8615553063323075992
+    second: Mage_Legendary_Back_54
+  - first:
+      213: -6012263756417780808
+    second: Mage_Legendary_Back_55
+  - first:
+      213: 4807528751226802692
+    second: Mage_Legendary_Back_56
+  - first:
+      213: -7518794720462668662
+    second: Mage_Legendary_Back_57
+  - first:
+      213: 6034213204740274418
+    second: Mage_Legendary_Back_58
+  - first:
+      213: -393009664817109146
+    second: Mage_Legendary_Back_59
+  - first:
+      213: 6417507733720408643
+    second: Mage_Legendary_Back_60
+  - first:
+      213: 2485699186350698434
+    second: Mage_Legendary_Back_61
+  - first:
+      213: -846536048607806891
+    second: Mage_Legendary_Back_62
+  - first:
+      213: -8755031425051230372
+    second: Mage_Legendary_Back_63
+  - first:
+      213: 8742073609491725113
+    second: Mage_Legendary_Back_64
+  - first:
+      213: -993892424080526145
+    second: Mage_Legendary_Back_65
+  - first:
+      213: 5737732772407516658
+    second: Mage_Legendary_Back_66
+  - first:
+      213: 2249915941171640422
+    second: Mage_Legendary_Back_67
+  - first:
+      213: -1462869469637532416
+    second: Mage_Legendary_Back_68
+  - first:
+      213: 5634935713507690619
+    second: Mage_Legendary_Back_69
+  - first:
+      213: -2400436183021465029
+    second: Mage_Legendary_Back_70
+  - first:
+      213: 8947681054315451157
+    second: Mage_Legendary_Back_71
+  - first:
+      213: -6090926550455379240
+    second: Mage_Legendary_Back_72
+  - first:
+      213: 8842281558596050577
+    second: Mage_Legendary_Back_73
+  - first:
+      213: -5666014947189964506
+    second: Mage_Legendary_Back_74
+  - first:
+      213: -7738749137393397613
+    second: Mage_Legendary_Back_75
+  - first:
+      213: 3174722082909046604
+    second: Mage_Legendary_Back_76
+  - first:
+      213: 7418789449225031438
+    second: Mage_Legendary_Back_77
+  - first:
+      213: 5579475128706672838
+    second: Mage_Legendary_Back_78
+  - first:
+      213: -4432548940042629687
+    second: Mage_Legendary_Back_79
+  - first:
+      213: -4138672332725367955
+    second: Mage_Legendary_Back_80
+  - first:
+      213: -8711342136672765628
+    second: Mage_Legendary_Back_81
+  - first:
+      213: 2876072271032615782
+    second: Mage_Legendary_Back_82
+  - first:
+      213: 8880937007820192875
+    second: Mage_Legendary_Back_83
+  - first:
+      213: -8241620965333237158
+    second: Mage_Legendary_Back_84
+  - first:
+      213: -4359414168322152893
+    second: Mage_Legendary_Back_85
+  - first:
+      213: 128202974380523907
+    second: Mage_Legendary_Back_86
+  - first:
+      213: -5085141008911860052
+    second: Mage_Legendary_Back_87
+  - first:
+      213: -1136599600797019922
+    second: Mage_Legendary_Back_88
+  - first:
+      213: 2647189343826497677
+    second: Mage_Legendary_Back_89
+  - first:
+      213: 219108513299640459
+    second: Mage_Legendary_Back_90
+  - first:
+      213: 3450046280566557846
+    second: Mage_Legendary_Back_91
+  - first:
+      213: 6325429180032380728
+    second: Mage_Legendary_Back_92
+  - first:
+      213: 3652192975487747625
+    second: Mage_Legendary_Back_93
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_0
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 713
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcd2a7501f7f6230800000000000000
+      internalID: 3634263132477775100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_1
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 712
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 865c05d59ec7b38c0800000000000000
+      internalID: -4018480900763237016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_2
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 711
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ba4ba5e42520120800000000000000
+      internalID: 2378554049687759657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_3
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 708
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32466dff28a07b4c0800000000000000
+      internalID: -4271934163783359453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_4
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 706
+        width: 47
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e34a8fc987793150800000000000000
+      internalID: 5852840624520840160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_5
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 705
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c26399d24547080800000000000000
+      internalID: -9190628384735613863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_6
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 704
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0a19ea4cc6bb580800000000000000
+      internalID: -8810328654022074139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_7
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 704
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1bc3aefca03b130800000000000000
+      internalID: 3581218016794030510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_8
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 604
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4995f3d83986a30800000000000000
+      internalID: 4208776086640235694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_9
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 604
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b7d73d59b946b30800000000000000
+      internalID: 4279716613709462407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_10
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 604
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e96386442275fe30800000000000000
+      internalID: 4536657699773049318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_11
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 517
+        width: 53
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e422c12a28b83f520800000000000000
+      internalID: 2734682791925785166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_12
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 517
+        width: 53
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b735226d6f0f942e0800000000000000
+      internalID: -2140915204892765317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_13
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 517
+        width: 55
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892c576fa74269e60800000000000000
+      internalID: 7968596701218194072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_14
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 519
+        width: 55
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722d36554f2854fe0800000000000000
+      internalID: -1205413339335503321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_15
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 604
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97cb8a1da5c73040800000000000000
+      internalID: 4627384489411856286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_16
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 605
+        width: 53
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9058ced3f1384a5d0800000000000000
+      internalID: -3052170477244218103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_17
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 606
+        width: 45
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ecde3966dd4d3a10800000000000000
+      internalID: 1890753001849543912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_18
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 509
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba22bdaee27e6e110800000000000000
+      internalID: 1289972531982967467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_19
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 512
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c2d4f4ae841c3b0800000000000000
+      internalID: -5494029899225289680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_20
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 513
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a204a4841ff6ba3d0800000000000000
+      internalID: -3194336428598607830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_21
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 520
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c362472a76b242450800000000000000
+      internalID: 6063018722454677052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_22
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 522
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cee8e53801cdda40800000000000000
+      internalID: 5394680169668079296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_23
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 523
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e1a97e7b5b69c40800000000000000
+      internalID: 5518798194858401413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_24
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 481
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7a2362a933f9b60800000000000000
+      internalID: 7754973820514117610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_25
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 421
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da91ad1a4fb3f530800000000000000
+      internalID: 3887661228396485335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_26
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 418
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9a150bc083a4fd0800000000000000
+      internalID: -2357009827826128386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_27
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 415
+        width: 47
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3269f000cb5c0720800000000000000
+      internalID: 2813724747407909436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_28
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 414
+        width: 49
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15fda9adc0da5e60800000000000000
+      internalID: 7951897673809655071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_29
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 413
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66828e31458dd5a60800000000000000
+      internalID: 7664519996477286502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_30
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 413
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb5f1357a46755d0800000000000000
+      internalID: -3073877550840194098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_31
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 413
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af3f83d6ac1167c0800000000000000
+      internalID: -4079948284581429341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_32
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 413
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b28bef67d4b545e0800000000000000
+      internalID: -1925934428242345288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_33
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 413
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc5d3beabf471ee0800000000000000
+      internalID: -1290475103989179174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_34
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93fff1273b8950a20800000000000000
+      internalID: 3027994220957794105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_35
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 381
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926f3b7b89c0e0070800000000000000
+      internalID: 8074405031978464809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_36
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 381
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 032fad8a593cbbe50800000000000000
+      internalID: 6826264707760583216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_37
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 381
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9d64effccf8c990800000000000000
+      internalID: -7365359220309960228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_38
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 379
+        width: 59
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68031c77d412ab620800000000000000
+      internalID: 2790579535714791558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_39
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 376
+        width: 61
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bef06ba26910260800000000000000
+      internalID: 7062090800880937742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_40
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 371
+        width: 61
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712c0e0a92d0aa8d0800000000000000
+      internalID: -2834438543032401385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_41
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 317
+        width: 92
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 516e9a59706007cc0800000000000000
+      internalID: -3715463062935181803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_42
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 317
+        width: 95
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e46516600a6c0550800000000000000
+      internalID: 6128389742889624801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_43
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 317
+        width: 99
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0563e1c49c0ee30800000000000000
+      internalID: 4530842553896292531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_44
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 319
+        width: 104
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f57c5fcddf2cdb0800000000000000
+      internalID: -4772973529601188024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_45
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42cfb0ec9f208820800000000000000
+      internalID: 2918384909368148558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_46
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 314
+        width: 49
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0074f57064e45b30800000000000000
+      internalID: 4275293049228390411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_47
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 317
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027b0a6aed2903660800000000000000
+      internalID: 7363546875726706464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_48
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 321
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b8d1931dec1e740800000000000000
+      internalID: 5179648444454505320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_49
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 325
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668351fae1260d610800000000000000
+      internalID: 1643921747916175462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_50
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 329
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f732a0e69e2a1a00800000000000000
+      internalID: 727945515322456056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_51
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 310
+        width: 77
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35569930b2bcf3460800000000000000
+      internalID: 7223715712929981779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_52
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 310
+        width: 77
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394acfa1393e12bf0800000000000000
+      internalID: -350749075005725549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_53
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 314
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac55f4ca897e7ea90800000000000000
+      internalID: -7284599229336562230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_54
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 313
+        width: 35
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a7915d2286f6880800000000000000
+      internalID: -8615553063323075992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_55
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 312
+        width: 47
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b333c6c7f5209ca0800000000000000
+      internalID: -6012263756417780808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_56
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 311
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402d9588de5c7b240800000000000000
+      internalID: 4807528751226802692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_57
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 310
+        width: 61
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c7dbbb900e7a790800000000000000
+      internalID: -7518794720462668662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_58
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 310
+        width: 61
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8f38760f4ddb350800000000000000
+      internalID: 6034213204740274418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_59
+      rect:
+        serializedVersion: 2
+        x: 1203
+        y: 310
+        width: 69
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667e747cacfbb8af0800000000000000
+      internalID: -393009664817109146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_60
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 220
+        width: 109
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3422abb48419f0950800000000000000
+      internalID: 6417507733720408643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_61
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 210
+        width: 79
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf29ec7d3afe7220800000000000000
+      internalID: 2485699186350698434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_62
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 222
+        width: 114
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a3b2de2ff7044f0800000000000000
+      internalID: -846536048607806891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_63
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 210
+        width: 79
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f70781e41ef7680800000000000000
+      internalID: -8755031425051230372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_64
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 210
+        width: 180
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b321e51a5125970800000000000000
+      internalID: 8742073609491725113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_65
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 207
+        width: 79
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb47abd2b1cf432f0800000000000000
+      internalID: -993892424080526145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_66
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 199
+        width: 181
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd97738e8580af40800000000000000
+      internalID: 5737732772407516658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_67
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 199
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6683600c0ae493f10800000000000000
+      internalID: 2249915941171640422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_68
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 199
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005ad7dc7f7d2bbe0800000000000000
+      internalID: -1462869469637532416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_69
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 199
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b78c9cf1d20533e40800000000000000
+      internalID: 5634935713507690619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_70
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 199
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32d2057200ffaed0800000000000000
+      internalID: -2400436183021465029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_71
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 199
+        width: 86
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51317f5138c8c2c70800000000000000
+      internalID: 8947681054315451157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_72
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 99
+        width: 180
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da9c1fc29ea87ba0800000000000000
+      internalID: -6090926550455379240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_73
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 99
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19eda18aa3816ba70800000000000000
+      internalID: 8842281558596050577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_74
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 99
+        width: 123
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62140b4ec654e51b0800000000000000
+      internalID: -5666014947189964506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_75
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 99
+        width: 122
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3905ec349a07a9490800000000000000
+      internalID: -7738749137393397613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_76
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 99
+        width: 123
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47c16cf9e0ee0c20800000000000000
+      internalID: 3174722082909046604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_77
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 99
+        width: 85
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f497892b5d4f660800000000000000
+      internalID: 7418789449225031438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_78
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 99
+        width: 83
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c820b771174e6d40800000000000000
+      internalID: 5579475128706672838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_79
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 99
+        width: 83
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd8933493c6c72c0800000000000000
+      internalID: -4432548940042629687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_80
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 113
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bca26e07b7096c0800000000000000
+      internalID: -4138672332725367955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_81
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 99
+        width: 81
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4493aba3b781b1780800000000000000
+      internalID: -8711342136672765628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_82
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 109
+        width: 37
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663004f0e7cd9e720800000000000000
+      internalID: 2876072271032615782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_83
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 99
+        width: 75
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c3eb7c72d6f3b70800000000000000
+      internalID: 8880937007820192875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_84
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 5
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5286e3e561ef9d80800000000000000
+      internalID: -8241620965333237158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_85
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 4
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3466a5c39ef3083c0800000000000000
+      internalID: -4359414168322152893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_86
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 4
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381891b0de777c100800000000000000
+      internalID: 128202974380523907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_87
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 4
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae7903d133fd69b0800000000000000
+      internalID: -5085141008911860052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_88
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 4
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee094ae5facf930f0800000000000000
+      internalID: -1136599600797019922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_89
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 4
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d805afbcea4bcb420800000000000000
+      internalID: 2647189343826497677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_90
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 5
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b803d7e280e6a0300800000000000000
+      internalID: 219108513299640459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_91
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 8
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cc3d320d601ef20800000000000000
+      internalID: 3450046280566557846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_92
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 11
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f68bf535078c750800000000000000
+      internalID: 6325429180032380728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mage_Legendary_Back_93
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 13
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926cf1b39223fa230800000000000000
+      internalID: 3652192975487747625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mage_Legendary_Back_0: 3634263132477775100
+      Mage_Legendary_Back_1: -4018480900763237016
+      Mage_Legendary_Back_10: 4536657699773049318
+      Mage_Legendary_Back_11: 2734682791925785166
+      Mage_Legendary_Back_12: -2140915204892765317
+      Mage_Legendary_Back_13: 7968596701218194072
+      Mage_Legendary_Back_14: -1205413339335503321
+      Mage_Legendary_Back_15: 4627384489411856286
+      Mage_Legendary_Back_16: -3052170477244218103
+      Mage_Legendary_Back_17: 1890753001849543912
+      Mage_Legendary_Back_18: 1289972531982967467
+      Mage_Legendary_Back_19: -5494029899225289680
+      Mage_Legendary_Back_2: 2378554049687759657
+      Mage_Legendary_Back_20: -3194336428598607830
+      Mage_Legendary_Back_21: 6063018722454677052
+      Mage_Legendary_Back_22: 5394680169668079296
+      Mage_Legendary_Back_23: 5518798194858401413
+      Mage_Legendary_Back_24: 7754973820514117610
+      Mage_Legendary_Back_25: 3887661228396485335
+      Mage_Legendary_Back_26: -2357009827826128386
+      Mage_Legendary_Back_27: 2813724747407909436
+      Mage_Legendary_Back_28: 7951897673809655071
+      Mage_Legendary_Back_29: 7664519996477286502
+      Mage_Legendary_Back_3: -4271934163783359453
+      Mage_Legendary_Back_30: -3073877550840194098
+      Mage_Legendary_Back_31: -4079948284581429341
+      Mage_Legendary_Back_32: -1925934428242345288
+      Mage_Legendary_Back_33: -1290475103989179174
+      Mage_Legendary_Back_34: 3027994220957794105
+      Mage_Legendary_Back_35: 8074405031978464809
+      Mage_Legendary_Back_36: 6826264707760583216
+      Mage_Legendary_Back_37: -7365359220309960228
+      Mage_Legendary_Back_38: 2790579535714791558
+      Mage_Legendary_Back_39: 7062090800880937742
+      Mage_Legendary_Back_4: 5852840624520840160
+      Mage_Legendary_Back_40: -2834438543032401385
+      Mage_Legendary_Back_41: -3715463062935181803
+      Mage_Legendary_Back_42: 6128389742889624801
+      Mage_Legendary_Back_43: 4530842553896292531
+      Mage_Legendary_Back_44: -4772973529601188024
+      Mage_Legendary_Back_45: 2918384909368148558
+      Mage_Legendary_Back_46: 4275293049228390411
+      Mage_Legendary_Back_47: 7363546875726706464
+      Mage_Legendary_Back_48: 5179648444454505320
+      Mage_Legendary_Back_49: 1643921747916175462
+      Mage_Legendary_Back_5: -9190628384735613863
+      Mage_Legendary_Back_50: 727945515322456056
+      Mage_Legendary_Back_51: 7223715712929981779
+      Mage_Legendary_Back_52: -350749075005725549
+      Mage_Legendary_Back_53: -7284599229336562230
+      Mage_Legendary_Back_54: -8615553063323075992
+      Mage_Legendary_Back_55: -6012263756417780808
+      Mage_Legendary_Back_56: 4807528751226802692
+      Mage_Legendary_Back_57: -7518794720462668662
+      Mage_Legendary_Back_58: 6034213204740274418
+      Mage_Legendary_Back_59: -393009664817109146
+      Mage_Legendary_Back_6: -8810328654022074139
+      Mage_Legendary_Back_60: 6417507733720408643
+      Mage_Legendary_Back_61: 2485699186350698434
+      Mage_Legendary_Back_62: -846536048607806891
+      Mage_Legendary_Back_63: -8755031425051230372
+      Mage_Legendary_Back_64: 8742073609491725113
+      Mage_Legendary_Back_65: -993892424080526145
+      Mage_Legendary_Back_66: 5737732772407516658
+      Mage_Legendary_Back_67: 2249915941171640422
+      Mage_Legendary_Back_68: -1462869469637532416
+      Mage_Legendary_Back_69: 5634935713507690619
+      Mage_Legendary_Back_7: 3581218016794030510
+      Mage_Legendary_Back_70: -2400436183021465029
+      Mage_Legendary_Back_71: 8947681054315451157
+      Mage_Legendary_Back_72: -6090926550455379240
+      Mage_Legendary_Back_73: 8842281558596050577
+      Mage_Legendary_Back_74: -5666014947189964506
+      Mage_Legendary_Back_75: -7738749137393397613
+      Mage_Legendary_Back_76: 3174722082909046604
+      Mage_Legendary_Back_77: 7418789449225031438
+      Mage_Legendary_Back_78: 5579475128706672838
+      Mage_Legendary_Back_79: -4432548940042629687
+      Mage_Legendary_Back_8: 4208776086640235694
+      Mage_Legendary_Back_80: -4138672332725367955
+      Mage_Legendary_Back_81: -8711342136672765628
+      Mage_Legendary_Back_82: 2876072271032615782
+      Mage_Legendary_Back_83: 8880937007820192875
+      Mage_Legendary_Back_84: -8241620965333237158
+      Mage_Legendary_Back_85: -4359414168322152893
+      Mage_Legendary_Back_86: 128202974380523907
+      Mage_Legendary_Back_87: -5085141008911860052
+      Mage_Legendary_Back_88: -1136599600797019922
+      Mage_Legendary_Back_89: 2647189343826497677
+      Mage_Legendary_Back_9: 4279716613709462407
+      Mage_Legendary_Back_90: 219108513299640459
+      Mage_Legendary_Back_91: 3450046280566557846
+      Mage_Legendary_Back_92: 6325429180032380728
+      Mage_Legendary_Back_93: 3652192975487747625
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

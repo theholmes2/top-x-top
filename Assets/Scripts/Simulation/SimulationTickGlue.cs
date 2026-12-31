@@ -313,7 +313,7 @@ namespace TopXTop.Simulation
             {
                 if (leading && frontLease != null && frontLease.IsAlive && ReferenceEquals(leading.State, frontLease))
                 {
-                    switch (fatigue.Advance(nowMs))
+                    switch (fatigue.Advance(nowMs, party?.Bonus(CompanionEffect.FatigueReduction) ?? 0))
                     {
                         case FatigueBrick.AttackStep.Swing:
                             leading.ShowSwing();
@@ -629,7 +629,10 @@ namespace TopXTop.Simulation
         /// <summary>대시에 진입하거나 선딜을 시작할 때 한 번만 쿨타임을 소비합니다.</summary>
         private bool StartCast(long now)
         {
-            if (reserved.Use.Stage(now) != expectedStage || !reserved.Use.TryStart(now, frontLease, fatigue?.Speed ?? 1f))
+            if (reserved.Use.Stage(now) != expectedStage ||
+                !reserved.Use.TryStart(now, frontLease, fatigue?.Speed ?? 1f,
+                    party?.Bonus(CompanionEffect.Critical) ?? 0,
+                    party?.Bonus(CompanionEffect.SkillDamage) ?? 0))
             {
                 return false;
             }

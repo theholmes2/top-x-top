@@ -25,7 +25,7 @@ namespace TopXTop.Difficulty
             DifficultySelectionViewModel vm,
             IReadOnlyDictionary<int, DifficultyConfig> configs,
             EnemyCatalogConfig enemies,
-            WeaponCatalogConfig swords, PartyViewModel party, TopXTop.Combat.PartyConfig config)
+            WeaponCatalogConfig swords, PartyViewModel party, IReadOnlyDictionary<int, TopXTop.Combat.CompanionConfig> config)
         {
             Unbind();
             if (!cityPreviewPrefab || !difficultyOptionPrefab || !enemyRowPrefab ||

@@ -1,0 +1,2249 @@
+fileFormatVersion: 2
+guid: 7667bfd4486dfae48907a249b12ac3b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9122823596855427998
+    second: Priest_Hero_Back_0
+  - first:
+      213: -7427940316330108633
+    second: Priest_Hero_Back_1
+  - first:
+      213: -6170955699427448462
+    second: Priest_Hero_Back_2
+  - first:
+      213: -132046395383282121
+    second: Priest_Hero_Back_3
+  - first:
+      213: -6649306387744896994
+    second: Priest_Hero_Back_4
+  - first:
+      213: -7373444233584614189
+    second: Priest_Hero_Back_5
+  - first:
+      213: -984873712756209296
+    second: Priest_Hero_Back_6
+  - first:
+      213: 3912692795318077071
+    second: Priest_Hero_Back_7
+  - first:
+      213: -7390947582774697169
+    second: Priest_Hero_Back_8
+  - first:
+      213: 5284654200620742851
+    second: Priest_Hero_Back_9
+  - first:
+      213: -1077915471673867872
+    second: Priest_Hero_Back_10
+  - first:
+      213: 4093122580368072562
+    second: Priest_Hero_Back_11
+  - first:
+      213: -562403927717700092
+    second: Priest_Hero_Back_12
+  - first:
+      213: -4137426117744624621
+    second: Priest_Hero_Back_13
+  - first:
+      213: 8409888370961209876
+    second: Priest_Hero_Back_14
+  - first:
+      213: 8254116621329476180
+    second: Priest_Hero_Back_15
+  - first:
+      213: -2843794311664402703
+    second: Priest_Hero_Back_16
+  - first:
+      213: 5221365991208310595
+    second: Priest_Hero_Back_17
+  - first:
+      213: 2458432861388528985
+    second: Priest_Hero_Back_18
+  - first:
+      213: -7335101059073943612
+    second: Priest_Hero_Back_19
+  - first:
+      213: -4561127844050640313
+    second: Priest_Hero_Back_20
+  - first:
+      213: 6340729663396072809
+    second: Priest_Hero_Back_21
+  - first:
+      213: -703828214519851670
+    second: Priest_Hero_Back_22
+  - first:
+      213: 5162027814725230393
+    second: Priest_Hero_Back_23
+  - first:
+      213: 2616435826446425413
+    second: Priest_Hero_Back_24
+  - first:
+      213: -590713917491072469
+    second: Priest_Hero_Back_25
+  - first:
+      213: -2046842262846112845
+    second: Priest_Hero_Back_26
+  - first:
+      213: -3092005368834557142
+    second: Priest_Hero_Back_27
+  - first:
+      213: -4916148532974087316
+    second: Priest_Hero_Back_28
+  - first:
+      213: -3450764101664568113
+    second: Priest_Hero_Back_29
+  - first:
+      213: -7954539219671282998
+    second: Priest_Hero_Back_30
+  - first:
+      213: 8311704899480263926
+    second: Priest_Hero_Back_31
+  - first:
+      213: -3833599821898569324
+    second: Priest_Hero_Back_32
+  - first:
+      213: -7613511957643621443
+    second: Priest_Hero_Back_33
+  - first:
+      213: -6707607525010267404
+    second: Priest_Hero_Back_34
+  - first:
+      213: -897860031227743971
+    second: Priest_Hero_Back_35
+  - first:
+      213: 7193365155782881111
+    second: Priest_Hero_Back_36
+  - first:
+      213: -4972870226621085475
+    second: Priest_Hero_Back_37
+  - first:
+      213: -5423435716474797929
+    second: Priest_Hero_Back_38
+  - first:
+      213: -4388915118645961417
+    second: Priest_Hero_Back_39
+  - first:
+      213: -844480718385892389
+    second: Priest_Hero_Back_40
+  - first:
+      213: -1729982121495090388
+    second: Priest_Hero_Back_41
+  - first:
+      213: -7267158276982273506
+    second: Priest_Hero_Back_42
+  - first:
+      213: 5887204457235464780
+    second: Priest_Hero_Back_43
+  - first:
+      213: 8152563379787781387
+    second: Priest_Hero_Back_44
+  - first:
+      213: -4751632339661725365
+    second: Priest_Hero_Back_45
+  - first:
+      213: -1266150107479616141
+    second: Priest_Hero_Back_46
+  - first:
+      213: 157217709343304884
+    second: Priest_Hero_Back_47
+  - first:
+      213: 1773603400602694085
+    second: Priest_Hero_Back_48
+  - first:
+      213: 7513640140055277145
+    second: Priest_Hero_Back_49
+  - first:
+      213: 7976749479336178280
+    second: Priest_Hero_Back_50
+  - first:
+      213: 4340398582200848466
+    second: Priest_Hero_Back_51
+  - first:
+      213: -3795102760629501042
+    second: Priest_Hero_Back_52
+  - first:
+      213: 3325776961934793854
+    second: Priest_Hero_Back_53
+  - first:
+      213: 3904057881249219063
+    second: Priest_Hero_Back_54
+  - first:
+      213: 1297303743556310420
+    second: Priest_Hero_Back_55
+  - first:
+      213: -2379653887387497550
+    second: Priest_Hero_Back_56
+  - first:
+      213: -5419654779966026464
+    second: Priest_Hero_Back_57
+  - first:
+      213: 7558985884559601986
+    second: Priest_Hero_Back_58
+  - first:
+      213: -2909037515490096954
+    second: Priest_Hero_Back_59
+  - first:
+      213: 7110731880367980728
+    second: Priest_Hero_Back_60
+  - first:
+      213: -16769679221098335
+    second: Priest_Hero_Back_61
+  - first:
+      213: -885532810140953200
+    second: Priest_Hero_Back_62
+  - first:
+      213: 2771811786453883386
+    second: Priest_Hero_Back_63
+  - first:
+      213: 7732650457267589963
+    second: Priest_Hero_Back_64
+  - first:
+      213: 5789505069426461096
+    second: Priest_Hero_Back_65
+  - first:
+      213: 4224328987392665450
+    second: Priest_Hero_Back_66
+  - first:
+      213: -4504317986092738402
+    second: Priest_Hero_Back_67
+  - first:
+      213: -2234803483624342942
+    second: Priest_Hero_Back_68
+  - first:
+      213: -122422833855818260
+    second: Priest_Hero_Back_69
+  - first:
+      213: 6645044010470849005
+    second: Priest_Hero_Back_70
+  - first:
+      213: 2110080117886777458
+    second: Priest_Hero_Back_71
+  - first:
+      213: -6953564237746694005
+    second: Priest_Hero_Back_72
+  - first:
+      213: 4496144580590680405
+    second: Priest_Hero_Back_73
+  - first:
+      213: 4291063457528498333
+    second: Priest_Hero_Back_74
+  - first:
+      213: -5809516065792237077
+    second: Priest_Hero_Back_75
+  - first:
+      213: -633731824097978102
+    second: Priest_Hero_Back_76
+  - first:
+      213: 1380302801208603286
+    second: Priest_Hero_Back_77
+  - first:
+      213: 3813794990762509822
+    second: Priest_Hero_Back_78
+  - first:
+      213: -4279993378224137180
+    second: Priest_Hero_Back_79
+  - first:
+      213: 6900095303528581892
+    second: Priest_Hero_Back_80
+  - first:
+      213: 1567536241002358156
+    second: Priest_Hero_Back_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Priest_Hero_Back_0
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 715
+        width: 53
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c71e00648356180800000000000000
+      internalID: -9122823596855427998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_1
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 715
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729575023a7aae890800000000000000
+      internalID: -7427940316330108633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_2
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27964fa8c7c5c5aa0800000000000000
+      internalID: -6170955699427448462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_3
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7360f45c080ea2ef0800000000000000
+      internalID: -132046395383282121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_4
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e18cab3e11be8b3a0800000000000000
+      internalID: -6649306387744896994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_5
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4690629834ca990800000000000000
+      internalID: -7373444233584614189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_6
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079cb8a83960552f0800000000000000
+      internalID: -984873712756209296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_7
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f860a24fd5dac4630800000000000000
+      internalID: 3912692795318077071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_8
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 715
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23ae2715541e6990800000000000000
+      internalID: -7390947582774697169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 615
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c876c40ffcd65940800000000000000
+      internalID: 5284654200620742851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_10
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 615
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a14bfce6997a01f0800000000000000
+      internalID: -1077915471673867872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_11
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 615
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f18f0fc41bdc830800000000000000
+      internalID: 4093122580368072562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_12
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 614
+        width: 61
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e1a148b90f138f0800000000000000
+      internalID: -562403927717700092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_13
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 610
+        width: 61
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c786fedd8e496c0800000000000000
+      internalID: -4137426117744624621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_14
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 606
+        width: 61
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ad4d77aece5b470800000000000000
+      internalID: 8409888370961209876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_15
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 603
+        width: 61
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45aadfcb5538c8270800000000000000
+      internalID: 8254116621329476180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_16
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 602
+        width: 61
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe77fef320d888d0800000000000000
+      internalID: -2843794311664402703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_17
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 601
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347d64c74b4067840800000000000000
+      internalID: 5221365991208310595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_18
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 601
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dd53f79ab1e1220800000000000000
+      internalID: 2458432861388528985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_19
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 501
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c75e46237c743a90800000000000000
+      internalID: -7335101059073943612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_20
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 501
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742e738446e93b0c0800000000000000
+      internalID: -4561127844050640313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_21
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 502
+        width: 59
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d4183c80ccef750800000000000000
+      internalID: 6340729663396072809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_22
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 506
+        width: 51
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6595aac7ff7b36f0800000000000000
+      internalID: -703828214519851670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_23
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f1269a2f433a740800000000000000
+      internalID: 5162027814725230393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_24
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54dd1fc85827f4420800000000000000
+      internalID: 2616435826446425413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_25
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22b01062dc5dc7f0800000000000000
+      internalID: -590713917491072469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_26
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbfccb7ec72893e0800000000000000
+      internalID: -2046842262846112845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_27
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2bf30bcf7df615d0800000000000000
+      internalID: -3092005368834557142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_28
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c639505c4f456cbb0800000000000000
+      internalID: -4916148532974087316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_29
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc0d9c155c6c10d0800000000000000
+      internalID: -3450764101664568113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_30
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca849389bccb9190800000000000000
+      internalID: -7954539219671282998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_31
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc156b919b195370800000000000000
+      internalID: 8311704899480263926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_32
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 413
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4992cb4f5415ccac0800000000000000
+      internalID: -3833599821898569324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_33
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb867f663f575690800000000000000
+      internalID: -7613511957643621443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_34
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 357
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2a6039e7ac9e2a0800000000000000
+      internalID: -6707607525010267404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_35
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1136a40f092a83f0800000000000000
+      internalID: -897860031227743971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_36
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 355
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f6c124f77f3d360800000000000000
+      internalID: 7193365155782881111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_37
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8422450e0dcfab0800000000000000
+      internalID: -4972870226621085475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_38
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 352
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7908a5153f51cb4b0800000000000000
+      internalID: -5423435716474797929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_39
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d14cbf3f07713c0800000000000000
+      internalID: -4388915118645961417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_40
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 349
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd331f8c24dc744f0800000000000000
+      internalID: -844480718385892389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_41
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b22842d6eddf7e0800000000000000
+      internalID: -1729982121495090388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_42
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 347
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a8ee5dc0ed52b90800000000000000
+      internalID: -7267158276982273506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_43
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42cd99134d83b150800000000000000
+      internalID: 5887204457235464780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_44
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 344
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05db152339b32170800000000000000
+      internalID: 8152563379787781387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_45
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b416433ff8fce0eb0800000000000000
+      internalID: -4751632339661725365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_46
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 341
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375da538f2bbd6ee0800000000000000
+      internalID: -1266150107479616141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_47
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bceec57cac8e2200800000000000000
+      internalID: 157217709343304884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_48
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 341
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1395955ea1d9810800000000000000
+      internalID: 1773603400602694085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_49
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e6c1ef5efc54860800000000000000
+      internalID: 7513640140055277145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_50
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 342
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8627d1a836b13be60800000000000000
+      internalID: 7976749479336178280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_51
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 313
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250d0bb93813c3c30800000000000000
+      internalID: 4340398582200848466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_52
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 199
+        width: 73
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8303928526155bc0800000000000000
+      internalID: -3795102760629501042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_53
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c1d42b688872e20800000000000000
+      internalID: 3325776961934793854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_54
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 99
+        width: 73
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f18c6a55fffd2630800000000000000
+      internalID: 3904057881249219063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_55
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4955570a1e2f00210800000000000000
+      internalID: 1297303743556310420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_56
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb04e9b565c9fed0800000000000000
+      internalID: -2379653887387497550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_57
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d80e231b489c4b0800000000000000
+      internalID: -5419654779966026464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_58
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241fd5fdc99e6e860800000000000000
+      internalID: 7558985884559601986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_59
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c88deadac501a7d0800000000000000
+      internalID: -2909037515490096954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_60
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0016e88f46ea260800000000000000
+      internalID: 7110731880367980728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_61
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8770bc01c64cff0800000000000000
+      internalID: -16769679221098335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_62
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0955896d994f5b3f0800000000000000
+      internalID: -885532810140953200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_63
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af913d35224777620800000000000000
+      internalID: 2771811786453883386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_64
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4352bd1f94ef4b60800000000000000
+      internalID: 7732650457267589963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_65
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 213
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9cc70cf24785050800000000000000
+      internalID: 5789505069426461096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_66
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a67ece325d4df9a30800000000000000
+      internalID: 4224328987392665450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_67
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e981a8318a27d71c0800000000000000
+      internalID: -4504317986092738402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_68
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 199
+        width: 73
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26af3c772126cf0e0800000000000000
+      internalID: -2234803483624342942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_69
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 152
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce590abc4111d4ef0800000000000000
+      internalID: -122422833855818260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_70
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 155
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9b3f01250f73c50800000000000000
+      internalID: 6645044010470849005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_71
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 157
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278714200b2884d10800000000000000
+      internalID: 2110080117886777458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_72
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 2
+        width: 59
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b889f36da2aff7f90800000000000000
+      internalID: -6953564237746694005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_73
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559b7e8aca3856e30800000000000000
+      internalID: 4496144580590680405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_74
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1
+        width: 61
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9845a6ca7bec8b30800000000000000
+      internalID: 4291063457528498333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_75
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 6
+        width: 61
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be167851be3706fa0800000000000000
+      internalID: -5809516065792237077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_76
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 14
+        width: 61
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0997cd73488437f0800000000000000
+      internalID: -633731824097978102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_77
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 15
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692f384a512d72310800000000000000
+      internalID: 1380302801208603286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_78
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 15
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5409676525de430800000000000000
+      internalID: 3813794990762509822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_79
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 15
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c1de9e2b86a94c0800000000000000
+      internalID: -4279993378224137180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_80
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 15
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b892bce1012cf50800000000000000
+      internalID: 6900095303528581892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Priest_Hero_Back_81
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 15
+        width: 59
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c852f71f7e101c510800000000000000
+      internalID: 1567536241002358156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Priest_Hero_Back_0: -9122823596855427998
+      Priest_Hero_Back_1: -7427940316330108633
+      Priest_Hero_Back_10: -1077915471673867872
+      Priest_Hero_Back_11: 4093122580368072562
+      Priest_Hero_Back_12: -562403927717700092
+      Priest_Hero_Back_13: -4137426117744624621
+      Priest_Hero_Back_14: 8409888370961209876
+      Priest_Hero_Back_15: 8254116621329476180
+      Priest_Hero_Back_16: -2843794311664402703
+      Priest_Hero_Back_17: 5221365991208310595
+      Priest_Hero_Back_18: 2458432861388528985
+      Priest_Hero_Back_19: -7335101059073943612
+      Priest_Hero_Back_2: -6170955699427448462
+      Priest_Hero_Back_20: -4561127844050640313
+      Priest_Hero_Back_21: 6340729663396072809
+      Priest_Hero_Back_22: -703828214519851670
+      Priest_Hero_Back_23: 5162027814725230393
+      Priest_Hero_Back_24: 2616435826446425413
+      Priest_Hero_Back_25: -590713917491072469
+      Priest_Hero_Back_26: -2046842262846112845
+      Priest_Hero_Back_27: -3092005368834557142
+      Priest_Hero_Back_28: -4916148532974087316
+      Priest_Hero_Back_29: -3450764101664568113
+      Priest_Hero_Back_3: -132046395383282121
+      Priest_Hero_Back_30: -7954539219671282998
+      Priest_Hero_Back_31: 8311704899480263926
+      Priest_Hero_Back_32: -3833599821898569324
+      Priest_Hero_Back_33: -7613511957643621443
+      Priest_Hero_Back_34: -6707607525010267404
+      Priest_Hero_Back_35: -897860031227743971
+      Priest_Hero_Back_36: 7193365155782881111
+      Priest_Hero_Back_37: -4972870226621085475
+      Priest_Hero_Back_38: -5423435716474797929
+      Priest_Hero_Back_39: -4388915118645961417
+      Priest_Hero_Back_4: -6649306387744896994
+      Priest_Hero_Back_40: -844480718385892389
+      Priest_Hero_Back_41: -1729982121495090388
+      Priest_Hero_Back_42: -7267158276982273506
+      Priest_Hero_Back_43: 5887204457235464780
+      Priest_Hero_Back_44: 8152563379787781387
+      Priest_Hero_Back_45: -4751632339661725365
+      Priest_Hero_Back_46: -1266150107479616141
+      Priest_Hero_Back_47: 157217709343304884
+      Priest_Hero_Back_48: 1773603400602694085
+      Priest_Hero_Back_49: 7513640140055277145
+      Priest_Hero_Back_5: -7373444233584614189
+      Priest_Hero_Back_50: 7976749479336178280
+      Priest_Hero_Back_51: 4340398582200848466
+      Priest_Hero_Back_52: -3795102760629501042
+      Priest_Hero_Back_53: 3325776961934793854
+      Priest_Hero_Back_54: 3904057881249219063
+      Priest_Hero_Back_55: 1297303743556310420
+      Priest_Hero_Back_56: -2379653887387497550
+      Priest_Hero_Back_57: -5419654779966026464
+      Priest_Hero_Back_58: 7558985884559601986
+      Priest_Hero_Back_59: -2909037515490096954
+      Priest_Hero_Back_6: -984873712756209296
+      Priest_Hero_Back_60: 7110731880367980728
+      Priest_Hero_Back_61: -16769679221098335
+      Priest_Hero_Back_62: -885532810140953200
+      Priest_Hero_Back_63: 2771811786453883386
+      Priest_Hero_Back_64: 7732650457267589963
+      Priest_Hero_Back_65: 5789505069426461096
+      Priest_Hero_Back_66: 4224328987392665450
+      Priest_Hero_Back_67: -4504317986092738402
+      Priest_Hero_Back_68: -2234803483624342942
+      Priest_Hero_Back_69: -122422833855818260
+      Priest_Hero_Back_7: 3912692795318077071
+      Priest_Hero_Back_70: 6645044010470849005
+      Priest_Hero_Back_71: 2110080117886777458
+      Priest_Hero_Back_72: -6953564237746694005
+      Priest_Hero_Back_73: 4496144580590680405
+      Priest_Hero_Back_74: 4291063457528498333
+      Priest_Hero_Back_75: -5809516065792237077
+      Priest_Hero_Back_76: -633731824097978102
+      Priest_Hero_Back_77: 1380302801208603286
+      Priest_Hero_Back_78: 3813794990762509822
+      Priest_Hero_Back_79: -4279993378224137180
+      Priest_Hero_Back_8: -7390947582774697169
+      Priest_Hero_Back_80: 6900095303528581892
+      Priest_Hero_Back_81: 1567536241002358156
+      Priest_Hero_Back_9: 5284654200620742851
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

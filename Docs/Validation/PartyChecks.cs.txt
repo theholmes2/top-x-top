@@ -11,7 +11,23 @@ void Check(bool ok, string message)
     Console.WriteLine("PASS " + message);
 }
 var loc = new LocationBrick();
-using var party = new PartyBrick(loc, new[] { (8000,61,1800,40,.52f,.6f), (11000,54,2500,39,.42f,.6f), (10000,50,2200,40,.30f,.6f) });
+var costs = new[] {10,20,40,80};
+var rates = new[] {70,25,4,1};
+var defs = new[] { (91, CompanionGrade.Legendary), (1, CompanionGrade.Rare), (42, CompanionGrade.Common),
+    (2, CompanionGrade.Rare), (0, CompanionGrade.Rare), (64, CompanionGrade.Hero) };
+var roster = new CompanionRosterBrick(loc, defs, 100000, 100, 10, costs, new Random(42), rates, 100, 30, 300);
+var effects = Array.ConvertAll(defs, entry => entry.Item1 switch
+{
+    1 => (CompanionEffect.SkillDamage,10,2),
+    2 => (CompanionEffect.FatigueReduction,20,5),
+    _ => (CompanionEffect.Critical,5,1)
+});
+using var party = new PartyBrick(loc, roster, effects, 20, Array.ConvertAll(defs, entry => entry.Item1 switch
+{
+    1 => (11000,54,2500,39,.42f,.6f),
+    2 => (10000,50,2200,40,.30f,.6f),
+    _ => (8000,61,1800,40,.52f,.6f)
+}));
 void Move(LocationType to, int id = 0)
 {
     Check(loc.Request(to,id), "request " + to);
@@ -27,6 +43,65 @@ Check(party.Slot(-1)==-1, "no selection");
 Move(LocationType.Home);
 loc.ChooseCity();
 Set(0,1);
+Check(party.Slot(0)==-1 && roster.Draw(1).Length==0, "unowned blocked and cannot draw during selection");
+loc.ChooseCity();
+CompanionRosterBrick NewRoster(int gems, Random rng) =>
+    new CompanionRosterBrick(loc, defs, gems, 100, 10, costs, rng, rates, 100, 30, 300);
+var single = NewRoster(1700, new FixedRoll());
+Check(single.Draw(1)[0].First && single.Stars(42)==1 && single.Pieces(42)==0 &&
+    !single.Awaken(42) && !single.Exchange(false),"first draw and insufficient pieces");
+for(int n=0;n<4;n++)
+{
+    for(int j=0;j<costs[n]/10;j++)
+    {
+        single.Draw(1);
+    }
+    Check(single.Stars(42)==n+1 && single.Awaken(42) && single.Pieces(42)==0 &&
+        single.Stars(42)==n+2,"manual awakening "+n);
+}
+Check(single.Draw(1)[0].Common && single.Common==10 && !single.Awaken(42) &&
+    single.Draw(1).Length==0 && single.Gems==0 && single.Owned.Count==1,"max and empty wallet");
+var pity = NewRoster(20000,new FixedRoll());
+for(int i=0;i<90;i++)
+{
+    pity.Draw(1);
+}
+Check(pity.Draw(10)[9].Id==91 && pity.Pity==0 && pity.Owned.Count==2,"pity wins tenth guarantee");
+Check(pity.Draw(10)[9].Id==1 && pity.Pity==10,"rare floor");
+for(int i=0;i<89;i++)
+{
+    pity.Draw(1);
+}
+Check(pity.Pity==99 && pity.Draw(1)[0].Id==91 && pity.Pity==0,"mixed pity");
+var mid = NewRoster(1000,new FixedRoll(4));
+Check(mid.Draw(10)[3].Id==91 && mid.Pity==6 && mid.Owned.Count==2,"natural legendary resets mid batch");
+foreach(int roll in new[]{70,94,95,98,99})
+{
+    var forced = NewRoster(1000,new FixedRoll(10,roll));
+    int expected = roll<95 ? 1 : roll<99 ? 64 : 91;
+    Check(forced.Draw(10)[9].Id==expected,"conditional weights "+roll);
+}
+var wallet = NewRoster(5900,new FixedRoll());
+for(int i=0;i<50;i++)
+{
+    wallet.Draw(1);
+    wallet.Awaken(42);
+}
+Check(wallet.Common==340 && wallet.Exchange(true) && wallet.Exchange(false) &&
+    wallet.Common==10 && !wallet.Exchange(false),"exchange exact cost and reject");
+Check(!wallet.UseMaterial(91) && !wallet.UseMaterial(42) && wallet.Materials==1,"invalid material target");
+Check(wallet.Draw(10).Length==10 && wallet.Gems==0 && wallet.Tickets==0 &&
+    wallet.UseMaterial(1) && wallet.Stars(1)==2 && !wallet.UseMaterial(1),"ticket then gems and material");
+var poor = NewRoster(800,new FixedRoll());
+Check(poor.Draw(10).Length==0 && poor.Gems==800 && poor.Pity==0,"insufficient batch atomic");
+for(int i=0;i<300;i++)
+{
+    roster.Draw(1);
+}
+Check(roster.Awaken(0) && roster.Awaken(1) && roster.Awaken(2),"three independent upgrades");
+loc.ChooseCity();
+Set(0,1);
+Check(party.Bonus(CompanionEffect.SkillDamage)==0 && !roster.Awaken(0),"draft no passive");
 loc.ChooseCity();
 Check(party.Slot(0)==-1, "cancel");
 loc.ChooseCity();
@@ -75,3 +150,62 @@ party.Cancel();
 Check(!party.Cast && party.Center==0,"cancel resets center");
 Check(party.Active==-1 && !party.Advance(64501,0,null),"cancel no pending damage");
 
+
+Check(party.Bonus(CompanionEffect.Critical)==6 && party.Bonus(CompanionEffect.SkillDamage)==12 &&
+    party.Bonus(CompanionEffect.FatigueReduction)==25 && party.Power(0)==2160,"confirmed effects persist through cooldown");
+var fatigue = new FatigueBrick(500, 10, .2f);
+fatigue.FirstHit(0);
+fatigue.Advance(500,party.Bonus(CompanionEffect.FatigueReduction));
+Check(fatigue.Points==7.5f,"priest");
+var attack = new AttackBrick(new Dummy());
+var use = new TopXTop.Skill.SkillUseBrick(attack, 1000, new TopXTop.Skill.SkillStage(1000,3,3000,94));
+var target = new Dummy();
+Check(use.TryStart(0,target,1,party.Bonus(CompanionEffect.Critical),party.Bonus(CompanionEffect.SkillDamage)) &&
+    use.Critical && use.ApplyHit(target,out int damage) && damage==672,"one shared crit and mage");
+Check(attack.TryStage(target,party.Power(0),1,false,out int support,out _) && support==216,"support excludes hunter effects");
+Move(LocationType.Home);
+loc.ChooseCity();
+Set(0,91);
+Set(1,42);
+Set(2,64);
+Set(0,42);
+Check(party.Slot(0)==42 && party.Slot(1)==91 && party.Slot(2)==64, "same effect unique swap");
+Move(LocationType.City,1);
+Check(party.Bonus(CompanionEffect.Critical)==15, "three simultaneous effects");
+party.Advance(100000,0,1);
+Check(party.Active==42 && party.Single && party.Remaining(91,100000)==0, "single ID independent cooldown");
+party.Advance(104000,0,1);
+Check(party.Active==91 && !party.Single && party.Remaining(42,104000)==4000, "legendary rotation");
+bool rejected = false;
+try
+{
+    var duplicate = ((int, CompanionGrade)[])defs.Clone();
+    duplicate[2] = duplicate[0];
+    _ = new CompanionRosterBrick(loc, duplicate, 1000, 100, 10, costs, new Random(), rates, 100, 30, 300);
+}
+catch (ArgumentException)
+{
+    rejected = true;
+}
+Check(rejected, "duplicate definition rejected");
+
+class Dummy : TopXTop.Character.CharacterState
+{
+    public Dummy() : base(10000,100,0) {}
+}
+
+class FixedRoll : Random
+{
+    readonly int at;
+    readonly int forced;
+    int calls;
+
+    public FixedRoll(int at = -1, int forced = 99)
+    {
+        this.at = at;
+        this.forced = forced;
+    }
+
+    public override int Next(int min, int max) => ++calls == at ? forced : min;
+    public override int Next(int max) => 0;
+}
